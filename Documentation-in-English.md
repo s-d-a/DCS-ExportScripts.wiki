@@ -9,7 +9,13 @@ At present the following export formats are supported:
 
 and other Software/Hardware that obtain your data via a UDP network connection and then process it into a Key=Value Format.
 
-The export script package is divide into two rudimentary categories. Once in the script „Export.lua“ under the path „%USERPROFILE%\Saved Games\DCS\Scripts\“ (z.B. „C:\Users\<USER>\Saved Games\DCS\Scripts\Export.lua“). And then also the folder „ExportsModules“ with the respective settings for the DCS Module, under the path „%USERPROFILE%\Saved Games\DCS\ExportsModules\“ (e.g. „C:\Users\<USER>\Saved Games\DCS\ExportsModules\“).
+The export script package is divide into two rudimentary categories. Once in the script „Export.lua“ under the path „%USERPROFILE%\Saved Games\DCS\Scripts\“
+
+`C:\Users\<USER>\Saved Games\DCS\Scripts\Export.lua` 
+
+And then also the folder „ExportsModules“ with the respective settings for the DCS Module, under the path „%USERPROFILE%\Saved Games\DCS\ExportsModules\“
+
+`C:\Users\<USER>\Saved Games\DCS\ExportsModules\`
 
 The basic settings are featured in the file „Export.lua“. In the folder „ExportsModules“ the individual files for the DCS Module, e.g. „A-10C.lua“ are found. Featured here are the settings for every individual module.
 
