@@ -510,7 +510,7 @@ Dort sind die drei folgenden Dateien von Interesse:
 
 Die Dateien enthalten folgende Inhalte: 
 
-###mainpanel_init.lua
+####mainpanel_init.lua
 Enthält alle Anzeigen und Lampen, in der Regel sind die auch alle verständlich bezeichnet. 
 
 z.B. 
@@ -541,7 +541,7 @@ devices["ELEC_INTERFACE"] = counter()--1
 ELEC_INTERFACE: Elektrisches Interface, hat die ID 1 
 
 
-*clickabledata.lua
+#####clickabledata.lua
 
 Enthält alle Informationen zu den Tastern, Schaltern, Drehschalter und Drehregler. 
 Meistens befindet sich am Anfang der Datei ein Block mit Funktionsbeschreibungen, hier werden die einzelnen Schalter Ausführungen beschrieben. 
