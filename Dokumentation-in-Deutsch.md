@@ -379,7 +379,7 @@ Mit Hilfe des Generischen Funkgerätes lassen sich die verschiedenen Funkgeräte
 Diese Funktion arbeitet ausschließlich mit DAC zusammen, da hier einige spezielle Funktionen von DAC und des Arcaze USB Controllers benutzt werden.
 
 Folgende Hardware wird vorausgesetzt:
-
+```lua
 1 x Arcaze USB-Controller
 1 x Display Driver 3 oder 32
 1 x 8fach Display Board mit 8 Displays (7 Segmentanzeigen) 
@@ -389,7 +389,7 @@ oder 1 x 2fach und 1 x 6fach Display Board  mit 8 Displays
 4 x Drehencoder
 Optional
 3 x Low current LED
-
+```
 Über den Drehschalter wird das Funkgerät ausgewählt welches dargestellt und/oder konfiguriert werden soll.
 
 Einer der Taster ist zum aktivieren/deaktivieren des Funkgerätes. In der Regel wird darüber die Stromversorgung eingeschaltet.
@@ -734,3 +734,100 @@ Alle Device IDs aus der "devices.lua" Datei kommen in den "Devices" Block, am be
 ---
 >**HINWEIS**:
 Alle Daten können auch innerhalb von D.A.C. im „MasterData“ Tab in den entsprechenden Tabellen eingetragen werden.
+
+###Spezial Funktionen der einzelnen Devices###
+
+Einige Devices in dem simulierten Flugzeug haben spezielle Funktionen mit denen bestimmte Werte ausgelesen werden können.
+
+Um diese Funktionen zu finden muss einmalig der folgende Codebereich aktiviert werden (Kommentarzeichen entfernen am Ende der „ProcessHARDWAREConfigLowImportance“ Funktion).
+```lua
+local ltmp1 = 0 
+for ltmp2 = 1, MAX-ID, 1 do 
+    ltmp1 = GetDevice(ltmp2) 
+    WriteToLog(ltmp2..': '..dump(ltmp1)) 
+    WriteToLog(ltmp2..' (metatable): '..dump(getmetatable(ltmp1))) 
+end
+``` 
+MAX-ID muss durch die höchste ID aus der device.lua Datei ersetzt werden.
+
+Dann starte man das Spiel mit dem entsprechenden Modul, am besten so dass das Flugzeug mit gestarteter Maschine auf dem Rollfeld steht.
+Es reicht wenn das Spiel nur ein paar Sekunden läuft, dann kann die Simulation wieder beendet werden.
+
+Nun befindet sich in der Export.log Datei („C:\Users\<USER>\Saved Games\DCS\Logs\Export.log“) eine lange Liste an möglichen Funktionen.
+
+Hier als Beispiel ein Auszug des Logs bei der A-10C. 
+Es handelt sich nur um ein paar Beispieldaten zum verdeutlichen des Aufbaues.
+```lua
+46: { 
+    [link] = userdata: 0000000083285608 
+} 
+
+46 (metatable): { 
+    [__index] = { 
+        [listen_event] = "function: 000000008EEE7360, C function" 
+        [listen_command] = "function: 000000008EEE72C0, C function" 
+        [performClickableAction] = "function: 000000008EEE7310, C function" 
+        [SetCommand] = "function: 000000008EEE7270, C function" 
+    } 
+} 
+
+47: { 
+    [link] = userdata: 0000000083367118 
+} 
+
+47 (metatable): { 
+    [__index] = { 
+        [get_sideslip] = "function: 000000008EEEA3C0, C function" 
+        [performClickableAction] = "function: 000000008EEE9E30, C function" 
+        [get_bank] = "function: 000000008EEEA320, C function" 
+        [listen_event] = "function: 000000008EEE9E80, C function" 
+        [get_pitch] = "function: 000000008EEEA070, C function" 
+        [listen_command] = "function: 000000008EEE9DE0, C function" 
+        [SetCommand] = "function: 000000008EEE9D90, C function" 
+    } 
+} 
+``` 
+
+Als erstes steht immer die Devices ID, des abgefragten Gerätes.
+Der erste Daten Block gibt mögliche Daten wieder, die man direkt verarbeiten könnte.
+Meistens enthält der Block nur „[link] = userdata:“, dies ist ein Verweis auf Daten die man nicht direkt verarbeiten kann.
+
+Dann kommt wieder die Devices ID gefolgt von dem Vermerk „metatable“.
+Dieser Block gibt Funktionen an, mit denen auf die Daten des Gerätes zugegriffen werden kann.
+
+Bei der ID 46 gibt es keine besonderen Funktionen, da das Device 46 das NMSP (Navication Mode Select Panel) ist. Und dieses Panel hat nur ein paar Schalter.
+
+Bei der ID 47 sieht es schon etwas anders aus.
+Die ID 47 ist das ADI (Attitude Direction Indicator), hier gibt es einige Werte die man sich ausgeben lassen kann.
+Alle Funktionen die mit „get“ anfangen sind interessant.
+
+Das wäre hier „get_sideslip“, „get_bank“ und „ get_pitch“. Die Bezeichnungen geben schon an welche Daten hier zurück geliefert werden.
+```lua
+54: { 
+    [link] = userdata: 0000000083377A68 
+} 
+
+54 (metatable): { 
+    [__index] = { 
+        [listen_command] = "function: 000000005DB929A0, C function" 
+        [set_frequency] = "function: 000000005DBA2540, C function" 
+        [is_on] = "function: 000000005DB69A10, C function" 
+        [get_frequency] = "function: 000000005DB830F0, C function" 
+        [performClickableAction] = "function: 000000005DB90500, C function" 
+        [set_modulation] = "function: 000000005DB86B90, C function" 
+        [set_channel] = "function: 000000005DB90640, C function" 
+        [listen_event] = "function: 000000005DB910A0, C function" 
+        [SetCommand] = "function: 000000005DB72CC0, C function" 
+    } 
+}
+``` 
+
+Die ID 54 ist bei der A-10C das UHF Radio, hier sind die beiden Funktion „ get_frequency“ und „is_on“ interessant.
+
+Auf dieser Art lassen sich viele spezielle Funktionen ermitteln mit denen viele Daten über das Export Script zurückgegeben werden können.
+
+Wie man diese Funktionen verwendet muss im Einzelfall ausprobiert werden, hilfreich ist es sich das Vorgehen dabei in den bereits existierten Export Scripten ab zuschauen.
+
+Am besten verwendet man die Spezial Funktionen in der Funktion „ProcessHARDWAREConfigLowImportance“ des Export Scriptes.
+Dann werden die Funktionen nicht so häufig aufgerufen und erzeugen dadurch auch nicht eine höhere Systemlast.
+
