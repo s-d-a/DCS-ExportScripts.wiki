@@ -510,7 +510,7 @@ Dort sind die drei folgenden Dateien von Interesse:
 
 Die Dateien enthalten folgende Inhalte: 
 
-####mainpanel_init.lua
+#####mainpanel_init.lua
 Enthält alle Anzeigen und Lampen, in der Regel sind die auch alle verständlich bezeichnet. 
 
 z.B. 
@@ -529,7 +529,7 @@ SAI_Pitch: Als Bezeichnung des Gerätes und des damit angezeigten Wertes zu gebr
 SAI_Pitch.arg_number = 63: Die 63 ist die ID unter der die Daten später abgefragt werden .
 SAI_Pitch.output = {-1.0, 1.0}: -1.0, 1.0 der Wertebereich der zurückgegeben Daten .
 
-####devices.lua
+#####devices.lua
 Enthält die Device Bezeichnungen und die dazugehörigen IDs (es kann vorkommen das die Ids im Kommentar nicht stimmen, dann einfach von oben durch zählen). 
 
 z.B. 
