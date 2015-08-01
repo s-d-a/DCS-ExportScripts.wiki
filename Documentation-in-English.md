@@ -402,8 +402,10 @@ Not all available Modules can use all the functions of the generic radio, and vi
 By the configuration of the Buttons in D.A.C. (power, preset, squelch) you have to use the „S“ option to prevent sending the ‚off-values‘.
 The values for all the encoders must be set to:
 min: 0.0, max:2.0 and dent: 0.1
+
+***
  
-Help functions
+##Help functions
 
 In the different export-files (e.g. A-10C.lua) are many examples included for some special functions.
 Some of this functions are commented out.
@@ -414,7 +416,7 @@ This function is similar to the PHP-function „var_dump()“ and is used to get
 „dump()“ can be used with all LUA-typs.
 
 An example of „gES_HARDWARE“ (dump(gES_HARDWARE))
-
+```lua
 {
     [1] = {
         [Host] = string: "127.0.0.1"
@@ -427,7 +429,7 @@ An example of „gES_HARDWARE“ (dump(gES_HARDWARE))
         [SendPort] = number: "9092"
     }
 }
-
+```
 You can see the structure of the value from the „gES_HARDWARE“ variable.
 The function always gives the type and the value back.
 
@@ -438,21 +440,21 @@ So you can get a Logfile with all the data you need.
 
 e.g. WriteToLog(dump(gES_HARDWARE))
 
+***
 
-
-
- 
-Errormessages
+##Errormessages
 
 If there is a Error in one of the LUAs, during start of the simulation an erromessage will be written to the „DCS.log“ file.
-
+```lua
+...
 00027.643 ERROR   Lua::Config: Call error LuaExportActivityNextEvent:[string "C:\Users\...\Saved Games\DCS\Ex..."]:327: attempt to compare number with table 
 stack traceback: 
     [C]: ? 
     [string "C:\Users\...\Saved Games\DCS\Ex..."]:327: in function 'StatusLamp' 
     [string "C:\Users\...\Saved Games\DCS\Ex..."]:151: in function 'ProcessHARDWARELowImportance' 
     [string "C:\Users\...\Saved Games\DCS\Sc..."]:251: in function <[string "C:\Users\...\Saved Games\DCS\Sc..."]:192>.
-
+...
+```
 In the above example you can see:
 
 -	the path to the LUA-file.
@@ -464,7 +466,9 @@ Die line numbers below tells you, which functions were accomplished before the e
 So you can find the error and can try to fix it.
 
 
-Additional infos
+***
+
+##Additional infos
 
 More Infos to LUA can found on the LUA-Homepage
 http://www.lua.org/manual/5.1/
@@ -475,24 +479,26 @@ You can also find informations to DCS Flaming Cliffs Export functions on:
 http://lockon.co.uk/en/dev_journal/lua-export/
 
 
- 
-Create your own export-file for DCS (A-10C as example)
+
+***
+##Create your own export-file for DCS (A-10C as example)
 
 Open the following folder:
 "...\Eagle Dynamics\DCS World\Mods\aircraft\A-10C\Cockpit\Scripts\" 
 
 The listed files are important:
 
-devices.lua 
-mainpanel_init.lua 
-clickabledata.lua 
+*devices.lua 
+*mainpanel_init.lua 
+*clickabledata.lua 
 
 The Files contain the following:
 
-mainpanel_init.lua 
+**mainpanel_init.lua 
 All displays and lamps are normally adequately commented.
  
-e.g. 
+e.g.
+```lua 
 -- Gauges 
 -- Standby Attitude Indicator 
 SAI_Pitch = CreateGauge() 
@@ -500,36 +506,34 @@ SAI_Pitch.arg_number = 63
 SAI_Pitch.input = {-math.pi / 2.0, math.pi / 2.0} 
 SAI_Pitch.output = {-1.0, 1.0} 
 SAI_Pitch.controller = controllers.SAI_Pitch 
-
-Hier sind folgende Informationen von Interesse: 
-SAI_Pitch: Als Bezeichnung des Gerätes und des damit angezeigten Wertes zu gebrauchen.
-SAI_Pitch.arg_number = 63: Die 63 ist die ID unter der die Daten später abgefragt werden .
-SAI_Pitch.output = {-1.0, 1.0}: -1.0, 1.0 der Wertebereich der zurückgegeben Daten .
-
+```
 Following informations are important:
 SAI_Pitch: Needed as Label of the device and the displayed value.
 SAI_Pitch.arg_number = 63:  defines the ID used to pick out the data later.
 SAI_Pitch.output = {-1.0, 1.0}: -1.0, 1.0 is defining the range of the values.
 
-devices.lua 
+**devices.lua 
 Conatins the labels of the devices and the appropriate IDs.
 If the IDs in the annotation doesn’t match, you have to enumerate.
 
-z.B. 
+e.g.
+```lua 
 devices["ELEC_INTERFACE"] = counter()--1 
-
+...
+```
 ELEC_INTERFACE: electrical interface, has the ID 1 
 
 
-clickabledata.lua 
+**clickabledata.lua 
 Includes all informations to the buttons, switches, rotarys and encoders.
 Normally the file includes a discription at the top. There the all the switches are explained.
 Entrys called „Cover“ are only for the switchguards and are not mandatory.
 
-e.g. 
+e.g.
+```lua 
 -- Left MFCDI 
 elements["PNT-BTN-MFD-L-01"] = {class = {class_type.BTN}, hint = _("OSB 1"), device = devices.MFCD_LEFT, action = {device_commands.Button_1}, stop_action = {device_commands.Button_1}, arg = {300}, arg_value = {1.0}, arg_lim = {{0.0, 1.0}}, use_release_message = {true} } 
-
+```
 Following Informations are important:
 class_type.BTN: just tells ‚it’s a button‘ – thats only for understanding. 
 
@@ -547,16 +551,18 @@ arg_lim = {{0.0, 1.0}: Defines the possible range of the values. 0.0 => button n
 
 
 other example:
+```lua
 elements["PNT-MFCD-L-ADJ-UP"] = {class = {class_type.BTN}, hint = _("Moving Map Scale Adjust Increase"), device = devices.MFCD_LEFT, action = {MFCD_ADJ_Increase}, stop_action = {MFCD_ADJ_Stop}, arg = {320}, arg_value = {1.0}, arg_lim = {{0.0, 1.0}}, use_release_message = {true} } 
-
+```
 This example is for a rocker switch on the left MFCD. The differences are:
 action = {MFCD_ADJ_Increase}:  MFCD_ADJ_Increase is a variable. In the file we can find the button-number for this function => 21.
 stop_action = {MFCD_ADJ_Stop}: MFCD_ADJ_Stop is also a variable. This one has the Number 23.
 
 
 other example:
+```lua
 elements["PNT-LVR-MFD-L"] = {class = {class_type.TUMB, class_type.TUMB}, hint  = _("DAY/NIGHT/OFF"), device = devices.MFCD_LEFT, action = {device_commands.Button_36, device_commands.Button_36}, arg = {325, 325}, arg_value = {0.1, -0.1}, arg_lim = {{0.0, 0.2}, {0.0, 0.2}}} 
-
+```
 class_type.TUMB: TUMB means turning, so we have a rotary-switch. 
 
 _("DAY/NIGHT/OFF"): Here we can see the name of the three possible positions.
@@ -568,13 +574,15 @@ arg_value = {0.1, -0.1}: defines the Values sent when the rotary-switch is used.
 arg_lim = {{0.0, 0.2}, {0.0, 0.2}}: 0.0 to 0.2 are the possible values for the switch. 0.0 is the start-value. In arg_value it has already been defined to add or subtract 0.1. Therefore the possible Values are 0.0, 0.1 and 0.2. That corresponds to the possible positions already described.
 
 other example:
+```lua
 -- CMSP 
 elements["PNT-LEV-CMSP-BRT"] = default_axis_limited(_("Adjust Display Brightness"), devices.CMSP, device_commands.Button_9, 359, 0.1, false, false, {0.15, 0.85})
-
+```
 default_axis_limited: Is the name of the switch, or rotary function.
 
 
 other example:
+```lua
 function default_axis_limited(hint_,device_,command_,arg_,gain_,updatable_,relative_, _arg_lim) 
      
     local relative = false 
@@ -597,7 +605,7 @@ function default_axis_limited(hint_,device_,command_,arg_,gain_,updatable_,relat
                 relative    = {relative},  
             } 
 end 
-
+```
 Here we have to check the function to find the purpose of the different values. 
 
 (_("Adjust Display Brightness"): is the description used for this rotary-switch. 
@@ -608,3 +616,170 @@ device_commands.Button_9: is the button-number again.
 false, false,: these values are not used for our purpose. 
 {0.15, 0.85}: are the values of arg_lim, and defines the range of values for this rotary-switch.
 0.15 to 0.85 gives 70 possible values with a accuracy of 0.1. 
+
+###Welche Daten kommen nun wohin? 
+
+All IDs (arg_number) from the mainpanel_init.lua-file has to be inserted to the "gES_GlassCockpitConfigEveryFrameArguments" variable (table type) in the export-file (copy of your Empty-DCS.lua)
+
+The format comes about from the specified value range. Mostly this will be a floating-point number.
+From the description (inline comment) comes the name of the display.
+```lua
+[216] = "%0.1f",    -- APU_FIRE
+```
+You can write the IDs to the "ProcessHARDWAREConfigHighImportance" function also. 
+See the examples there. 
+
+The same IDs have been inserted in the relevant D.A.C. XML-file (your copy of the Empty-DCS.xml) in the „DCS_ID“ section.
+
+Bear in mind to copy the empty block of data a bunch of times. 
+```xml
+<DCS_ID> 
+    <ExportID>216</ExportID> 
+    <Description>APU_FIRE</Description> 
+    <ExportIDWithDescription>216 - APU_FIRE</ExportIDWithDescription> 
+    <Type>Lamp</Type> 
+</DCS_ID> 
+```
+In the example above the type „Lamp“ is specified, because the „APU FIRE“ ID represents such an indicator.
+This entry is nessesary to find the ID later in D.A.C. in the correct Tab. So you can use all IDs defined as „Lamp“ to control a LED.
+Another option is „Display“ for seven-segment displays connected to your Arcaze-Display-Driver.
+For example: It‘s possible to display frequencies or the quantity of ammo rounds.
+All IDs for switches or adjusters from the "clickabledata.lua" have to be defined in the "gES_GlassCockpitConfigArguments" variable (table type) in the export file (copy of your Empty-DCS.lua).
+The format came about from the specified value range. Mostly this will be a floating-point number. 
+From the description (inline comment) comes the Name of the Display. 
+```lua
+[101] = "%.1f",    -- PTR-EXT-STORES-JETT (mergency Jettison External Stores) 
+```
+All this entries have also been added into the relevant D.A.C. XML-file (copy of your Empty-DCS.xml) to the " Clickabledata " section. 
+
+Again, bear in mind to copy the empty block of data a few times. 
+
+Now it starts to come a little more complicated
+For <ID></ID> an ongoing number (beginning with 1) has to be entered.
+In <DeviceID></DeviceID> the proper Device ID (from "devices.lua") has to be enterd (e.g. „12“)
+In <ButtonID></ButtonID> is for the Button Number (e.g. „1“)
+In <Discription></Discription> is used for a suitable description for this Switch. 
+```xml
+<Clickabledata> 
+    <ID>1</ID> 
+    <DeviceID>12</DeviceID> 
+    <ButtonID>1</ButtonID> 
+    <Discription>Emergency Jettison External Stores</Discription> 
+    <Type>Switch</Type>
+</Clickabledata> 
+``` 
+The type „Switch“ is used because the „Emergency Jettison External Stores“ is a button.
+This entry is nessesary to find the ID later in D.A.C. in the correct Tab for switches.
+An other possible type is „Rotary“. This type is used for axes (e.g. default_axis_limited).
+All this entries can be found on the ADC tab.
+
+All device IDs from the „devices.lua“-file have to the entered into „Devices“-Section.
+Advisably in the same order as they were listed in the „Device.lua“ file.
+```xml
+<Devices> 
+    <DeviceID>12</DeviceID> 
+    <Discription>IFFCC</Discription> 
+</Devices>
+``` 
+
+***
+>##TIP
+Optional there is the possebility to edit the table with all this data via the „MasterData“-Tab in D.A.C.
+
+
+***
+###Spezial Funktionen der einzelnen Devices
+
+Some devices in the simulator for the chosen aircraft use special functions to read values.
+
+To find this functions, you have to activate the programmcode at the end of the „ProcessHARDWAREConfigLowImportance“ function (just remove the comment-assignment at the beginning of the line).
+```lua
+local ltmp1 = 0 
+for ltmp2 = 1, MAX-ID, 1 do 
+    ltmp1 = GetDevice(ltmp2) 
+    WriteToLog(ltmp2..': '..dump(ltmp1)) 
+    WriteToLog(ltmp2..' (metatable): '..dump(getmetatable(ltmp1))) 
+end
+``` 
+MAX-ID has to be replaced by the highest ID in the device.lua file.
+
+Now you have to start the simulation with the correct modul. (With active engines on the runway to save time.
+After few seconds in the cockpit you are able end the simulation.
+
+Now you can open the Export.log file („C:\Users\<USER>\Saved Games\DCS\Logs\Export.log“) and check all the entries with the avaliable functions.
+
+Below you can see an extract from the log file from the A-10C.
+Just as an illustration of the layout.
+```lua
+46: { 
+    [link] = userdata: 0000000083285608 
+} 
+
+46 (metatable): { 
+    [__index] = { 
+        [listen_event] = "function: 000000008EEE7360, C function" 
+        [listen_command] = "function: 000000008EEE72C0, C function" 
+        [performClickableAction] = "function: 000000008EEE7310, C function" 
+        [SetCommand] = "function: 000000008EEE7270, C function" 
+    } 
+} 
+
+47: { 
+    [link] = userdata: 0000000083367118 
+} 
+
+47 (metatable): { 
+    [__index] = { 
+        [get_sideslip] = "function: 000000008EEEA3C0, C function" 
+        [performClickableAction] = "function: 000000008EEE9E30, C function" 
+        [get_bank] = "function: 000000008EEEA320, C function" 
+        [listen_event] = "function: 000000008EEE9E80, C function" 
+        [get_pitch] = "function: 000000008EEEA070, C function" 
+        [listen_command] = "function: 000000008EEE9DE0, C function" 
+        [SetCommand] = "function: 000000008EEE9D90, C function" 
+    } 
+} 
+``` 
+
+The first entry is always the ID, for the relevant device.
+The data in the first block can be used directly.
+
+But very often the first block of data includes just „[link] = userdata:“, and these are only links to data which cannot be directly used.
+
+After this the file shows again the Device ID, followed by „metatable“.
+This block includes functions to access all the data of this device. 
+
+In ID 46 are no special functions included because Device 46 is the NMSP (Navication Mode Select Panel). This Device only uses a few switches.
+
+Next Device (ID 47) is the ADI (Attitude Direction Indicator), so there are some values to deal with.
+All functions beginning with „get“ are relevant.
+
+In this example „get_sideslip“, „get_bank“ and „get_pitch“. The label already tells us what data are included. 
+```lua
+54: { 
+    [link] = userdata: 0000000083377A68 
+} 
+
+54 (metatable): { 
+    [__index] = { 
+        [listen_command] = "function: 000000005DB929A0, C function" 
+        [set_frequency] = "function: 000000005DBA2540, C function" 
+        [is_on] = "function: 000000005DB69A10, C function" 
+        [get_frequency] = "function: 000000005DB830F0, C function" 
+        [performClickableAction] = "function: 000000005DB90500, C function" 
+        [set_modulation] = "function: 000000005DB86B90, C function" 
+        [set_channel] = "function: 000000005DB90640, C function" 
+        [listen_event] = "function: 000000005DB910A0, C function" 
+        [SetCommand] = "function: 000000005DB72CC0, C function" 
+    } 
+}
+```
+
+The device with ID 54 in the A-10C is the UHF Radio.
+The avaliable functions are „get_frequency“ and „is_on“.
+
+With this method we have access to many data which can be written into our export script.
+
+To use these functions correctly you will require a bit trial and error. Check the existing files first to find the right way sooner.
+
+It is recommended to use these functions is the section „ProcessHARDWAREConfigLowImportance“ in the export sript, to get better performence.
