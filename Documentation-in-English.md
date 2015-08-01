@@ -3,7 +3,7 @@
 1. **[Notice](#notice)**
 2. **[Installation](#Installation)**
 3. **[Configuration](#Configuration)**
-4. **[Export Modules](#ExportModules)**
+4. **[Exports Modules](#ExportsModules)**
   * **[A-10C.lua](#A-10C)**
   * **[SU-25T.lua](#SU-25T)**
 5. **[Generic Radio for DCS-Modules](#Generic)**
