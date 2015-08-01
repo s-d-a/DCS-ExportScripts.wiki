@@ -328,8 +328,8 @@ All files for the DCS Modules were built similar and are annotated.
 Furthermore all the Data relevant for D.A.C. has already been listed.
 Usually it’s not necessary to edit these files.
 
-<a name="Su-25T" />
-###Su-25T.lua
+<a name="SU-25T" />
+###SU-25T.lua
 
 All non-DCS-modules are Flaming Cliffs-Modules and are to be handle in a different way. We will only describe the module SU-25T. 
 
