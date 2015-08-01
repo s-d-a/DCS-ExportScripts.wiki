@@ -363,7 +363,7 @@ This function can be usefull to handle different radios with the same hardware.
 This function can only be used with D.A.C., because of some special functions in D.A.C. and the Arcaze Hardware.
 
 You need the following Hardware to use the GenericRadio-Functions:
-
+```lua
 1 x „Arcaze USB-Controller“
 1 x „Display Driver 3“ or „Display Driver 32“
 1 x „8fold display board“ plus 8 displays (seven-segment displays) 
@@ -373,7 +373,7 @@ or 1 x „2fold display board“ and 1 x „6fold display board“ plus 8 displa
 4 x rotary encoder
 optional
 3 x low current LED
-
+```
 The rotary switch is used to select the radio.
 All displayed data and inputs are now set to the chosen radio.
 
