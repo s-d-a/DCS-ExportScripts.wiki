@@ -1,4 +1,4 @@
-Notice
+# Notice
 
 This is an universally insertable export script for DCS. It allows for the simultaneous export of data of different programs and hardware
 
@@ -36,37 +36,37 @@ The basic settings for the export are found in the upper section of the installe
 
 Default settings:
 
--- for GlassCockpit Software
-gES_GlassCockpitExport = true -- false for not use
-gES_GlassCockpitHost = "127.0.0.1" -- IP for HELIOS/HawgTouch
-gES_GlassCockpitPort = 9089        -- Port for HELIOS/HawgTouch 
-gES_GlassCockpitSeparator = ":"
-gES_GlassCockpitType = 2           -- 1 HELIOS, 2 HawgTouch
+`-- for GlassCockpit Software`
+`gES_GlassCockpitExport = true -- false for not use`
+`gES_GlassCockpitHost = "127.0.0.1" -- IP for HELIOS/HawgTouch`
+`gES_GlassCockpitPort = 9089        -- Port for HELIOS/HawgTouch `
+`gES_GlassCockpitSeparator = ":"`
+`gES_GlassCockpitType = 2           -- 1 HELIOS, 2 HawgTouch`
 
--- for example D.A.C. or SIOC
-gES_HARDWAREExport = true -- false for not use
-gES_HARDWARE = {}
--- first hardware
-gES_HARDWARE[1] = {}
-gES_HARDWARE[1].Host = "127.0.0.1" -- IP for hardware 1
-gES_HARDWARE[1].SendPort = 26026 -- Port for hardware 1
-gHARDWARE[1].Separator = ":"
+`-- for example D.A.C. or SIOC`
+`gES_HARDWAREExport = true -- false for not use`
+`gES_HARDWARE = {}`
+`-- first hardware`
+`gES_HARDWARE[1] = {}`
+`gES_HARDWARE[1].Host = "127.0.0.1" -- IP for hardware 1`
+`gES_HARDWARE[1].SendPort = 26026 -- Port for hardware 1`
+`gHARDWARE[1].Separator = ":"`
 
--- second to n hardware
---gES_HARDWARE[2] = {}
---gES_HARDWARE[2].Host = "127.0.0.1" -- IP for hardware 2
---gES_HARDWARE[2].SendPort = 9092 – Port for hardware 2
---gES_HARDWARE[2].Separator = ";"
+`-- second to n hardware`
+`--gES_HARDWARE[2] = {}`
+`--gES_HARDWARE[2].Host = "127.0.0.1" -- IP for hardware 2`
+`--gES_HARDWARE[2].SendPort = 9092 – Port for hardware 2`
+`--gES_HARDWARE[2].Separator = ";"`
 
--- D.A.C. can data send 
-gES_HARDWAREListner = true          -- false for not use 
-gES_HARDWAREListnerPort = 26027         -- Listener Port for D.A.C. 
+`-- D.A.C. can data send `
+`gES_HARDWAREListner = true          -- false for not use `
+`gES_HARDWAREListnerPort = 26027         -- Listener Port for D.A.C. `
 
-gES_ExportInterval = 0.1 
-gES_ExportLowTickInterval = 1 
-gES_ExportModulePath = lfs.writedir().."ExportsModules\\" 
-gES_LogPath = lfs.writedir().."Logs\\Export.log" 
-gES_Debug = true
+`gES_ExportInterval = 0.1 `
+`gES_ExportLowTickInterval = 1 `
+`gES_ExportModulePath = lfs.writedir().."ExportsModules\\" `
+`gES_LogPath = lfs.writedir().."Logs\\Export.log" `
+`gES_Debug = true`
 
 The configuration block is subdivided into 4 sections.
 
