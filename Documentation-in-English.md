@@ -44,7 +44,7 @@ The exporting modules can quite easily be expanded. In order to do this all the 
 This export script supports the single and multiplayer mode, as well as changing between aircraft while the simulaton is running (RAlt + J).
 
 ***
-
+<a name="Installation" />
 ##Installation
 
 
@@ -56,6 +56,7 @@ Temporarily unzipping the ZIP archive onto the desktop.
 Copy both the obtained folders „Scripts“ and „ExportsModules“ in the file path „%USERPROFILE%\Saved Games\DCS\“ (e.g. „C:\Users\<USER>\Saved Games\DCS\“).
 
 ---
+<a name="Configuration" />
 ##Configuration
 
 >**IMPORTANT**:
@@ -224,7 +225,7 @@ D.A.C.:
 ```
 
 ***
-
+<a name="ExportsModules" />
 ##ExportsModules
 
 The folder „ExportsModules“ contains the individual module specification files, e.g. A-10C.lua or Su-25T.lua .
@@ -233,6 +234,7 @@ In these files are all the exportable data of the respective modules are perform
 
 Here a few exemplary examples for a DCS and a Flaming Cliffs modul.
 
+<a name="A-10C" />
 ###A-10C.lua
 
 The A-10C is a fully simulated DCS module. This module contains very precise individual simulated systems and a clickable cockpit.
@@ -326,7 +328,7 @@ All files for the DCS Modules were built similar and are annotated.
 Furthermore all the Data relevant for D.A.C. has already been listed.
 Usually it’s not necessary to edit these files.
 
-
+<a name="Su-25T" />
 ###Su-25T.lua
 
 All non-DCS-modules are Flaming Cliffs-Modules and are to be handle in a different way. We will only describe the module SU-25T. 
@@ -373,7 +375,7 @@ All Files for the Flaming Cliffs Modules were also built similar and are annotat
 Sadly the US-Modules use many displays, so we loose some infos we would need to manipulate LEDs and Needls.
 
 ***
- 
+<a name="Generic" /> 
 ##Generic Radio for DCS-Modules
 
 For some DCS-Modules we made a special function in the export script for a „generc Radio“.
@@ -424,7 +426,7 @@ The values for all the encoders must be set to:
 min: 0.0, max:2.0 and dent: 0.1
 
 ***
- 
+<a name="Help" /> 
 ##Help functions
 
 In the different export-files (e.g. A-10C.lua) are many examples included for some special functions.
@@ -461,7 +463,7 @@ So you can get a Logfile with all the data you need.
 e.g. WriteToLog(dump(gES_HARDWARE))
 
 ***
-
+<a name="Errormessages" />
 ##Errormessages
 
 If there is a Error in one of the LUAs, during start of the simulation an erromessage will be written to the „DCS.log“ file.
@@ -487,7 +489,7 @@ So you can find the error and can try to fix it.
 
 
 ***
-
+<a name="infos" />
 ##Additional infos
 
 More Infos to LUA can found on the LUA-Homepage
@@ -501,6 +503,7 @@ http://lockon.co.uk/en/dev_journal/lua-export/
 
 
 ***
+<a name="Create" />
 ##Create your own export-file for DCS (A-10C as example)
 
 Open the following folder:
@@ -513,7 +516,7 @@ The listed files are important:
 *clickabledata.lua 
 
 The Files contain the following:
-
+<a name="mainpanel_init" />
 #####mainpanel_init.lua 
 All displays and lamps are normally adequately commented.
  
@@ -531,7 +534,7 @@ Following informations are important:
 SAI_Pitch: Needed as Label of the device and the displayed value.
 SAI_Pitch.arg_number = 63:  defines the ID used to pick out the data later.
 SAI_Pitch.output = {-1.0, 1.0}: -1.0, 1.0 is defining the range of the values.
-
+<a name="devices" />
 #####devices.lua 
 Conatins the labels of the devices and the appropriate IDs.
 If the IDs in the annotation doesn’t match, you have to enumerate.
@@ -543,7 +546,7 @@ devices["ELEC_INTERFACE"] = counter()--1
 ```
 ELEC_INTERFACE: electrical interface, has the ID 1 
 
-
+<a name="clickabledata" />
 #####clickabledata.lua 
 Includes all informations to the buttons, switches, rotarys and encoders.
 Normally the file includes a discription at the top. There the all the switches are explained.
@@ -636,7 +639,7 @@ device_commands.Button_9: is the button-number again.
 false, false,: these values are not used for our purpose. 
 {0.15, 0.85}: are the values of arg_lim, and defines the range of values for this rotary-switch.
 0.15 to 0.85 gives 70 possible values with a accuracy of 0.1. 
-
+<a name="data" />
 ###Which data come now where? 
 
 All IDs (arg_number) from the mainpanel_init.lua-file has to be inserted to the "gES_GlassCockpitConfigEveryFrameArguments" variable (table type) in the export-file (copy of your Empty-DCS.lua)
@@ -708,6 +711,7 @@ Optional there is the possebility to edit the table with all this data via the �
 
 
 ***
+<a name="Speciall" />
 ###Speciall functions of all the different devices 
 
 Some devices in the simulator for the chosen aircraft use special functions to read values.
