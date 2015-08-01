@@ -142,8 +142,6 @@ For a further hardware export the following 4 lines have once again been insert 
 >**IMPORTANT**:
 Important is here that the Number/Figure in the square brackets needs to be replaced by the next higher one.
 
-
-
 For example:
 ```lua
 gES_HARDWARE[2] = {}
@@ -194,7 +192,6 @@ And the individual values mean the following:
 
 „gES_genericRadioHardwareID“: specifies the HardwareID for the generic radio in D.A.C.
 The value has to be the same as that of the index gES_HARDWARE[X].
-
 
 >**IMPORTANT**:
 All informations for the configuration have to be specified in the defined format. 
@@ -500,8 +497,6 @@ Informations to the IDs and devices can be found in the „device.lua“ or „m
 You can also find informations to DCS Flaming Cliffs Export functions on: 
 http://lockon.co.uk/en/dev_journal/lua-export/
 
-
-
 ***
 <a name="Create" />
 ##Create your own export-file for DCS (A-10C as example)
@@ -581,7 +576,6 @@ This example is for a rocker switch on the left MFCD. The differences are:
 action = {MFCD_ADJ_Increase}:  MFCD_ADJ_Increase is a variable. In the file we can find the button-number for this function => 21.
 stop_action = {MFCD_ADJ_Stop}: MFCD_ADJ_Stop is also a variable. This one has the Number 23.
 
-
 other example:
 ```lua
 elements["PNT-LVR-MFD-L"] = {class = {class_type.TUMB, class_type.TUMB}, hint  = _("DAY/NIGHT/OFF"), device = devices.MFCD_LEFT, action = {device_commands.Button_36, device_commands.Button_36}, arg = {325, 325}, arg_value = {0.1, -0.1}, arg_lim = {{0.0, 0.2}, {0.0, 0.2}}} 
@@ -602,7 +596,6 @@ other example:
 elements["PNT-LEV-CMSP-BRT"] = default_axis_limited(_("Adjust Display Brightness"), devices.CMSP, device_commands.Button_9, 359, 0.1, false, false, {0.15, 0.85})
 ```
 default_axis_limited: Is the name of the switch, or rotary function.
-
 
 other example:
 ```lua
@@ -639,6 +632,7 @@ device_commands.Button_9: is the button-number again.
 false, false,: these values are not used for our purpose. 
 {0.15, 0.85}: are the values of arg_lim, and defines the range of values for this rotary-switch.
 0.15 to 0.85 gives 70 possible values with a accuracy of 0.1. 
+
 <a name="data" />
 ###Which data come now where? 
 
