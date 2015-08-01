@@ -1,4 +1,4 @@
-# Notice
+##Notice
 
 This is an universally insertable export script for DCS. It allows for the simultaneous export of data of different programs and hardware
 
@@ -25,7 +25,7 @@ This export script supports the single and multiplayer mode, as well as changing
 
 ***
 
-# Installation
+##Installation
 
 
 >**IMPORTANT**:
@@ -36,7 +36,7 @@ Temporarily unzipping the ZIP archive onto the desktop.
 Copy both the obtained folders „Scripts“ and „ExportsModules“ in the file path „%USERPROFILE%\Saved Games\DCS\“ (e.g. „C:\Users\<USER>\Saved Games\DCS\“).
 
 ---
-# Configuration
+##Configuration
 
 >**IMPORTANT**:
 For editing the LUA files please use a reasonable editor, e.g Notepad++
@@ -100,10 +100,12 @@ The second part is for the hardware where the data should be exported to. It is 
 The variable „gES_HARDWAREExport“ indicates if the data should be exported to the (alle) hardware control software. Here „true“ or „false“ can be specified.
 
 The Lines
+```lua
 gES_HARDWARE[1] = {}
 gES_HARDWARE[1].Host = "127.0.0.1" -- IP for hardware 1
 gES_HARDWARE[1].SendPort = 26026 -- Port for hardware 1
 gES_HARDWARE[1].Separator = ":"
+```
 contain the data for the first hardware export.
 	
 The line gES_HARDWARE[1] = {} may not be changed.
@@ -116,16 +118,18 @@ The variable „gES_HARDWARE[1].Separator“ indicates the delimiter between the
 
 For a further hardware export the following 4 lines have once again been insert to amend the respective data.
 
-IMPORTANT
+>**IMPORTANT**:
 Important is here that the Number/Figure in the square brackets needs to be replaced by the next higher one.
 
 
 
 For example:
+```lua
 gES_HARDWARE[2] = {}
 gES_HARDWARE[2].Host = "192.168.0.14" -- IP for hardware 2
 gES_HARDWARE[2].SendPort = 9090 -- Port for hardware 2
 gES_HARDWARE[2].Separator = ";"
+```
 
 In this way many different hardware/software combinations can be addressed virtually unrestricted.
 
@@ -140,6 +144,7 @@ The fourth section specifies the general values and rarely needs to be changed.
 
 The default values are as follows:
 
+```lua
 gES_ExportInterval = 0.1 
 gES_ExportLowTickInterval = 1 
 gES_ExportModulePath = lfs.writedir().."ExportsModules\\" 
@@ -148,6 +153,7 @@ gES_Debug = false
 gES_FirstNewDataSend = true 
 gES_FirstNewDataSendCount = 5 
 gES_genericRadioHardwareID = 1
+```
 
 And the individual values mean the following:
 
@@ -169,7 +175,7 @@ And the individual values mean the following:
 The value has to be the same as that of the index gES_HARDWARE[X].
 
 
-IMPORTANT
+>**IMPORTANT**:
 All informations for the configuration have to be specified in the defined format. 
 
 The export script can also receive data from HELIOS or D.A.C. and then pass it onto the DCS. This feature is unfortunately only support for the complete DCS module.
@@ -177,16 +183,15 @@ The export script can also receive data from HELIOS or D.A.C. and then pass it o
 Example of the exported data using the A-10C module:
 
 HELIOS:
-
+```lua
 53d7fc73*33=0.0020:35=0.0020:47=0.0009:63=0.0091:70=0.3267:78=0.7042:82=0.6889:281=0.0599:4=0.4315:83=0.6902:12=-0.0585:14=0.0040:18=0.0164:20=-0.0492:23=-0.8279:24=-0.0746: 34=0.0457:36=0.0432 :48=0.6310:64=-0.0102:76=0.2628:80=0.7058:84=0.2269:88=0.8235: 73=0.3262:77=0.2635:85=0.2290:89=0.8235:648=0.6138:647=0.9025:2051=0.0000;0.3000;0.48475:2029=0.00;0.00;0.0102:2090=0.02;0.92;0.91821 
 
 53d7fc73*33=0.0025:35=0.0025:47=0.0019:63=0.0101:70=0.3573:78=0.6417:82=0.6345:281=0.0616:4=0.4446:83=0.6361:12=-0.0573:14=0.0047:18=0.0173:23=-0.7070:24=-0.0247:34=0.0467: 36=0.0447:48=0.6219: 
 64=-0.0114:76=0.2243:80=0.6436:84=0.2016:88=0.8245:73=0.3569:77=0.2252:85=0.2041: 89=0.8245:648=0.5650:647=0.7801:2051=0.0000;0.3000;0.43930:2029=0.00;0.00;0.0112: 2090=0.03;0.93;0.93496 
-
+```
 
 D.A.C.:
-
-
+```lua
 53d7fc73*178=1:179=1:181=1:182=1:191=1:480=1:481=1:482=1:483=1:484=1:485=1:486=1:487=1:488=1:489=1:490=1:491=1:492=1:493=1:494=1:495=1:496=1:497=1:498=1:499=1:500=1:501=1:502=1:503=1:504=1:505=1:506=1:507=1:508=1:509=1:510=1:511=1:512=1:513=1:514=1:515=1:516=1:517=1:518=1:519=1:520=1:521=1:522=1:523=1:524=1:525=1:526=1:527=1:540=1:541=1:542=1:606=1:610=1:614=1:616=1:618=1:619=1:620=1:659=1 :660=1:661=1:663=1:664=1:665=1:730=1:731=1:732=1:737=1 
 
 53d7fc73*404=1 
@@ -196,10 +201,11 @@ D.A.C.:
 53d7fc73*404=1:2005=10600 
 
 53d7fc73*404=0
+```
 
+***
 
-
-ExportsModules
+##ExportsModules
 
 The folder „ExportsModules“ contains the individual module specification files, e.g. A-10C.lua or Su-25T.lua .
 
@@ -207,12 +213,12 @@ In these files are all the exportable data of the respective modules are perform
 
 Here a few exemplary examples for a DCS and a Flaming Cliffs modul.
 
-A-10C.lua
+###A-10C.lua
 
 The A-10C is a fully simulated DCS module. This module contains very precise individual simulated systems and a clickable cockpit.
 
 Basically the files for the DCS module have been divided into numerous blocks.
-
+```lua
 gES_GlassCockpitConfigEveryFrameArguments
 gES_GlassCockpitConfigArguments
 ProcessGlassCockpitDCSConfigHighImportance()
@@ -220,13 +226,13 @@ ProcessGlassCockpitDCSConfigLowImportance()
 ProcessHARDWAREConfigHighImportance()
 ProcessHARDWAREConfigLowImportance()
 genericRadio()
-
+```
 The first two blocks are variables and contain the information which data is to be sent HELIOS.
 
 The contents of the variable is structed as follows:
-
+```lua
 [4] = "%.4f",       -- AOA
-
+```
 DCS ID: 4
 Output format: "%.4f" means a floating point number with 4 decimal places.
 As commentary: AOA (A description what the value for data provides)
@@ -242,9 +248,10 @@ The two funktions „ProcessGlassCockpitDCSConfigHighImportance“ and „Proces
 Also included in this funcions are several blocks for the glas-cockpit-solutions.
 E.g. frequencies for all the radio devices.
 
-
+```lua
 local lUHFRadio = GetDevice(54) 
 SendData(2000, string.format("%7.3f", lUHFRadio:get_frequency()/1000000))
+```
 
 The top Line, prepares a variable for the informations from ID 54, this represents the UHF Radio in the case of the A-10C.
 You can find the ID in the „devices.lua“ file, in 
@@ -271,9 +278,9 @@ For this reason only Data will be sent, which can be processed from the Arcaze U
 E.g. LEDs or 7-segment displays. 
 
 An Example for the data inquiry and transfer:
-
+```lua
 SendDataHW("404",  mainPanelDevice:get_argument_value(404)) -- MASTER_WARNING_LAMP
-
+```
 SendDataHW():is the function that sends the Data to the Hardware.
 „404“: is the Key D.A.C. is listening for this information. This key is defined in the configfile for D.A.C.
 
@@ -284,9 +291,9 @@ mainPanelDevice contains all Data for the aircraft. The Data can only be prompte
 The ID can be carried over from „gES_GlassCockpitConfigEveryFrameArguments“ and „gES_GlassCockpitConfigArguments“. More IDs can be found in the „mainpanel_init.lua“ located in „mainpanel_init.lua“ im Pfad „...\Eagle Dynamics\DCS World\Mods\aircraft\A-10C\Cockpit\Scripts\“.
 
 The function „SendDataHW()“ has also a third optional parameter => the ID to identify the Hardware used for processing.
-
+```lua
 SendDataHW("404",  mainPanelDevice:get_argument_value(404), 2)
-
+```
 In this example the data will be sent (as explained above), to the second, in the „Export-lua“ file listed Hardware.
 
 Additional functions „ProcessHARDWAREConfigHighImportance“ and „ProcessHARDWAREConfigLowImportance“  will identify, process and send all Data that are not readout by the function „mainPanelDevice:get_argument_value()“.
@@ -300,7 +307,7 @@ Furthermore all the Data relevant for D.A.C. has already been listed.
 Usually it’s not necessary to edit these files.
 
 
-Su-25T.lua
+###Su-25T.lua
 
 All non-DCS-modules are Flaming Cliffs-Modules and are to be handle in a different way. We will only describe the module SU-25T. 
 
@@ -309,12 +316,12 @@ In the FC-modules a lot less Data can be exported.
 As a result all the Files for FC Modules are constructed in a different way.
 
 The SU-25T files are fielded in four big blocks and various help functions.
-	
+```lua
 ProcessGlassCockpitFCHighImportanceConfig()
 ProcessGlassCockpitFCLowImportanceConfig()
 ProcessHARDWAREConfigHighImportance()
 ProcessHARDWAREConfigLowImportance()
-
+```
 The first two functions present all the data sent to Helios.
 
 Unfortunately HELIOS can only handle very few Informations from the FC-Modules.
@@ -344,8 +351,10 @@ As previously explained with the DCS Modules the second hardware are Arcaze Modu
 All Files for the Flaming Cliffs Modules were also built similar and are annotated.
 	
 Sadly the US-Modules use many displays, so we loose some infos we would need to manipulate LEDs and Needls.
+
+***
  
-Generic Radio for DCS-Modules
+##Generic Radio for DCS-Modules
 
 For some DCS-Modules we made a special function in the export script for a „generc Radio“.
 
@@ -355,7 +364,7 @@ This function can only be used with D.A.C., because of some special functions in
 
 You need the following Hardware to use the GenericRadio-Functions:
 
-1 x „Arcaze USB-Controller“
+>1 x „Arcaze USB-Controller“
 1 x „Display Driver 3“ or „Display Driver 32“
 1 x „8fold display board“ plus 8 displays (seven-segment displays) 
 or 1 x „2fold display board“ and 1 x „6fold display board“ plus 8 displays
