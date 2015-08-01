@@ -23,6 +23,8 @@ The exporting modules can quite easily be expanded. In order to do this all the 
 
 This export script supports the single and multiplayer mode, as well as changing between aircraft while the simulaton is running (RAlt + J).
 
+***
+
 # Installation
 
 
@@ -33,7 +35,7 @@ Temporarily unzipping the ZIP archive onto the desktop.
 	
 Copy both the obtained folders „Scripts“ and „ExportsModules“ in the file path „%USERPROFILE%\Saved Games\DCS\“ (e.g. „C:\Users\<USER>\Saved Games\DCS\“).
 
-
+---
 # Configuration
 
 >**IMPORTANT**:
