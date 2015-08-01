@@ -52,7 +52,7 @@ gES_HARDWARE[1].Host = "127.0.0.1" -- IP for hardware 1
 gES_HARDWARE[1].SendPort = 26026 -- Port for hardware 1
 gHARDWARE[1].Separator = ":"
 
--- secound to n hardware
+-- second to n hardware
 --gES_HARDWARE[2] = {}
 --gES_HARDWARE[2].Host = "127.0.0.1" -- IP for hardware 2
 --gES_HARDWARE[2].SendPort = 9092 – Port for hardware 2
