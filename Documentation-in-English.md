@@ -366,7 +366,7 @@ You need the following Hardware to use the GenericRadio-Functions:
 
 >1 x „Arcaze USB-Controller“
 1 x „Display Driver 3“ or „Display Driver 32“
-1 x „8fold display board“ plus 8 displays (seven-segment displays) 
+1 x „8fold display board“ plus 8 displays (seven-segment displays)
 or 1 x „2fold display board“ and 1 x „6fold display board“ plus 8 displays
 1 x rotary switch (3 positions needed)
 3 x pushbuttons
