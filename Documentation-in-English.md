@@ -1,6 +1,6 @@
 ##Table of contents
 
-1. **Notice**
+1. **[Notice](#notice)**
 2. **Installation**
 3. **Configuration**
 4. **Export Modules**
@@ -17,7 +17,7 @@
 10. **Which data come now where?**
 11. **Speciall functions of all the different devices**
 
-
+<a name="Notice" />
 ##Notice
 
 This is an universally insertable export script for DCS. It allows for the simultaneous export of data of different programs and hardware
