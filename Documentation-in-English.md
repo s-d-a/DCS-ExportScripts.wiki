@@ -688,7 +688,7 @@ Optional there is the possebility to edit the table with all this data via the â
 
 
 ***
-###Spezial Funktionen der einzelnen Devices
+###Specially functions of all the different Devices 
 
 Some devices in the simulator for the chosen aircraft use special functions to read values.
 
