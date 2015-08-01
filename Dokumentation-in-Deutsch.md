@@ -1,21 +1,21 @@
 ##Table of contents
 
-1. **[Hinweis](#notice)**
-2. **[Installation](#Installation)**
-3. **[Configuration](#Configuration)**
-4. **[Exports Modules](#ExportsModules)**
-  * **[A-10C.lua](#A-10C)**
-  * **[SU-25T.lua](#SU-25T)**
-5. **[Generic Radio for DCS-Modules](#Generic)**
-6. **[Help functions](#Help)**
-7. **[Errormessages](#Errormessages)**
-8. **[Additional infos](#infos)**
-9. **[Create your own export-file for DCS](#Create)**
-  * **[mainpanel_init.lua](#mainpanel_init)**
-  * **[devices.lua](#devices)**
-  * **[clickabledata.lua](#clickabledata)**
-10. **[Which data come now where?](#data)**
-11. **[Speciall functions of all the different devices](#Speciall)**
+1. [Hinweis](#notice)
+2. [Installation](#Installation)
+3. [Konfigurieren](#Configuration)
+4. [Exports Modules](#ExportsModules)
+  * *[A-10C.lua](#A-10C)*
+  * *[SU-25T.lua](#SU-25T)*
+5. [Generisches Funkgerät für die DCS Module](#Generic)
+6. [Hilfsfunktionen](#Help)
+7. [Fehlermeldung](#Errormessages)
+8. [Informationen](#infos)
+9. [Erstellen einer Exportdatei für ein DCS Modul](#Create)
+  * *[mainpanel_init.lua](#mainpanel_init)*
+  * *[devices.lua](#devices)*
+  * *[clickabledata.lua](#clickabledata)*
+10. [Welche Daten kommen nun wohin?](#data)
+11. [Spezial Funktionen der einzelnen Devices](#Speciall)
 
 <a name="Notice" />
 ##Hinweis##
