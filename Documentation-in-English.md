@@ -22,9 +22,11 @@ The basic settings are featured in the file „Export.lua“. In the folder „E
 The exporting modules can quite easily be expanded. In order to do this all the information concerning the export data needs to be written into a new file. This file then needs to be saved under the corresponding module in the folder „ExportsModules“. How the files are to be configured stands below, or has already been documented in the existing files. 
 
 This export script supports the single and multiplayer mode, as well as changing between aircraft while the simulaton is running (RAlt + J).
-Installation
 
-IMPORTANT
+# Installation
+
+
+>**IMPORTANT**:
 Firstly please create a backup file of all existing files!
 
 Temporarily unzipping the ZIP archive onto the desktop.
@@ -32,9 +34,9 @@ Temporarily unzipping the ZIP archive onto the desktop.
 Copy both the obtained folders „Scripts“ and „ExportsModules“ in the file path „%USERPROFILE%\Saved Games\DCS\“ (e.g. „C:\Users\<USER>\Saved Games\DCS\“).
 
 
-Konfigurieren
+# Configuration
 
-IMPORTANT
+>**IMPORTANT**:
 For editing the LUA files please use a reasonable editor, e.g Notepad++
 (http://notepad-plus-plus.org/)
 
