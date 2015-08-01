@@ -1,3 +1,23 @@
+##Table of contents
+
+1. **Notice**
+2. **Installation**
+3. **Configuration**
+4. **Export Modules**
+  * **A-10C.lua**
+  * **SU-25T.lua**
+5. **Generic Radio for DCS-Modules**
+6. **Help functions**
+7. **Errormessages**
+8. **Additional infos**
+9. **Create your own export-file for DCS**
+  * **mainpanel_init.lua**
+  * **devices.lua**
+  * **clickabledata.lua**
+10. **Which data come now where?**
+11. **Speciall functions of all the different devices**
+
+
 ##Notice
 
 This is an universally insertable export script for DCS. It allows for the simultaneous export of data of different programs and hardware
@@ -688,7 +708,7 @@ Optional there is the possebility to edit the table with all this data via the â
 
 
 ***
-###Specially functions of all the different Devices 
+###Speciall functions of all the different devices 
 
 Some devices in the simulator for the chosen aircraft use special functions to read values.
 
