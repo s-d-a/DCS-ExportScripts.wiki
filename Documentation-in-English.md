@@ -364,16 +364,15 @@ This function can only be used with D.A.C., because of some special functions in
 
 You need the following Hardware to use the GenericRadio-Functions:
 
-   1 x „Arcaze USB-Controller“
-   1 x „Display Driver 3“ or „Display Driver 32“
-   1 x „8fold display board“ plus 8 displays (seven-segment displays)
-       or 1 x „2fold display board“ and 1 x „6fold display board“ plus 8 displays
-   1 x rotary switch (3 positions needed)
-   3 x pushbuttons
-   4 x rotary encoder
-   
-   optional
-   3 x low current LED
+1 x „Arcaze USB-Controller“
+1 x „Display Driver 3“ or „Display Driver 32“
+1 x „8fold display board“ plus 8 displays (seven-segment displays) 
+or 1 x „2fold display board“ and 1 x „6fold display board“ plus 8 displays
+1 x rotary switch (3 positions needed)
+3 x pushbuttons
+4 x rotary encoder
+optional
+3 x low current LED
 
 The rotary switch is used to select the radio.
 All displayed data and inputs are now set to the chosen radio.
