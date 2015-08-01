@@ -6,6 +6,7 @@ At present the following export formats are supported:
 * 	HELIOS in the version 1.3.19 (http://www.gadrocsworkshop.com/helios/) (Only supports the DCS Module A-10C, Ka-50 and in a limited capacity the SU-25T and the Flaming Cliffs Aircraft)
 * 	HawkTouch in version 1.5/1.6 (http://forums.eagle.ru/showthread.php?t=71729) with GaugePack.dll in the version by hjpullmann.
 * 	D.A.C. (DCS Arcaze Connector) (…) to address the Arcaze USB Controller (http://wiki.simple-solutions.de/en/products/Arcaze/Arcaze-USB)
+
 and other Software/Hardware that obtain your data via a UDP network connection and then process it into a Key=Value Format.
 
 The export script package is divide into two rudimentary categories. Once in the script „Export.lua“ under the path „%USERPROFILE%\Saved Games\DCS\Scripts\“ (z.B. „C:\Users\<USER>\Saved Games\DCS\Scripts\Export.lua“). And then also the folder „ExportsModules“ with the respective settings for the DCS Module, under the path „%USERPROFILE%\Saved Games\DCS\ExportsModules\“ (e.g. „C:\Users\<USER>\Saved Games\DCS\ExportsModules\“).
