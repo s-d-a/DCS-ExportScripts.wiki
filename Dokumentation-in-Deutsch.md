@@ -1,4 +1,4 @@
-##Table of contents
+##Inhaltsverzeichnis
 
 1. [Hinweis](#Notice)
 2. [Installation](#Installation)
