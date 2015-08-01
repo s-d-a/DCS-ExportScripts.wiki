@@ -379,17 +379,17 @@ Mit Hilfe des Generischen Funkgerätes lassen sich die verschiedenen Funkgeräte
 Diese Funktion arbeitet ausschließlich mit DAC zusammen, da hier einige spezielle Funktionen von DAC und des Arcaze USB Controllers benutzt werden.
 
 Folgende Hardware wird vorausgesetzt:
-```lua
-1 x Arcaze USB-Controller
-1 x Display Driver 3 oder 32
-1 x 8fach Display Board mit 8 Displays (7 Segmentanzeigen) 
+
+* 1 x Arcaze USB-Controller
+* 1 x Display Driver 3 oder 32
+* 1 x 8fach Display Board mit 8 Displays (7 Segmentanzeigen) 
 oder 1 x 2fach und 1 x 6fach Display Board  mit 8 Displays
-1 x Stufen-Drehschalter mit mindestens 3 Positionen
-3 x Taster
-4 x Drehencoder
+* 1 x Stufen-Drehschalter mit mindestens 3 Positionen
+* 3 x Taster
+* 4 x Drehencoder
 Optional
-3 x Low current LED
-```
+* 3 x Low current LED
+
 Über den Drehschalter wird das Funkgerät ausgewählt welches dargestellt und/oder konfiguriert werden soll.
 
 Einer der Taster ist zum aktivieren/deaktivieren des Funkgerätes. In der Regel wird darüber die Stromversorgung eingeschaltet.
