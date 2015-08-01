@@ -494,7 +494,7 @@ The listed files are important:
 
 The Files contain the following:
 
-**mainpanel_init.lua 
+#####mainpanel_init.lua 
 All displays and lamps are normally adequately commented.
  
 e.g.
@@ -512,7 +512,7 @@ SAI_Pitch: Needed as Label of the device and the displayed value.
 SAI_Pitch.arg_number = 63:  defines the ID used to pick out the data later.
 SAI_Pitch.output = {-1.0, 1.0}: -1.0, 1.0 is defining the range of the values.
 
-**devices.lua 
+#####devices.lua 
 Conatins the labels of the devices and the appropriate IDs.
 If the IDs in the annotation doesn’t match, you have to enumerate.
 
@@ -524,7 +524,7 @@ devices["ELEC_INTERFACE"] = counter()--1
 ELEC_INTERFACE: electrical interface, has the ID 1 
 
 
-**clickabledata.lua 
+#####clickabledata.lua 
 Includes all informations to the buttons, switches, rotarys and encoders.
 Normally the file includes a discription at the top. There the all the switches are explained.
 Entrys called „Cover“ are only for the switchguards and are not mandatory.
