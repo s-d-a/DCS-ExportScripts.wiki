@@ -102,8 +102,6 @@ Es ist mögliche mehre IP Adressen und Ports für unterschiedliche Hardware anzu
 Die Variable „gES_HARDWAREExport“ gibt an ob Daten an (alle) Hardware Ansteuerungssoftware exportiert werden sollen.
 Hier kann „true“ oder „false“ angeben werden.
 
-Die Zeile „gES_HARDWARE = {}“ darf nicht verändert werden.
-
 Die Zeilen
 ```lua
 gES_HARDWARE[1] = {}
