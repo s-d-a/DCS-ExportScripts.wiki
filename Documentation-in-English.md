@@ -617,7 +617,7 @@ false, false,: these values are not used for our purpose.
 {0.15, 0.85}: are the values of arg_lim, and defines the range of values for this rotary-switch.
 0.15 to 0.85 gives 70 possible values with a accuracy of 0.1. 
 
-###Welche Daten kommen nun wohin? 
+###Which data come now where? 
 
 All IDs (arg_number) from the mainpanel_init.lua-file has to be inserted to the "gES_GlassCockpitConfigEveryFrameArguments" variable (table type) in the export-file (copy of your Empty-DCS.lua)
 
