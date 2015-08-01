@@ -1,3 +1,23 @@
+##Table of contents
+
+1. **[Hinweis](#notice)**
+2. **[Installation](#Installation)**
+3. **[Configuration](#Configuration)**
+4. **[Exports Modules](#ExportsModules)**
+  * **[A-10C.lua](#A-10C)**
+  * **[SU-25T.lua](#SU-25T)**
+5. **[Generic Radio for DCS-Modules](#Generic)**
+6. **[Help functions](#Help)**
+7. **[Errormessages](#Errormessages)**
+8. **[Additional infos](#infos)**
+9. **[Create your own export-file for DCS](#Create)**
+  * **[mainpanel_init.lua](#mainpanel_init)**
+  * **[devices.lua](#devices)**
+  * **[clickabledata.lua](#clickabledata)**
+10. **[Which data come now where?](#data)**
+11. **[Speciall functions of all the different devices](#Speciall)**
+
+<a name="Notice" />
 ##Hinweis##
 
 Dies ist ein universell einsetzbares Export Script für DCS.
@@ -27,6 +47,7 @@ Die zu exportierenden Module lassen sich recht einfach erweitern. Dazu müssen n
 Das Export Script unterstützt den Einzel- und Mehrspieler-Modus, sowie das Wechseln der Flugzeuge während die Simulation läuft (RAlt + J).
 
 ---
+<a name="Installation" />
 ##Installation##
 >**WICHTIG**:
 Von eventuell vorhandenen Dateien bitte vorher eine Sicherheitskopie machen.
@@ -38,6 +59,7 @@ Kopieren der beiden enthaltenen Ordner „Scripts“ und „ExportsModules“ in
 `C:\Users\<USER>\Saved Games\DCS\`
 
 ---
+<a name="Configuration" />
 ##Konfigurieren##
 >**WICHTIG**:
 Zum Editieren der LUA Dateien bitte einen vernünftigen Editor benutzen, z.B. [Notepad++](http://notepad-plus-plus.org/)
@@ -208,6 +230,7 @@ DAC:
 ```
 
 ---
+<a name="ExportsModules" />
 ##ExportsModules##
 
 Der Ordner „ExportsModules“ enthält die einzelnen Modul spezifischen Dateien, z.B. A-10C.lua oder Su-25T.lua .
@@ -217,7 +240,7 @@ In diesen Dateien sind alle Exportierbaren Daten der jeweiligen Module aufgefüh
 
 Hier ein paar exemplarische Beispiele für ein DCS und ein Flaming Cliffs Modul.
 
-
+<a name="A-10C" />
 ###A-10C.lua###
 
 Die A-10C ist ein voll durch simuliertes DCS Modul. Diese Module beinhalten sehr genau simulierte einzelne Systeme und ein anklickbares Cockpit.
@@ -318,7 +341,7 @@ Alle DCS Modul Dateien sind ähnlich aufgebaut und ausreichend kommentiert.
 Zusätzlich sind alle für DAC interessanten Ausgaben bereits eingetragen, sodass die Dateien im Regelfall nicht bearbeitet werden brauchen.
 
 
-
+<a name="SU-25T" />
 ###Su-25T.lua###
 
 Die Su-25T entspricht einem Flaming Cliffs Modul und wird hier stellvertretenden für alle bereits verfügbaren Flaming Cliffs Flugzeuge beschrieben.
@@ -370,6 +393,7 @@ Als Beispiel sei hier das Radar Warn-System genannt, das in den US Flugzeugen di
 
 
 ---
+<a name="Generic" />
 ##Generisches Funkgerät für die DCS Module##
 
 Für einige der DCS Module existiert ein „Generisches Funkgerät“ (genericRadio) in Form eines speziellen Funktion innerhalb des Export Scriptes.
@@ -421,6 +445,7 @@ Die vier Drehencoder müssen auf einen Wertebereich von 0.0 bis 2.0 eingestellt 
 
 
 ---
+<a name="Help" />
 ##Hilfsfunktionen##
 
 In den einzelnen Modul Exportdateien befinden sich diverse (teils auskommentierte) Beispiele, mit speziellen Funktionen die so nicht von LUA bereitgestellt werden.
@@ -458,6 +483,7 @@ Die Funktion „dump()“ lässt sich am sinnvollsten mit der Funktion „WriteT
 Z.B. WriteToLog(dump(gES_HARDWARE))
 
 ---
+<a name="Errormessages" />
 ##Fehlermeldung##
 
 Gibt es einen Fehler in einer der LUA Dateien, erscheint beim Start des Simulators eine entsprechende Fehlermeldung in der „DCS.log“ Datei.
@@ -485,6 +511,7 @@ Anhand dieser Informationen kann der Fehler lokalisiert und behoben werden.
 
 
 ---
+<a name="infos" />
 ##Informationen##
 
 Weiterführende Informationen zum Thema LUA gibt es auf der LUA Homepage unter [http://www.lua.org/manual/5.1/](http://www.lua.org/manual/5.1/)
@@ -497,6 +524,7 @@ Informationen zu den DCS Flaming Cliffs Export Funktionen gibt es unter [http://
 
 
 ---
+<a name="Create" />
 ##Erstellen einer Exportdatei für ein DCS Modul am Beispiel der A-10C##
 
 Öffnen des folgenden Ordners: 
@@ -509,7 +537,7 @@ Dort sind die drei folgenden Dateien von Interesse:
 * clickabledata.lua 
 
 Die Dateien enthalten folgende Inhalte: 
-
+<a name="mainpanel_init" />
 #####mainpanel_init.lua
 Enthält alle Anzeigen und Lampen, in der Regel sind die auch alle verständlich bezeichnet. 
 
@@ -528,7 +556,7 @@ Hier sind folgende Informationen von Interesse:
 SAI_Pitch: Als Bezeichnung des Gerätes und des damit angezeigten Wertes zu gebrauchen.
 SAI_Pitch.arg_number = 63: Die 63 ist die ID unter der die Daten später abgefragt werden .
 SAI_Pitch.output = {-1.0, 1.0}: -1.0, 1.0 der Wertebereich der zurückgegeben Daten .
-
+<a name="devices" />
 #####devices.lua
 Enthält die Device Bezeichnungen und die dazugehörigen IDs (es kann vorkommen das die Ids im Kommentar nicht stimmen, dann einfach von oben durch zählen). 
 
@@ -540,7 +568,7 @@ devices["ELEC_INTERFACE"] = counter()--1
 
 ELEC_INTERFACE: Elektrisches Interface, hat die ID 1 
 
-
+<a name="clickabledata" />
 #####clickabledata.lua
 
 Enthält alle Informationen zu den Tastern, Schaltern, Drehschalter und Drehregler. 
@@ -645,7 +673,7 @@ device_commands.Button_9: Wieder die Button Nummer.
 false, false: Diese Werte sind uninteressant. 
 
 {0.15, 0.85}: Sind die Werte von arg_lim, also der mögliche Wertebereich des Drehreglers. In diesem Fall von 0.15 bis 0.85, das sind bei einer Genauigkeit von 0.1 70 mögliche Werte. 
-
+<a name="data" />
 ###Welche Daten kommen nun wohin? ###
 
 Alle IDs (arg_number) aus der mainpanel_init.lua Datei kommen in die "gES_GlassCockpitConfigEveryFrameArguments" Variable (vom Typ Table) in der Export Datei (basierend auf Empty-DCS.lua). 
@@ -734,7 +762,7 @@ Alle Device IDs aus der "devices.lua" Datei kommen in den "Devices" Block, am be
 ---
 >**HINWEIS**:
 Alle Daten können auch innerhalb von D.A.C. im „MasterData“ Tab in den entsprechenden Tabellen eingetragen werden.
-
+<a name="Speciall" />
 ###Spezial Funktionen der einzelnen Devices###
 
 Einige Devices in dem simulierten Flugzeug haben spezielle Funktionen mit denen bestimmte Werte ausgelesen werden können.
