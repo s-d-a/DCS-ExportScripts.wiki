@@ -18,7 +18,7 @@
 11. [Speciall functions of all the different devices](#Speciall)
 
 <a name="Notice" />
-##Notice
+##1 Notice
 
 This is an universally insertable export script for DCS. It allows for the simultaneous export of data of different programs and hardware
 
@@ -45,7 +45,7 @@ This export script supports the single and multiplayer mode, as well as changing
 
 ***
 <a name="Installation" />
-##Installation
+##2 Installation
 
 
 >**IMPORTANT**:
@@ -57,7 +57,7 @@ Copy both the obtained folders „Scripts“ and „ExportsModules“ in the fil
 
 ---
 <a name="Configuration" />
-##Configuration
+##3 Configuration
 
 >**IMPORTANT**:
 For editing the LUA files please use a reasonable editor, e.g Notepad++
@@ -223,7 +223,7 @@ D.A.C.:
 
 ***
 <a name="ExportsModules" />
-##ExportsModules
+##4 ExportsModules
 
 The folder „ExportsModules“ contains the individual module specification files, e.g. A-10C.lua or Su-25T.lua .
 
@@ -373,7 +373,7 @@ Sadly the US-Modules use many displays, so we loose some infos we would need to 
 
 ***
 <a name="Generic" /> 
-##Generic Radio for DCS-Modules
+##5 Generic Radio for DCS-Modules
 
 For some DCS-Modules we made a special function in the export script for a „generc Radio“.
 
@@ -424,7 +424,7 @@ min: 0.0, max:2.0 and dent: 0.1
 
 ***
 <a name="Help" /> 
-##Help functions
+##6 Help functions
 
 In the different export-files (e.g. A-10C.lua) are many examples included for some special functions.
 Some of this functions are commented out.
@@ -461,7 +461,7 @@ e.g. WriteToLog(dump(gES_HARDWARE))
 
 ***
 <a name="Errormessages" />
-##Errormessages
+##7 Errormessages
 
 If there is a Error in one of the LUAs, during start of the simulation an erromessage will be written to the „DCS.log“ file.
 ```lua
@@ -487,7 +487,7 @@ So you can find the error and can try to fix it.
 
 ***
 <a name="infos" />
-##Additional infos
+##8 Additional infos
 
 More Infos to LUA can found on the LUA-Homepage
 http://www.lua.org/manual/5.1/
@@ -499,7 +499,7 @@ http://lockon.co.uk/en/dev_journal/lua-export/
 
 ***
 <a name="Create" />
-##Create your own export-file for DCS (A-10C as example)
+##9 Create your own export-file for DCS (A-10C as example)
 
 Open the following folder:
 "...\Eagle Dynamics\DCS World\Mods\aircraft\A-10C\Cockpit\Scripts\" 
@@ -634,7 +634,7 @@ false, false,: these values are not used for our purpose.
 0.15 to 0.85 gives 70 possible values with a accuracy of 0.1. 
 
 <a name="data" />
-###Which data come now where? 
+###10 Which data come now where? 
 
 All IDs (arg_number) from the mainpanel_init.lua-file has to be inserted to the "gES_GlassCockpitConfigEveryFrameArguments" variable (table type) in the export-file (copy of your Empty-DCS.lua)
 
@@ -706,7 +706,7 @@ Optional there is the possebility to edit the table with all this data via the �
 
 ***
 <a name="Speciall" />
-###Speciall functions of all the different devices 
+###11 Speciall functions of all the different devices 
 
 Some devices in the simulator for the chosen aircraft use special functions to read values.
 
