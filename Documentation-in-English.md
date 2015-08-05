@@ -23,9 +23,9 @@
 This is an universally insertable export script for DCS. It allows for the simultaneous export of data of different programs and hardware
 
 At present the following export formats are supported:
-* 	HELIOS in the version 1.3.19 (http://www.gadrocsworkshop.com/helios/) (Only supports the DCS Module A-10C, Ka-50 and in a limited capacity the SU-25T and the Flaming Cliffs Aircraft)
-* 	HawkTouch in version 1.5/1.6 (http://forums.eagle.ru/showthread.php?t=71729) with [GaugePack.dll](https://github.com/s-d-a/HT) in the version by hjpullmann.
-* 	D.A.C. (DCS Arcaze Connector) (…) to address the Arcaze USB Controller (http://wiki.simple-solutions.de/en/products/Arcaze/Arcaze-USB)
+* D.A.C. (DCS Arcaze Connector) ([DAC in GitHub](https://github.com/s-d-a/DAC)) to address the Arcaze USB Controller (http://wiki.simple-solutions.de/en/products/Arcaze/Arcaze-USB)
+* HawkTouch in version 1.5/1.6 (http://forums.eagle.ru/showthread.php?t=71729) with new [GaugePack.dll](https://github.com/s-d-a/HT) in the version by H-J-P
+* HELIOS in the version 1.3.19 (http://www.gadrocsworkshop.com/helios/) (Only supports the DCS Module A-10C, Ka-50 and in a limited capacity the SU-25T and the Flaming Cliffs Aircraft)
 
 and other Software/Hardware that obtain your data via a UDP network connection and then process it into a Key=Value Format.
 
