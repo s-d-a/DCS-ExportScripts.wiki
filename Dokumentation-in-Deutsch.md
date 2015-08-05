@@ -26,7 +26,7 @@ Dies ist ein universell einsetzbares Export Script für DCS.
 Es wird der gleichzeitige Export von Daten an verschiedene Software(Hardware)-Tools ermöglicht.
 
 Zur Zeit werden folgende Export-Formate unterstützt.
-* D.A.C. (DCS Arcaze Connector) ([DAC in GitHub](https://github.com/s-d-a/DAC)) um die Arcaze USB Controller anzusprechen (http://wiki.simple-solutions.de/en/products/Arcaze/Arcaze-USB)
+* D.A.C. (DCS Arcaze Connector) ([DAC in GitHub](https://github.com/s-d-a/DAC)) um die Arcaze USB Controller anzusprechen (http://wiki.simple-solutions.de/de/products/Arcaze/Arcaze-USB)
 * HawkTouch in der Version 1.5/1.6 (http://forums.eagle.ru/showthread.php?t=71729) mit der [neuen GaugePack.dll](https://github.com/s-d-a/HT)
 * HELIOS in der Version 1.3.19 (http://www.gadrocsworkshop.com/helios/) (Unterstützt nur die DCS Module A-10C, Ka-50 und im Eingeschränkten Umfang die SU-25T und die Flaming Cliffs Flugzeuge)
 
