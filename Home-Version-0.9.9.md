@@ -8,6 +8,6 @@ Die Software unterliegt der [LGPL Version 3](http://www.gnu.org/licenses/lgpl-3.
 
 
 ---
-[Dokumentation in Deutsch](../wiki/099/Dokumentation-in-Deutsch)
+[Dokumentation in Deutsch](../wiki/Dokumentation-in-Deutsch-Version-0.9.9-BETA)
 
-[Documentation in English](../wiki/099/Documentation-in-English)
+[Documentation in English](../wiki/Documentation-in-English)
