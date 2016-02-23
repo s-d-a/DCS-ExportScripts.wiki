@@ -222,16 +222,15 @@ Daraus resultiert, dass bei diesen Modulen sämtliche Informationen einzelner Ge
 Grundsätzlich sind die Dateien für die DCS Module in mehre Blöcken unterteilt.
 
 ```lua
-gES_GlassCockpitConfigEveryFrameArguments
-gES_GlassCockpitConfigArguments
-ProcessGlassCockpitDCSConfigHighImportance()
-ProcessGlassCockpitDCSConfigLowImportance()
-ProcessHARDWAREConfigHighImportance()
-ProcessHARDWAREConfigLowImportance()
-genericRadio()
+ExportScript.ConfigEveryFrameArguments = {}
+ExportScript.ConfigArguments = {}
+ExportScript.ProcessIkarusDCSConfigHighImportance()
+ExportScript.ProcessIkarusDCSConfigLowImportance()
+ExportScript.ProcessDACConfigHighImportance()
+ExportScript.ProcessDACConfigLowImportance()
 ```
 
-Die ersten beiden Blöcke sind Variablen und enthalten die Informationen welche Daten an die Glascockpit Software geschickt werden.
+Die ersten beiden Blöcke sind Variablen und enthalten die Informationen welche Daten generell exportiert werden sollen.
 
 Der Inhalt der Variablen ist wie folgt aufgebaut:
 
@@ -243,75 +242,49 @@ DCS ID: 4
 Ausgabe Format: "%.4f" bedeutet eine Fließkommazahl mit 4 Nachkommastellen
 Als Kommentar: AOA (als Beschreibung was der Wert für Daten angibt)
 
-Unter der ID 4 ist bei der A-10C der AOA Wert gelistet und für die Glascockpit Software wird das Ganze als Fließkommazahl mit 4 Nachkommastellen ausgegeben.
-Bei der Glascockpit Software kommt das ganze also als „4=0.5486“ an.
+Unter der ID 4 ist bei der A-10C der AOA Wert gelistet. Dieser Wert wird als Fließkommazahl mit 4 Nachkommastellen ausgegeben. Bei der Software kommt das ganze also als „4=0.5486“ an.
 
-Die Variable „gES_GlassCockpitConfigEveryFrameArguments“ enthält die Informationen zu den Zeitkritischen Werten, z.B. die Werte der Instrumente und Statuslampen.
+Die Variable „ExportScript.ConfigEveryFrameArguments“ enthält die Informationen zu den Zeitkritischen Werten, z.B. die Werte der Instrumente und Statuslampen.
 
-Die Variable „gES_GlassCockpitConfigArguments“ enthält die Informationen zu den sonstigen Werten, z.B. Schalterstellungen.
+Die Variable „ExportScript.ConfigArguments“ enthält die Informationen zu den sonstigen Werten, z.B. Schalterstellungen.
 
-Die beiden Funktionen „ProcessGlassCockpitDCSConfigHighImportance“ und „ProcessGlassCockpitDCSConfigLowImportance“  können Informationen zu Werten enthalten die erst errechnet oder mit speziellen Funktionen ermittelt werden.
-Des weiteren enthalten diese Funktionen unterschiedliche Blöcke für die verschiedenen Glascockpit Software Versionen.
+Die beiden Funktionen „ExportScript.ProcessIkarusDCSConfigHighImportance()“ und „ExportScript.ProcessIkarusDCSConfigLowImportance()“ können Informationen zu Werten enthalten die erst errechnet oder mit speziellen Funktionen ermittelt werden. Die hier ermittelten Werte werden an Ikarus ausgegeben. 
+
 Zum Beispiel werden hier die Funkfrequenzen ermittelt.
 
 ```lua
 local lUHFRadio = GetDevice(54) 
-SendData(2000, string.format("%7.3f", lUHFRadio:get_frequency()/1000000))
+ExportScript.Tools.SendData(2002, string.format("%7.3f", lUHFRadio:get_frequency()/1000000))
 ```
 
 Die erste Zeile erzeugt eine lokale Variable mit den Informationen des Gerätes mit der ID 54, dies ist in der A-10C das UHF Radio.
 Die Device ID stehen in der „devices.lua“ Datei, im Pfad „...\Eagle Dynamics\DCS World\Mods\aircraft\A-10C\Cockpit\Scripts\“
 
-In der zweiten Zeile werden die Daten ausgelesen, umgerechnet, formatiert und mit der Funktion SendData an die Glascockpit Software übertragen.
-SendDaten(): ist die Funktion, mit der die Daten an die Glascockpit Software übertragen werden.
-2000: ist der Key unter dem die Glascockpit Software die Daten empfängt/erwartet
+In der zweiten Zeile werden die Daten ausgelesen, umgerechnet, formatiert und mit der Funktion ExportScript.Tools.SendData() an Ikarus übertragen.
+
+ExportScript.Tools.SendDaten(): ist die Funktion, mit der die Daten an die Glascockpit Software übertragen werden.
+
+2002: ist der Key unter dem Ikarus die Daten empfängt/erwartet
+
 string.format(): ist eine LUA Funktion mit der Daten Formatiert werden können (mehr dazu in der offiziellen [LUA Dokumentation](http://www.lua.org/manual/5.1/manual.html#pdf-string.format) )
+
 „%7.3f“: der angegebene Wert wird als Fließkommazahl mit 7 Stellen vor und drei Stellen nach dem Komma ausgegeben.
+
 lUHFRadio:get_frequency(): es wird die Spezial Funktion get_frequency() des UHF Radio Devices aufgerufen, diese Funktion gibt die aktuell eingestellte Frequenz des Funkgerätes als Dezimalzahl in Hz zurück
+
 /1000000: die Frequenz des Funkgerätes wird durch 1000000 geteilt um die Frequenz in MHz zu ermitteln
 
-Die Funktion „ProcessGlassCockpitDCSConfigHighImportance“ wird öfters aufgerufen als die Funktion „ProcessGlassCockpitDCSConfigLowImportance“ und eignet sich daher eher für Zeitkritische Werte.
+Die Funktion „ExportScript.ProcessIkarusDCSConfigHighImportance()“ wird öfters aufgerufen als die Funktion „ExportScript.ProcessIkarusDCSConfigLowImportance()“ und eignet sich daher eher für Zeitkritische Werte.
 
-Die beiden Funktionen „ProcessHARDWAREConfigHighImportance“ und „ProcessHARDWAREConfigLowImportance“ entsprechen den beiden oben genannten Funktionen und sind für die Ausgabe an die Hardware zuständig.
+Die beiden Funktionen „ExportScript.ProcessDACConfigHighImportance()“ und „ExportScript.ProcessDACConfigLowImportance()“ entsprechen den beiden oben genannten Funktionen und sind für die Ausgabe an die Hardware zuständig.
 
 Hier werden die entsprechenden Daten aus dem Simulator ausgelesen, gegebenenfalls noch einmal aufgearbeitet und dann an die Hardware ausgegeben.
 
-Alle hier bereits eingetragen Datenabfragen/Ausgaben werden an die erste, in der „Export.lua“ Datei eingetragene Hardware gesendet.
-Dies ist im Normalfall ein Arcaze USB Controller, der die Daten über die DAC Software bekommt.
-Aus diesem Grund werden hier nur Daten ausgegeben, die mit einem Arcaze USB Controller darstellbar sind. Dies sind LEDs und 7 Seqment-Displays.
+Alle hier bereits eingetragen Datenabfragen/Ausgaben werden an alle, in der „Config.lua“ Datei eingetragene DAC Installationen gesendet. Hier werden nur Daten ausgegeben, die mit einem Arcaze USB Controller darstellbar sind. Dies sind LEDs und 7 Seqment-Displays.
 
 
-Ein Beispiel für die Daten Ermittlung und Übertragung.
-
-```lua
-SendDataHW("404",  mainPanelDevice:get_argument_value(404)) -- MASTER_WARNING_LAMP
-```
-
-SendDataHW(): ist die Funktion, mit der die Daten an die Hardware übertragen werden.
-„404“: ist der Key unter dem D.A.C. die Daten empfängt/erwartet, dieser Key ist bereits in der A-10C Konfigurationsdatei für DAC hinterlegt
-
-mainPanelDevice:get_argument_value():
-mainPanelDevice enthält alle Daten des Flugzeuges, die Daten können aber nur über die Spezial Funktion get_argument_value() abgefragt werden.
-
-404: ist die ID mit der die Funktion get_argument_value() weiß welche Daten abgefragt werden sollen.
-Die ID kann aus den beiden Glascockpit Software Variablen „gES_GlassCockpitConfigEveryFrameArguments“ und „gES_GlassCockpitConfigArguments“ übernommen werden. Gegebenenfalls findet sich auch noch weitere IDs in der LUA Datei „mainpanel_init.lua“ im Pfad „...\Eagle Dynamics\DCS World\Mods\aircraft\A-10C\Cockpit\Scripts\“.
-
-Die Funktion „SendDataHW()“ kennt noch einen dritten optionalen Parameter, nämlich die ID an welcher Hardware die Daten geschickt werden sollen.
-
-```lua
-SendDataHW("404",  mainPanelDevice:get_argument_value(404), 2)
-```
-
-Hier werden die gleichen Daten, wie oben beschrieben, an die zweite, in der „Export-lua“ Datei eingetragene, Hardware gesendet.
-
-Zusätzlich werden innerhalb der beiden Funktionen „ProcessHARDWAREConfigHighImportance“ und „ProcessHARDWAREConfigLowImportance“ Daten ermittelt, aufbereitet und ausgegeben die nicht über „mainPanelDevice:get_argument_value()“ abfragbar sind.
-Dies hier zu erklären würde den Rahmen dieser Installations- und Konfigurationsanleitung sprengen.
-Für weitere Informationen schaut den kommentieren Programmcode an.
-
-Die Funktion  „genericRadio“ wird später in der Dokumentaion ausführlich erklärt.
-
-Alle DCS Modul Dateien sind ähnlich aufgebaut und ausreichend kommentiert.
-Zusätzlich sind alle für DAC interessanten Ausgaben bereits eingetragen, sodass die Dateien im Regelfall nicht bearbeitet werden brauchen.
+Das verarbeiten der Daten erfolgt wie oben beschrieben.
+Die Daten werden aber über die Funktion „ExportScript.Tools.SendDataDAC()“ exportiert. Alle in der „Config.lua“ Datei eingetragenen Ziel IP/Ports bekommen die selben Daten geliefert.
 
 
 <a name="SU-25T" />
