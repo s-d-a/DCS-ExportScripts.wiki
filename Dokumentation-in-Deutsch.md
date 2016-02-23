@@ -262,7 +262,7 @@ Die Device ID stehen in der „devices.lua“ Datei, im Pfad „...\Eagle Dynami
 
 In der zweiten Zeile werden die Daten ausgelesen, umgerechnet, formatiert und mit der Funktion ExportScript.Tools.SendData() an Ikarus übertragen.
 
-ExportScript.Tools.SendDaten(): ist die Funktion, mit der die Daten an die Glascockpit Software übertragen werden.
+ExportScript.Tools.SendDaten(): ist die Funktion, mit der die Daten an Ikarus übertragen werden.
 
 2002: ist der Key unter dem Ikarus die Daten empfängt/erwartet
 
