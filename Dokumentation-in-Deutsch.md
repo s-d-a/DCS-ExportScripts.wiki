@@ -387,13 +387,13 @@ Die vier Drehencoder müssen auf einen Wertebereich von 0.0 bis 2.0 eingestellt 
 ##6 Hilfsfunktionen##
 
 In den einzelnen Modul Exportdateien befinden sich diverse (teils auskommentierte) Beispiele, mit speziellen Funktionen die so nicht von LUA bereitgestellt werden.
-Diese Funktionen sind innerhalb der „Export.lua“ Datei definiert und beschrieben.
+Diese Funktionen sind innerhalb der „Tools.lua“ Datei definiert und beschrieben.
 
-Eine der wichtigsten Funktionen zum Überprüfen von Daten ist die Funktion „dump()“.
-Die Funktion „dump()“ ist ähnlich der Funktion var_dump() aus PHP und gibt Informationen zu dem übergeben Wert zurück.
-„dump()“ kann mit allen LUA Typen umgehen und gibt detaillierte Informationen zu den einzelnen Werten zurück.
+Eine der wichtigsten Funktionen zum Überprüfen von Daten ist die Funktion „ExportScript.Tools.dump()“.
+Die Funktion „ExportScript.Tools.dump()“ ist ähnlich der Funktion var_dump() aus PHP und gibt Informationen zu dem übergeben Wert zurück.
+„ExportScript.Tools.dump()“ kann mit allen LUA Typen umgehen und gibt detaillierte Informationen zu den einzelnen Werten zurück.
 
-Dies kann wie folgt aussehen, z.B. Ausgabe der Variable „gES_HARDWARE“ ( dump(gES_HARDWARE) ).
+Dies kann wie folgt aussehen, z.B. Ausgabe der Variable „ExportScript.Config.DAC“ ( ExportScript.Tools.dump(ExportScript.Config.DAC) ).
 
 ```lua
 {
@@ -410,15 +410,15 @@ Dies kann wie folgt aussehen, z.B. Ausgabe der Variable „gES_HARDWARE“ ( dum
 }
 ```
 
-Man kann hier erkennen wie der Inhalt der Variable „gES_HARDWARE“ aufgebaut ist.
+Man kann hier erkennen wie der Inhalt der Variable „ExportScript.Config.DAC“ aufgebaut ist.
 Bei den einzelnen Werten wird auch immer der Typ der Daten und die Daten selber angeben.
 
 Die ist wichtig, falls unklar ist wie die Daten weiter zu verarbeiten sind.
 
-Die Funktion „dump()“ lässt sich am sinnvollsten mit der Funktion „WriteToLog()“ einsetzen.
-„WriteToLog()“ schreibt die übergeben Daten in die Export.log Datei.
+Die Funktion „ExportScript.Tools.dump()“ lässt sich am sinnvollsten mit der Funktion „ExportScript.Tools.WriteToLog()“ einsetzen.
+„ExportScript.Tools.WriteToLog()“ schreibt die übergeben Daten in die Export.log Datei.
 
-Z.B. WriteToLog(dump(gES_HARDWARE))
+Z.B. ExportScript.Tools.WriteToLog(ExportScript.Tools.dump(ExportScript.Config.DAC))
 
 ---
 <a name="Errormessages" />
@@ -434,7 +434,7 @@ Beispiel:
 stack traceback: 
     [C]: ? 
     [string "C:\Users\...\Saved Games\DCS\Ex..."]:327: in function 'StatusLamp' 
-    [string "C:\Users\...\Saved Games\DCS\Ex..."]:151: in function 'ProcessHARDWARELowImportance' 
+    [string "C:\Users\...\Saved Games\DCS\Ex..."]:151: in function 'ExportScript.ProcessIkarusDCSConfigLowImportance' 
     [string "C:\Users\...\Saved Games\DCS\Sc..."]:251: in function <[string "C:\Users\...\Saved Games\DCS\Sc..."]:192>.
 ...
 ```
@@ -446,6 +446,8 @@ Danach gibt es eine mehr oder weniger genaue Fehlerbeschreibung.
 Die Zeilen darunter geben an, welche Funktionen aufgerufen wurden bis der Fehler auftrat.
 
 Anhand dieser Informationen kann der Fehler lokalisiert und behoben werden.
+
+Falls in der Log-Datei keine Fehlermeldung erscheint, aber trotzdem kein Datenexport erfolgt, kann das aktivieren des Debug Modus in der „Config.lua“ mehr Informationen liefern.
 
 
 ---
