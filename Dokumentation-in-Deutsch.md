@@ -494,9 +494,14 @@ SAI_Pitch.controller = controllers.SAI_Pitch
 ```
 
 Hier sind folgende Informationen von Interesse: 
+
 SAI_Pitch: Als Bezeichnung des Gerätes und des damit angezeigten Wertes zu gebrauchen.
-SAI_Pitch.arg_number = 63: Die 63 ist die ID unter der die Daten später abgefragt werden .
-SAI_Pitch.output = {-1.0, 1.0}: -1.0, 1.0 der Wertebereich der zurückgegeben Daten .
+
+SAI_Pitch.arg_number = 63: Die 63 ist die ID unter der die Daten später abgefragt werden.
+
+SAI_Pitch.output = {-1.0, 1.0}: -1.0, 1.0 der Wertebereich der zurückgegeben Daten.
+
+Gegebenenfalls sind einige Definitionen in extra Dateien ausgelagert und werden dann über einen dofile() Aufruf importiert.
 
 <a name="devices" />
 #####devices.lua
@@ -619,7 +624,7 @@ false, false: Diese Werte sind uninteressant.
 <a name="data" />
 ###10 Welche Daten kommen nun wohin? ###
 
-Alle IDs (arg_number) aus der mainpanel_init.lua Datei kommen in die "gES_GlassCockpitConfigEveryFrameArguments" Variable (vom Typ Table) in der Export Datei (basierend auf Empty-DCS.lua). 
+Alle IDs (arg_number) aus der mainpanel_init.lua Datei kommen in die "ExportScript.ConfigEveryFrameArguments" Variable (vom Typ Table) in der Export Datei (basierend auf Empty-DCS.lua). 
 
 Das dazugehörige Format ergibt sich aus dem angegeben Wertebereich, ist aber meistens eine Fließkommazahl.
 
@@ -628,10 +633,6 @@ Als Beschreibung (in Form eines Kommentars) wird die Bezeichnung der Anzeige ang
 ```lua
 [216] = "%0.1f",	-- APU_FIRE
 ```
-
-Die IDs können auch schon in der "ProcessHARDWAREConfigHighImportance" Funktion eingetragen werden.
-
-Siehe das dortige Beispiel.
 
 Die Selben IDs kommen auch in die dazugehörige D.A.C. XML Datei (basierend auf Empty-DCS.xml) in den "DCS_ID" Bereich. 
 
@@ -651,8 +652,10 @@ Durch die Angabe des Types erscheint der Parameter innerhalb von D.A.C. auf dem 
 
 Als weiterer Type ist „Display“ vorgesehen. Dieser Type ist nur für 7-Segment-Anzeigen vorgesehen (z.B. Funk Frequenzen), damit die Einträge auf dem Display Tab erscheinen.
 
+Alle IDs der Analogen Instrumente (Zeiger,...) brauchen nicht in der D.A.C. Datei gespeichert werden, da D.A.C. die Daten nicht darstellen kann.
 
-Alle Schalter/Regler IDs aus der "clickabledata.lua" Datei kommen in die "gES_GlassCockpitConfigArguments" Variable (vom Typ Table) in der Export Datei (basierend auf Empty-DCS.lua). 
+
+Alle Schalter/Regler IDs aus der "clickabledata.lua" Datei kommen in die "ExportScript.ConfigArguments" Variable (vom Typ Table) in der Export Datei (basierend auf Empty-DCS.lua). 
 
 Das dazugehörige Format ergibt sich aus dem angegeben Wertebereich, ist aber meistens eine Fließkommazahl.
 
@@ -668,13 +671,15 @@ Den leeren Datenblock vorher ein paar Mal kopieren.
 
 Hier wird es aber ein wenig komplizierter.
 
-In <ID></ID> kommt eine fortlaufende Zahl rein, beginnend bei 1. 
+In `<ID></ID>` kommt eine fortlaufende Zahl rein, beginnend bei 1. 
 
-In <DeviceID></DeviceID> kommt die zum Gerät passende Device ID aus der "devices.lua" Datei, z.B. 12. 
+In `<DeviceID></DeviceID>` kommt die zum Gerät passende Device ID aus der "devices.lua" Datei, z.B. 12. 
 
-In <ButtonID></ButtonID> kommt die zugehörige Button Nummer, z.B. 1. 
+In `<ButtonID></ButtonID>` kommt die zugehörige Button Nummer, z.B. 1. 
 
-In <Discription></Discription> kommt eine passende Beschreibung was der Schalter macht. 
+In `<Discription></Discription>` kommt eine passende Beschreibung was der Schalter macht. 
+
+In `<DcsID></DcsID>` kommt die DCS Argument Nummer.
 
 ```xml
 <Clickabledata> 
@@ -683,6 +688,7 @@ In <Discription></Discription> kommt eine passende Beschreibung was der Schalter
 	<ButtonID>1</ButtonID> 
 	<Discription>Emergency Jettison External Stores</Discription> 
 	<Type>Switch</Type>
+	<DcsID>101</DcsID>
 </Clickabledata> 
 ```
 
@@ -711,13 +717,13 @@ Alle Daten können auch innerhalb von D.A.C. im „MasterData“ Tab in den ents
 
 Einige Devices in dem simulierten Flugzeug haben spezielle Funktionen mit denen bestimmte Werte ausgelesen werden können.
 
-Um diese Funktionen zu finden muss einmalig der folgende Codebereich aktiviert werden (Kommentarzeichen entfernen am Ende der „ProcessHARDWAREConfigLowImportance“ Funktion).
+Um diese Funktionen zu finden muss einmalig der folgende Codebereich aktiviert werden (Kommentarzeichen entfernen am Ende der „ExportScript.ProcessDACConfigLowImportance()“ Funktion).
 ```lua
 local ltmp1 = 0 
 for ltmp2 = 1, MAX-ID, 1 do 
     ltmp1 = GetDevice(ltmp2) 
-    WriteToLog(ltmp2..': '..dump(ltmp1)) 
-    WriteToLog(ltmp2..' (metatable): '..dump(getmetatable(ltmp1))) 
+    ExportScript.Tools.WriteToLog(ltmp2..': '..ExportScript.Tools.dump(ltmp1)) 
+    ExportScript.Tools.WriteToLog(ltmp2..' (metatable): '..ExportScript.Tools.dump(getmetatable(ltmp1))) 
 end
 ``` 
 MAX-ID muss durch die höchste ID aus der device.lua Datei ersetzt werden.
@@ -794,12 +800,12 @@ Das wäre hier „get_sideslip“, „get_bank“ und „ get_pitch“. Die Beze
 }
 ``` 
 
-Die ID 54 ist bei der A-10C das UHF Radio, hier sind die beiden Funktion „ get_frequency“ und „is_on“ interessant.
+Die ID 54 ist bei der A-10C das UHF Radio, hier sind die beiden Funktion „get_frequency“ und „is_on“ interessant.
 
 Auf dieser Art lassen sich viele spezielle Funktionen ermitteln mit denen viele Daten über das Export Script zurückgegeben werden können.
 
 Wie man diese Funktionen verwendet muss im Einzelfall ausprobiert werden, hilfreich ist es sich das Vorgehen dabei in den bereits existierten Export Scripten ab zuschauen.
 
-Am besten verwendet man die Spezial Funktionen in der Funktion „ProcessHARDWAREConfigLowImportance“ des Export Scriptes.
+Am besten verwendet man die Spezial Funktionen in der Funktion „ExportScript.ProcessDACConfigLowImportance()“ des Export Scriptes.
 Dann werden die Funktionen nicht so häufig aufgerufen und erzeugen dadurch auch nicht eine höhere Systemlast.
 
