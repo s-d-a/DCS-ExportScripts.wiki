@@ -333,11 +333,11 @@ Als Beispiel sei hier das Radar Warn-System genannt, das in den US Flugzeugen di
 <a name="Generic" />
 ##5 Generisches Funkgerät für die DCS Module##
 
-Für einige der DCS Module existiert ein „Generisches Funkgerät“ (genericRadio) in Form eines speziellen Funktion innerhalb des Export Scriptes.
+Für einige der DCS Module existiert ein „Generisches Funkgerät“ (genericRadio) in Form eines speziellen Funktion die innerhalb des Export Scriptes konfiguriert und aufgerufen wird.
 
 Mit Hilfe des Generischen Funkgerätes lassen sich die verschiedenen Funkgeräte eines Flugzeuges über eine Hardware bedienen.
 
-Diese Funktion arbeitet ausschließlich mit DAC zusammen, da hier einige spezielle Funktionen von DAC und des Arcaze USB Controllers benutzt werden.
+Diese Funktion arbeitet ausschließlich mit D.A.C. zusammen, da hier einige spezielle Funktionen von D.A.C. und des Arcaze USB Controllers benutzt werden.
 
 Folgende Hardware wird vorausgesetzt:
 
@@ -346,10 +346,11 @@ Folgende Hardware wird vorausgesetzt:
 * 1 x 8fach Display Board mit 8 Displays (7 Segmentanzeigen) 
 oder 1 x 2fach und 1 x 6fach Display Board  mit 8 Displays
 * 1 x Stufen-Drehschalter mit mindestens 3 Positionen
-* 3 x Taster
+* 4 x Taster
 * 4 x Drehencoder
+
 Optional
-* 3 x Low current LED
+* 4 x Low current LED
 
 Über den Drehschalter wird das Funkgerät ausgewählt welches dargestellt und/oder konfiguriert werden soll.
 
@@ -359,7 +360,7 @@ Auf dem Display wird mit den ersten beiden Stellen der Preset Channel angezeigt 
 
 Sofern das Funkgerät die Möglichkeit hat zwischen einer Manuellen Frequenzeingabe und der Auswahl eines Preset Channels zu wählen, lässt sich über eine weitere Taste dazwischen umschalten. Wurde die Preset Channel Einstellung aktiviert, erscheint im Display die jeweilige Frequenz des Preset Channels (dies entspricht nicht der Anzeige in der Simulation).
 
-Die dritte Taste ist für die Aktivierung der Rauschunterdrügung (Squelch) da.
+Die dritte Taste ist für die Aktivierung der Rauschunterdrückung (Squelch) da.
 
 Die vierte Taste ist zum laden oder speichern von Preset Channels da (abhängig vom Modul und Funkgerät).
 
@@ -369,13 +370,13 @@ Zwei Drehencoder sind für die Frequenz Einstellung zuständig, wobei der eine d
 
 Der vierte Drehencoder ist für die Lautstärkeregelung zuständig.
 
-Über die drei LEDs kann der Power, der Preset und der Squelch Status des Funkgerätes angezeigt werden.
+Über die vier LEDs kann der Power, der Preset, der Squelch und gegebenenfalls das Laden des Presets Status des Funkgerätes angezeigt werden.
 
 
 Teilweise unterstützen einige Funkgeräte nicht alle Funktionen des Generischen Funkgerätes, manchmal ist es auch anders herum.
 
 
-Bei den Einstellungen innerhalb von DAC ist zu beachten, dass die drei Taster (Power, Preset, Squelch) und der Drehschalter keinen Off Wert senden.
+Bei den Einstellungen innerhalb von DAC ist zu beachten, dass die vier Taster (Power, Preset, Squelch, Load) und der Drehschalter keinen Off Wert senden.
 
 Die vier Drehencoder müssen auf einen Wertebereich von 0.0 bis 2.0 eingestellt werden, die Schrittweite muss 0.1 betragen.
 
