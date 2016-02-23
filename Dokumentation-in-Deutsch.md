@@ -23,26 +23,25 @@
 ##1 Hinweis##
 
 Dies ist ein universell einsetzbares Export Script für DCS.
-Es wird der gleichzeitige Export von Daten an verschiedene Software(Hardware)-Tools ermöglicht.
+Es wird der gleichzeitige Export von Daten an Glasscockpitsoftware und I/O Hardware ermöglicht.
 
 Zur Zeit werden folgende Export-Formate unterstützt.
 * D.A.C. (DCS Arcaze Connector) ([DAC in GitHub](https://github.com/s-d-a/DAC)) um die Arcaze USB Controller anzusprechen (http://wiki.simple-solutions.de/de/products/Arcaze/Arcaze-USB)
-* HawkTouch in der Version 1.5/1.6 (http://forums.eagle.ru/showthread.php?t=71729) mit der [neuen GaugePack.dll](https://github.com/s-d-a/HT)
-* HELIOS in der Version 1.3.19 (http://www.gadrocsworkshop.com/helios/) (Unterstützt nur die DCS Module A-10C, Ka-50 und im Eingeschränkten Umfang die SU-25T und die Flaming Cliffs Flugzeuge)
+* Ikarus von [H-J-P](https://github.com/H-J-P/), unsere neue Glasscockpitsoftware 
 
 und andere Software/Hardware die ihre Daten über eine UDP Netzwerkverbindung bekommen und die Daten in einem Key=Value Format verarbeiten.
 
-Das Export Script Paket ist in zwei grobe Bereiche unterteilt.
-Einmal in das Script „Export.lua“ unter dem Pfad „%USERPROFILE%\Saved Games\DCS\Scripts\“
+Das ExportScript Paket ist zwei grobe Bereiche unterteilt, die Programmlogik und die Modul spezifischen Logik. 
+Die Skripte „Config.lua“ und „ExportScript.lua“ unter dem Pfad „%USERPROFILE%\Saved Games\DCS\Scripts\DCS-ExportScript\“
 
-`C:\Users\<USER>\Saved Games\DCS\Scripts\Export.lua`
+`C:\Users\<USER>\Saved Games\DCS\Scripts\DCS-ExportScript\`
 
-Und dann noch der Order „ExportsModules“ mit den jeweiligen Einstellungen für die DCS Module, unter dem Pfad „%USERPROFILE%\Saved Games\DCS\ExportsModules\“
+und die Skripte „Tools.lua“ und „genericRadio.lua“ in dem dortigen Unterordner „lib“ sind für die ganze Steuerung und Logik des Datenexportes zuständig.
+Die Modul spezifischen Skripte befinden sich in dem Ordner „ExportsModules“ im Pfad „%USERPROFILE%\Saved Games\DCS\Scripts\DCS-ExportScript\ExportsModules\“
 
-`C:\Users\<USER>\Saved Games\DCS\ExportsModules\`
+`C:\Users\<USER>\Saved Games\DCS\Scripts\DCS-ExportScript\ExportsModules\`
 
-In der Datei „Export.lua“ werden die Grundsätzlichen Einstellungen getätigt.
-Im Ordner „ExportsModules“ befinden sich die einzelnen Dateien für die DCS Module, z.B. „A-10C.lua“. Hier werden jeweils die Einstellungen für die einzelnen Module getätigt.
+In der Datei „Config.lua“ werden die Grundsätzlichen Einstellungen getätigt.
 
 Die zu exportierenden Module lassen sich recht einfach erweitern. Dazu müssen nur alle Informationen über die zu exportierenden Daten in einer neuen Datei geschrieben werden. Diese Datei muss unter dem Namen des entsprechenden Moduls im Ordner „ExportsModules“ gespeichert werden. Wie die Dateien aufgebaut sein müssen steht weiter unten, oder ist in den bereits vorhandenen Dateien dokumentiert.
 
@@ -56,9 +55,16 @@ Von eventuell vorhandenen Dateien bitte vorher eine Sicherheitskopie machen.
 
 Temporäres Entpacken des Zip-Archiv auf dem Desktop.
 
-Kopieren der beiden enthaltenen Ordner „Scripts“ und „ExportsModules“ in den Dateipfad „%USERPROFILE%\Saved Games\DCS\“
+Kopieren des enthaltenen Ordners „Scripts“ in den Dateipfad „%USERPROFILE%\Saved Games\DCS\“
 
 `C:\Users\<USER>\Saved Games\DCS\`
+
+Falls bereits eine „Export.lua“ Datei einer anderen Software vorhanden ist, müssen am Ende dieser Datei die folgenden Zeilen angefügt werden.
+
+```lua
+-- load the DCS ExportScript for DAC and Ikarus
+dofile(lfs.writedir()..[[Scripts\DCS-ExportScript\ExportScript.lua]])
+```
 
 ---
 <a name="Configuration" />
@@ -66,170 +72,135 @@ Kopieren der beiden enthaltenen Ordner „Scripts“ und „ExportsModules“ in
 >**WICHTIG**:
 Zum Editieren der LUA Dateien bitte einen vernünftigen Editor benutzen, z.B. [Notepad++](http://notepad-plus-plus.org/)
 
-Im oberen Bereich der installierten „Export.lua“ Datei befinden sich die Grundlegenden Einstellungen für den Export.
+In der Datei „Config.lua“ befinden sich die Grundlegenden Einstellungen für den Export.
 
 Default Einstellungen:
 
 ```lua
--- for GlassCockpit Software
-gES_GlassCockpitExport = true -- false for not use
-gES_GlassCockpitHost = "127.0.0.1" -- IP for HELIOS
-gES_GlassCockpitPort = 9089        -- Port for HELIOS 
-gES_GlassCockpitSeparator = ":"
-gES_GlassCockpitType = 2           -- 1 HELIOS, 2 HawgTouch
+ExportScript.Config = {}
 
--- for example D.A.C. or SIOC
-gES_HARDWAREExport = true -- false for not use
-gES_HARDWARE = {}
+-- Ikarus a Glass Cockpit Software
+ExportScript.Config.IkarusExport = true -- false for not use
+ExportScript.Config.IkarusHost = "127.0.0.1" -- IP for Ikarus
+ExportScript.Config.IkarusPort = 1625 -- Port Ikarus (1625)
+ExportScript.Config.IkarusSeparator = ":"
+
+-- D.A.C. (DCS Arcaze Connector)
+ExportScript.Config.DACExport = true -- false for not use
+ExportScript.Config.DAC = {}
 -- first hardware
-gES_HARDWARE[1] = {}
-gES_HARDWARE[1].Host = "127.0.0.1" -- IP for hardware 1
-gES_HARDWARE[1].SendPort = 26026 -- Port for hardware 1
-gHARDWARE[1].Separator = ":"
-
+ExportScript.Config.DAC[1] = {}
+ExportScript.Config.DAC[1].Host = "127.0.0.1" -- IP for hardware 1
+ExportScript.Config.DAC[1].SendPort = 26026 -- Port for hardware 1
+ExportScript.Config.DAC[1].Separator = ":"
 -- secound to n hardware
---gES_HARDWARE[2] = {}
---gES_HARDWARE[2].Host = "127.0.0.1" -- IP for hardware 2
---gES_HARDWARE[2].SendPort = 9092 – Port for hardware 2
---gES_HARDWARE[2].Separator = ";"
+--ExportScript.Config.DAC[2] = {}
+--ExportScript.Config.DAC[2].Host = "127.0.0.1" -- IP for hardware 2
+--ExportScript.Config.DAC[2].SendPort = 9092 -- Port for hardware 2
+--ExportScript.Config.DAC[2].Separator = ":"
 
--- D.A.C. can data send 
-gES_HARDWAREListner = true          -- false for not use 
-gES_HARDWAREListnerPort = 26027         -- Listener Port for D.A.C. 
+-- D.A.C. can data send
+ExportScript.Config.DACListener = true -- false for not use
+ExportScript.Config.DACListenerPort = 26027 -- Listener Port for D.A.C.
 
-gES_ExportInterval = 0.1 
-gES_ExportLowTickInterval = 1 
-gES_ExportModulePath = lfs.writedir().."ExportsModules\\" 
-gES_LogPath = lfs.writedir().."Logs\\Export.log" 
-gES_Debug = true
+-- Other
+ExportScript.Config.ExportInterval = 0.1
+ExportScript.Config.ExportLowTickInterval = 1
+ExportScript.Config.LogPath = lfs.writedir()..[[Logs\Export.log]]
+ExportScript.Config.ExportModulePath = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
+ExportScript.Config.Debug = false
+ExportScript.Config.FirstNewDataSend = true
+ExportScript.Config.FirstNewDataSendCount = 5
 ```
+
 Der Konfigurationsblock ist in 4 Bereiche unterteilt.
 
-Der erste Bereich ist für Glascockpit Software wie HELIOS oder HawgTouch.
+Der erste Bereich ist für die Software „Ikarus“ vorgesehen.
 
-Die Variable „gES_GlassCockpitExport“ gibt an, ob Daten an eine Glascockpit Software exportiert werden sollen.
-Hier kann „true“ oder „false“ angeben werden.
+Die Variable „ExportScript.Config.IkarusExport“ gibt an, ob Daten an Ikarus exportiert werden sollen. Hier kann „true“ oder „false“ angeben werden.
 
-Die Variable „gES_GlassCockpitHost“ gibt an, an welche IP Adresse die Daten geschickt werden sollen.
-Hier kann die IP Adresse „127.0.0.1“ (für localhost) oder eine andere gültige IP Adresse des Zielrechners angeben  werden.
+Die Variable „ExportScript.Config.IkarusHost“ gibt an, an welche IP Adresse die Daten geschickt werden sollen. Hier kann die IP Adresse „127.0.0.1“ (für localhost) oder eine andere gültige IP Adresse des Zielrechners angeben werden.
 
-Die Variable „gES_GlassCockpitPort“ gibt an, an welchen Port die Daten geschickt werden sollen.
-Der angegebene Port (1625) ist der HawgTouch Default-Port und sollte nicht geändert werden.
+Die Variable „ExportScript.Config.IkarusPort“ gibt an, an welchen Port die Daten geschickt werden sollen. Der Port „1625“ ist der Default-Port von Ikarus und brauch nicht geändert werden. Wird der Port trotzdem geändert, muss dies auch innerhalb der Ikarus Konfiguration getan werden.
 
-Die Variable „gES_GlassCockpitType“ gibt an um welche Glascockpit Software es sich handelt. 
-1 bedeutet HELIOS und 2 bedeutet HawgTouch.
+Der zweite Bereich ist für die Software D.A.C. vorgesehen, an die Daten exportiert werden sollen. Es ist mögliche mehre IP Adressen und Ports für unterschiedliche Installationen der Software anzugeben.
 
-
-Der zweite Bereich ist für die Hardware, an die Daten exportiert werden sollen.
-Es ist mögliche mehre IP Adressen und Ports für unterschiedliche Hardware anzugeben.
-
-Die Variable „gES_HARDWAREExport“ gibt an ob Daten an (alle) Hardware Ansteuerungssoftware exportiert werden sollen.
-Hier kann „true“ oder „false“ angeben werden.
+Die Variable „ExportScript.Config.DACExport“ gibt an ob Daten an (alle) D.A.C. Installationen exportiert werden sollen. Hier kann „true“ oder „false“ angeben werden.
 
 Die Zeilen
+
 ```lua
-gES_HARDWARE[1] = {}
-gES_HARDWARE[1].Host = "127.0.0.1" -- IP for hardware 1
-gES_HARDWARE[1].SendPort = 26026 -- Port for hardware 1
-gES_HARDWARE[1].Separator = ":"
+ExportScript.Config.DAC[1] = {}
+ExportScript.Config.DAC[1].Host = "127.0.0.1" -- IP for hardware 1
+ExportScript.Config.DAC[1].SendPort = 26026 -- Port for hardware 1
+ExportScript.Config.DAC[1].Separator = ":"
 ```
+
 enthalten die Daten für den ersten Hardware Export.
 
-Die Zeile „gES_HARDWARE[1] = {}“ darf nicht verändert werden.
+Die Zeile „ExportScript.Config.DAC[1] = {}“ darf nicht verändert werden.
 
-Die Variable „gES_HARDWARE[1].Host“ gibt an, an welche IP Adresse die Daten geschickt werden.
-Hier kann die IP Adresse „127.0.0.1“ (für localhost) oder eine andere gültige IP Adresse des Zielrechners angeben werden.
+Die Variable „ExportScript.Config.DAC[1].Host“ gibt an, an welche IP Adresse die Daten geschickt werden. Hier kann die IP Adresse „127.0.0.1“ (für localhost) oder eine andere gültige IP Adresse des Zielrechners angeben werden.
 
-Die Variable „gES_HARDWARE[1].SendPort“ gibt an, an welchen Port die Daten geschickt werden sollen.
-Der Port „26026“ ist der Default-Port von D.A.C. und brauch nicht geändert werden.
-Wird der Port trotzdem geändert, muss dies auch innerhalb der D.A.C. Konfiguration getan werden.
+Die Variable „ExportScript.Config.DAC[1].SendPort“ gibt an, an welchen Port die Daten geschickt werden sollen. Der Port „26026“ ist der Default-Port von D.A.C. und brauch nicht geändert werden. Wird der Port trotzdem geändert, muss dies auch innerhalb der D.A.C. Konfiguration getan werden.
 
-Die Variable „gES_HARDWARE[1].Separator“ gibt das Trennzeichen zwischen den einzelnen Key=Value Paaren an.
-Für D.A.C. Ist das Default-Trennzeichen der Doppelpunkt „:“, ansonsten sind alle Zeichen außer das Gleichzeichen „=“ erlaubt.
+Die Variable „ExportScript.Config.DAC[1].Separator“ gibt das Trennzeichen zwischen den einzelnen Key=Value Paaren an. Für D.A.C. Ist das Default-Trennzeichen der Doppelpunkt „:“, ansonsten sind alle Zeichen außer das Gleichzeichen „=“ erlaubt.
 
-Für einen weiteren Hardware Export werden diese 4 Zeilen noch einmal unter den bereits vorhanden eingetragen und um die jeweiligen Daten ergänzt.
+Für einen weiteren Hardware Export an einem anderen Computer werden diese 4 Zeilen noch einmal unter den bereits vorhanden eingetragen und um die jeweiligen Daten ergänzt.
 
 >**WICHTIG**:
 Wichtig dabei ist, dass die Zahl in den Eckigen Klammern durch die nächst höhere ersetzt wird.
 
 Beispiel:
+
 ```lua
-gES_HARDWARE[2] = {}
-gES_HARDWARE[2].Host = "192.168.0.14" -- IP for hardware 2
-gES_HARDWARE[2].SendPort = 9090 -- Port for hardware 2
-gES_HARDWARE[2].Separator = ";"
+ExportScript.Config.DAC[2] = {}
+ExportScript.Config.DAC[2].Host = "192.168.0.14" -- IP for hardware 2
+ExportScript.Config.DAC[2].SendPort = 9090 -- Port for hardware 2
+ExportScript.Config.DAC[2].Separator = ":"
 ```
 
 Auf dieser Art und Weise können fast unbegrenzt viele verschiedene Hardware/Software Kombinationen angesprochen werden.
 
 Der dritte Bereich betrifft den Daten Empfang von D.A.C.
 
-Die Variabel „gES_HARDWAREListner“ gibt an ob Daten empfangen und verarbeitet werden sollen. 
-Mögliche Werte sind „true“ und „false“.
+Die Variabel „ExportScript.Config.DACListener“ gibt an ob Daten empfangen und verarbeitet werden sollen. Mögliche Werte sind „true“ und „false“.
 
-Die Variable „gES_HARDWAREListnerPort“ gibt den Port an, auf dem das Export Script die Daten von D.A.C. Empfängt. 
-Der Port „26027“ ist der Default-Port von D.A.C. und brauch nicht geändert werden.
-
+Die Variable „ExportScript.Config.DACListenerPort“ gibt den Port an, auf dem das Export Script die Daten von D.A.C. Empfängt. Der Port „26027“ ist der Default-Port von D.A.C. und brauch nicht geändert werden.
 
 Der vierte Bereich gibt allgemeine Werte vor und braucht in der Regel nicht geändert werden.
 
 Die Default-Werte sind wie folgt:
+
 ```lua
-ES_ExportInterval = 0.1 
-gES_ExportLowTickInterval = 1 
-gES_ExportModulePath = lfs.writedir().."ExportsModules\\" 
-gES_LogPath = lfs.writedir().."Logs\\Export.log" 
-gES_Debug = false
-gES_FirstNewDataSend = true 
-gES_FirstNewDataSendCount = 5 
-gES_genericRadioHardwareID = 1
+ExportScript.Config.ExportInterval = 0.1
+
+ExportScript.Config.ExportLowTickInterval = 1
+ExportScript.Config.LogPath = lfs.writedir()..[[Logs\Export.log]]
+ExportScript.Config.ExportModulePath = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
+ExportScript.Config.Debug = false
+ExportScript.Config.FirstNewDataSend = true
+ExportScript.Config.FirstNewDataSendCount = 5
 ```
 
 Und die einzelnen Werte bedeuten folgendes:
 
-gES_ExportInterval: gibt das Intervall an, in der die Zeitkritischen Daten aktualisiert werden (Default 0.1)
+ExportScript.Config.ExportInterval: gibt das Intervall an, in der die Zeitkritischen Daten aktualisiert werden (Default 0.1)
 
-gES_ExportLowTickInterval: gibt das Intervall an, in der die anderen Daten aktualisiert werden (Default 1). Das gES_ExportLowTickInterval ist erreicht wenn das gES_ExportInterval so oft aufgerufen wurde, das die Werte gES_ExportInterval und gES_ExportLowTickInterval gleich sind.
+ExportScript.Config.ExportLowTickInterval: gibt das Intervall an, in der die anderen Daten aktualisiert werden (Default 1). Das ExportScript.Config.ExportLowTickInterval ist erreicht wenn das ExportScript.Config.ExportInterval so oft aufgerufen wurde, das die Werte ExportScript.Config.ExportInterval und ExportScript.Config.ExportLowTickInterval gleich sind.
 
-gES_ExportModulePath: gibt den Pfad zu den Modul-Definitionen an
+ExportScript.Config.LogPath: gibt den Pfad für die Log-Datei an
 
-gES_LogPath: gibt den Pfad für die Log-Datei an
+ExportScript.Config.ExportModulePath: gibt den Pfad zu den Modul-Definitionen an.
 
-gES_Debug: gibt an ob Daten geloggt werden sollen, Daten werden durch die Funktion „WriteToLog()“ in die Log-Datei geschrieben.
+ExportScript.Config.Debug: gibt an ob Daten geloggt werden sollen, Daten werden durch die Funktion „WriteToLog()“ in die Log-Datei geschrieben.
 
-gES_FirstNewDataSend: gibt an ob alle Export-Daten nach dem Start der Simulation noch einmal neu versendet werden sollen, dies ist wichtig falls nach dem Start keine Initialdaten vorliegen.
+ExportScript.Config.FirstNewDataSend: gibt an ob alle Export-Daten nach dem Start der Simulation noch einmal neu versendet werden sollen, dies ist wichtig falls nach dem Start keine Initialdaten vorliegen.
 
-gES_FirstNewDataSendCount: gibt an ab wann die Export-Daten noch einmal gesendet werden sollen, der Wert ist keine Zeitangabe sondern ein Zähler der zählt wie oft das Export-Script Daten geliefert hat.
-
-gES_genericRadioHardwareID: gibt die HardwareID an unter der das Generische Funkgerät von D.A.C. Erreichbar ist. Der Wert sollte zum Index von gES_HARDWARE[X] für D.A.C. Passen.
+ExportScript.Config.FirstNewDataSendCount: gibt an ab wann die Export-Daten noch einmal gesendet werden sollen, der Wert ist keine Zeitangabe sondern ein Zähler der zählt wie oft das Export-Script Daten geliefert hat.
 
 >**WICHTIG**:
 Alle Angaben bei der Konfiguration müssen in dem Vorgegeben Format angegeben werden.
-
-Das Export-Script kann auch Daten von HELIOS oder D.A.C. Empfangen und diese dann an DCS weiterreichen.
-Dieses Feature wird leider nur für vollwertige DCS Module unterstützt.
-
-Beispiele für exportierte Daten der A-10C:
-HELIOS:
-```lua
-53d7fc73*33=0.0020:35=0.0020:47=0.0009:63=0.0091:70=0.3267:78=0.7042:82=0.6889:281=0.0599:4=0.4315:83=0.6902:12=-0.0585:14=0.0040:18=0.0164:20=-0.0492:23=-0.8279:24=-0.0746: 34=0.0457:36=0.0432 :48=0.6310:64=-0.0102:76=0.2628:80=0.7058:84=0.2269:88=0.8235: 73=0.3262:77=0.2635:85=0.2290:89=0.8235:648=0.6138:647=0.9025:2051=0.0000;0.3000;0.48475:2029=0.00;0.00;0.0102:2090=0.02;0.92;0.91821 
-
-53d7fc73*33=0.0025:35=0.0025:47=0.0019:63=0.0101:70=0.3573:78=0.6417:82=0.6345:281=0.0616:4=0.4446:83=0.6361:12=-0.0573:14=0.0047:18=0.0173:23=-0.7070:24=-0.0247:34=0.0467: 36=0.0447:48=0.6219: 
-64=-0.0114:76=0.2243:80=0.6436:84=0.2016:88=0.8245:73=0.3569:77=0.2252:85=0.2041: 89=0.8245:648=0.5650:647=0.7801:2051=0.0000;0.3000;0.43930:2029=0.00;0.00;0.0112: 2090=0.03;0.93;0.93496 
-```
-
-DAC:
-```lua
-53d7fc73*178=1:179=1:181=1:182=1:191=1:480=1:481=1:482=1:483=1:484=1:485=1:486=1:487=1:488=1:489=1:490=1:491=1:492=1:493=1:494=1:495=1:496=1:497=1:498=1:499=1:500=1:501=1:502=1:503=1:504=1:505=1:506=1:507=1:508=1:509=1:510=1:511=1:512=1:513=1:514=1:515=1:516=1:517=1:518=1:519=1:520=1:521=1:522=1:523=1:524=1:525=1:526=1:527=1:540=1:541=1:542=1:606=1:610=1:614=1:616=1:618=1:619=1:620=1:659=1 :660=1:661=1:663=1:664=1:665=1:730=1:731=1:732=1:737=1 
-
-53d7fc73*404=1 
-
-53d7fc73*404=0 
-
-53d7fc73*404=1:2005=10600 
-
-53d7fc73*404=0
-```
 
 ---
 <a name="ExportsModules" />
