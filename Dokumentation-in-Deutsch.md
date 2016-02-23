@@ -299,36 +299,27 @@ Aus diesem Grund sind die Dateien für die Flaming Cliffs Flugzeuge anders aufge
 Die Su-25T Datei besteht aus 4 großen Blöcken und diversen Hilfsfunktionen.
 
 ```lua
-ProcessGlassCockpitFCHighImportanceConfig()
-ProcessGlassCockpitFCLowImportanceConfig()
-ProcessHARDWAREConfigHighImportance()
-ProcessHARDWAREConfigLowImportance()
+ExportScript.ProcessIkarusFCHighImportanceConfig()
+ExportScript.ProcessDACConfigHighImportance()
+ExportScript.ProcessIkarusFCLowImportanceConfig()
+ExportScript.ProcessDACConfigLowImportance()
 ```
 
-Die ersten beiden Funktionen enthalten Informationen zu den Daten die an die Glascockpit Software geschickt werden.
+Die ersten beiden Funktionen enthalten Informationen zu den Daten die an Ikarus geschickt werden.
 
-HELIOS kann leider nur einen kleinen Umfang an Daten der Flaming Cliffs Flugzeuge verarbeiten.
-Hierbei handelt es sich vor allem um die Werte der Analog Instrumente.
-HawgTouch kann dagegen (fast) alle Flaming Cliffs Daten verarbeiten.
+Diese Werte werden über DCS eigene Funktionen ermittelt, gegebenenfalls noch umgerechnet und dann über Ikarus ausgegeben.
 
-Diese Werte werden über DCS eigene Funktionen ermittelt, gegebenenfalls noch umgerechnet und dann die Glascockpit Software ausgegeben.
-Die Umrechnung muss erfolgen, da die DCS Export Funktionen für Flaming Cliffs alle Daten im Europäischen/Russischen Format ausgeben (Metrische Angaben), aber HELIOS und HawgTouch erwartet hier Daten teils im Amerikanischen Format.
-
-
-Beispiele, siehe die Konfigurationsdateien.
-
-
-Die beiden Funktionen „ProcessHARDWAREConfigHighImportance“ und „ProcessHARDWAREConfigLowImportance“ enthalten die Informationen zu den Daten die an die Hardware ausgegeben werden.
+Die beiden Funktionen „ExportScript.ProcessIkarusFCLowImportanceConfig()“ und „ExportScript.ProcessDACConfigLowImportance()“ enthalten die Informationen zu den Daten die über D.A.C. ausgegeben werden.
 
 Die Daten werden von den DCS eigenen Funktionen in Funktionsgruppen oder nach Geräten ausgegeben.
 Aus diesem Grund wurden einzelne Geräte spezifische Funktionen erzeugt die die jeweiligen Daten der Flugzeuge aufarbeiten und ausgeben.
 
-Zum Beispiel gibt die Funktion SPO15RWR() die Informationen des SPO-15 Radar Warnsystems zurück.
+Alle Funktionen/Geräte die von mehr als einem Flugzeug benutzt werden befinden sich in der Datei  FC_AuxiliaryFuntions.lua.
+
+Zum Beispiel gibt die Funktion „ExportScript.AF.FC_SPO15RWR()“ die Informationen des SPO-15 Radar Warnsystems zurück.
 Mit Hilfe dieser Informationen ist es möglich ein authentisches SPO-15 nach zubauen.
 
-Alle Geräte spezifische Funktionen haben einen optionalen Parameter, nämlich die Hardware ID an die die Daten gesendet werden sollen.
-
-Zum Beispiel sendet der Funktionsaufruf „SPO15RWR(2)“ die Daten des SPO-15 an die, in der „Export.lua“ Datei eingetragenen, 2. Hardware.
+Viele Geräte spezifische Funktionen haben einen optionalen Parameter, nämlich den Funktionstyp, der angibt ob die Daten für Ikarus oder D.A.C. bestimmt sind.
 
 Wie auch bei den DCS Modulen sind hier bereits alle Datenabfrage hinterlegt die mit Hilfe von DAC an den Arcaze USB Controller übertragen werden können.
 
