@@ -104,8 +104,8 @@ ExportScript.Config.DACListener = true -- false for not use
 ExportScript.Config.DACListenerPort = 26027 -- Listener Port for D.A.C.
 
 -- Other
-ExportScript.Config.ExportInterval = 0.1
-ExportScript.Config.ExportLowTickInterval = 1
+ExportScript.Config.ExportInterval = 0.05      --- 20 Hz
+ExportScript.Config.ExportLowTickInterval = 0.5
 ExportScript.Config.LogPath = lfs.writedir()..[[Logs\Export.log]]
 ExportScript.Config.ExportModulePath = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
 ExportScript.Config.Debug = false
@@ -173,9 +173,9 @@ Der vierte Bereich gibt allgemeine Werte vor und braucht in der Regel nicht geä
 Die Default-Werte sind wie folgt:
 
 ```lua
-ExportScript.Config.ExportInterval = 0.1
+ExportScript.Config.ExportInterval = 0.05
 
-ExportScript.Config.ExportLowTickInterval = 1
+ExportScript.Config.ExportLowTickInterval = 0.5
 ExportScript.Config.LogPath = lfs.writedir()..[[Logs\Export.log]]
 ExportScript.Config.ExportModulePath = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
 ExportScript.Config.Debug = false
@@ -185,9 +185,9 @@ ExportScript.Config.FirstNewDataSendCount = 5
 
 Und die einzelnen Werte bedeuten folgendes:
 
-ExportScript.Config.ExportInterval: gibt das Intervall an, in der die Zeitkritischen Daten aktualisiert werden (Default 0.1)
+ExportScript.Config.ExportInterval: gibt das Intervall an, in der die Zeitkritischen Daten aktualisiert werden (Default 0.5)
 
-ExportScript.Config.ExportLowTickInterval: gibt das Intervall an, in der die anderen Daten aktualisiert werden (Default 1). Das ExportScript.Config.ExportLowTickInterval ist erreicht wenn das ExportScript.Config.ExportInterval so oft aufgerufen wurde, das die Werte ExportScript.Config.ExportInterval und ExportScript.Config.ExportLowTickInterval gleich sind.
+ExportScript.Config.ExportLowTickInterval: gibt das Intervall an, in der die anderen Daten aktualisiert werden (Default 0.5). Das ExportScript.Config.ExportLowTickInterval ist erreicht wenn das ExportScript.Config.ExportInterval so oft aufgerufen wurde, das die Werte ExportScript.Config.ExportInterval und ExportScript.Config.ExportLowTickInterval gleich sind.
 
 ExportScript.Config.LogPath: gibt den Pfad für die Log-Datei an
 
