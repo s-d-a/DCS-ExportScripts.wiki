@@ -8,7 +8,7 @@
   * *[SU-25T.lua](#SU-25T)*
 5. [Generic Radio for DCS-Modules](#Generic)
 6. [Help functions](#Help)
-7. [Errormessages](#Errormessages)
+7. [Error-messages](#Errormessages)
 8. [Additional infos](#infos)
 9. [Create your own export-file for DCS](#Create)
   * *[mainpanel_init.lua](#mainpanel_init)*
@@ -20,28 +20,28 @@
 <a name="Notice" />
 ##1 Notice
 
-This is an universally insertable export script for DCS. It allows for the simultaneous export of data of different programs and hardware
+This is an universally applicable export script for DCS. It allows for the simultaneous export of data of different programs and hardware
 
 At present the following export formats are supported:
-* D.A.C. (DCS Arcaze Connector) ([DAC in GitHub](https://github.com/s-d-a/DAC)) to address the Arcaze USB Controller (http://wiki.simple-solutions.de/en/products/Arcaze/Arcaze-USB)
-* HawkTouch in version 1.5/1.6 (http://forums.eagle.ru/showthread.php?t=71729) with new [GaugePack.dll](https://github.com/s-d-a/HT) in the version by H-J-P
-* HELIOS in the version 1.3.19 (http://www.gadrocsworkshop.com/helios/) (Only supports the DCS Module A-10C, Ka-50 and in a limited capacity the SU-25T and the Flaming Cliffs Aircraft)
+* [D.A.C. (DCS Arcaze Connector)](https://github.com/s-d-a/DAC) to address the Arcaze USB Controller (http://wiki.simple-solutions.de/en/products/Arcaze/Arcaze-USB)
+* [Ikarus](https://github.com/H-J-P/Ikarus) by [H-J-P](https://github.com/H-J-P), ours new glass cockpit software
 
-and other Software/Hardware that obtain your data via a UDP network connection and then process it into a Key=Value Format.
+and other software/hardware that obtain your data via a UDP network connection and then process it into a Key=Value format.
 
-The export script package is divide into two rudimentary categories. Once in the script „Export.lua“ under the path „%USERPROFILE%\Saved Games\DCS\Scripts\“
+The export script package is divided two major areas, the program logic and the module-specific logic. The scripts "Config.lua" and "ExportScript.lua" under the path
+"%USERPROFILE%\Saved Games\DCS\Scripts\DCS-ExportScript\"
 
-`C:\Users\<USER>\Saved Games\DCS\Scripts\Export.lua` 
+`C:\Users\<USER>\Saved Games\DCS\Scripts\DCS-ExportScript\` 
 
-And then also the folder „ExportsModules“ with the respective settings for the DCS Module, under the path „%USERPROFILE%\Saved Games\DCS\ExportsModules\“
+and the scripts "Tools.lua" and "genericRadio.lua" in the local folder "lib" are responsible for all the control and logic of the data export. The module-specific scripts are in the folder "Export Modules" in the path "%USERPROFILE%\Saved Games\DCS\Scripts\DCS-ExportScript\ExportsModules\"
 
-`C:\Users\<USER>\Saved Games\DCS\ExportsModules\`
+`C:\Users\<USER>\Saved Games\DCS\Scripts\DCS-ExportScript\ExportsModules\`
 
-The basic settings are featured in the file „Export.lua“. In the folder „ExportsModules“ the individual files for the DCS Module, e.g. „A-10C.lua“ are found. Featured here are the settings for every individual module.
+In the "Config.lua" file the basic settings are made.
 
-The exporting modules can quite easily be expanded. In order to do this all the information concerning the export data needs to be written into a new file. This file then needs to be saved under the corresponding module in the folder „ExportsModules“. How the files are to be configured stands below, or has already been documented in the existing files. 
+The exporting modules can quite easily be expanded. In order to do this all the information concerning the export data needs to be written into a new file. This file then needs to be saved under the corresponding module name in the folder "ExportsModules". How the files are to be configured stands below, or has already been documented in the existing files.
 
-This export script supports the single and multiplayer mode, as well as changing between aircraft while the simulaton is running (RAlt + J).
+This export script supports the single and multiplayer mode, as well as changing between aircraft while the simulation is running (RAlt + J).
 
 ***
 <a name="Installation" />
@@ -49,11 +49,20 @@ This export script supports the single and multiplayer mode, as well as changing
 
 
 >**IMPORTANT**:
-Firstly please create a backup file of all existing files!
+Firstly please create a backup of all existing files!
 
 Temporarily unzipping the ZIP archive onto the desktop.
 	
-Copy both the obtained folders „Scripts“ and „ExportsModules“ in the file path „%USERPROFILE%\Saved Games\DCS\“ (e.g. „C:\Users\<USER>\Saved Games\DCS\“).
+Copy the folder contained "scripts" in the file path "%USERPROFILE%\Saved Games\DCS\".
+
+`C:\Users\<USER>\Saved Games\DCS\`
+
+If a "Export.lua" file another software already exists, the following lines need to be added at the end of this file.
+
+```lua
+-- load the DCS ExportScript for D.A.C. and Ikarus
+dofile(lfs.writedir()..[[Scripts\DCS-ExportScript\ExportScript.lua]])
+```
 
 ---
 <a name="Configuration" />
@@ -64,162 +73,130 @@ For editing the LUA files please use a reasonable editor, e.g Notepad++
 (http://notepad-plus-plus.org/)
 
 
-The basic settings for the export are found in the upper section of the installed „Export.lua“ file.
+In the "Config.lua" file are the Basic settings for exporting.
 
 Default settings:
 
 ```lua
--- for GlassCockpit Software`
-gES_GlassCockpitExport = true -- false for not use`
-gES_GlassCockpitHost = "127.0.0.1" -- IP for HELIOS/HawgTouch`
-gES_GlassCockpitPort = 9089        -- Port for HELIOS/HawgTouch `
-gES_GlassCockpitSeparator = ":"`
-gES_GlassCockpitType = 2           -- 1 HELIOS, 2 HawgTouch`
+-- Ikarus a Glass Cockpit Software
+ExportScript.Config.IkarusExport = true -- false for not use
+ExportScript.Config.IkarusHost = "127.0.0.1" -- IP for Ikarus
+ExportScript.Config.IkarusPort = 1625 -- Port Ikarus (1625)
+ExportScript.Config.IkarusSeparator = ":"
 
--- for example D.A.C. or SIOC`
-gES_HARDWAREExport = true -- false for not use`
-gES_HARDWARE = {}`
--- first hardware`
-gES_HARDWARE[1] = {}`
-gES_HARDWARE[1].Host = "127.0.0.1" -- IP for hardware 1`
-gES_HARDWARE[1].SendPort = 26026 -- Port for hardware 1`
-gHARDWARE[1].Separator = ":"`
+-- D.A.C. (DCS Arcaze Connector)
+ExportScript.Config.DACExport = true -- false for not use
+ExportScript.Config.DAC = {}
+-- first hardware
+ExportScript.Config.DAC[1] = {}
+ExportScript.Config.DAC[1].Host = "127.0.0.1" -- IP for hardware 1
+ExportScript.Config.DAC[1].SendPort = 26026 -- Port for hardware 1
+ExportScript.Config.DAC[1].Separator = ":"
+-- secound to n hardware
+--ExportScript.Config.DAC[2] = {}
+--ExportScript.Config.DAC[2].Host = "127.0.0.1" -- IP for hardware 2
+--ExportScript.Config.DAC[2].SendPort = 9092 -- Port for hardware 2
+--ExportScript.Config.DAC[2].Separator = ":"
 
--- second to n hardware`
---gES_HARDWARE[2] = {}`
---gES_HARDWARE[2].Host = "127.0.0.1" -- IP for hardware 2`
---gES_HARDWARE[2].SendPort = 9092 – Port for hardware 2`
---gES_HARDWARE[2].Separator = ";"`
+-- D.A.C. can data send
+ExportScript.Config.DACListener = true -- false for not use
+ExportScript.Config.DACListenerPort = 26027 -- Listener Port for D.A.C.
 
--- D.A.C. can data send `
-gES_HARDWAREListner = true          -- false for not use `
-gES_HARDWAREListnerPort = 26027         -- Listener Port for D.A.C. `
-
-gES_ExportInterval = 0.1 `
-gES_ExportLowTickInterval = 1 `
-gES_ExportModulePath = lfs.writedir().."ExportsModules\\" `
-gES_LogPath = lfs.writedir().."Logs\\Export.log" `
-gES_Debug = true`
+-- Other
+ExportScript.Config.ExportInterval = 0.05    -- 20Hz
+ExportScript.Config.ExportLowTickInterval = 0.5
+ExportScript.Config.LogPath = lfs.writedir()..[[Logs\Export.log]]
+ExportScript.Config.ExportModulePath = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
+ExportScript.Config.Debug = false
+ExportScript.Config.FirstNewDataSend = true
+ExportScript.Config.FirstNewDataSendCount = 5
 ```
 The configuration block is subdivided into 4 sections.
 
-The first section is for ‚glas-cockpit-solutions‘ as HELIOS or HawgTouch.
+The first section is for the software "Ikarus".
 
 
-The variable „gES_GlassCockpitExport“ indicates whether data can be exported to a glasscockpit software.
-Here „true“ or „false“ can be specified.
+The variable "ExportScript.Config.IkarusExport" indicates whether data are to be exported to Ikarus. Here, "true" or "false" to indicate.
 
-The variable „gES_GlassCockpitHost“ indicates which IP address the data should be sent to. Here the IP address „127.0.0.1“ (for localhost) or another valid IP adress can be given to destination computer.
+The variable "ExportScript.Config.IkarusHost" indicates to which IP address the data should be sent. Here, the IP address "127.0.0.1" will specify (localhost) or another valid IP address of the target computer.
 
-The variable „gES_GlassCockpitPort“ indicates to which port the data should be sent to. The specified port (1625) is the HawgTouch default port and should not be changed.
+The variable "ExportScript.Config.IkarusPort" indicates the port to which the data is to be sent. The port "1625" is the default port of Ikarus and need not be changed. If the port is changed anyway, this must be done within the Ikarus configuration.
 
-The variable „gES_GlassCockpitType“ is used to define which glascockpit Software is relevant.
-1 for HELIOS or 2 for HawgTouch
+The second area is for the software D.A.C. provided, to be exported to the data. It is possible several IP specify addresses and ports for different installations of the software.
 
-The second part is for the hardware where the data should be exported to. It is possible for multiple IP addresses and Ports to be specified under different hardwares.
-
-The variable „gES_HARDWAREExport“ indicates if the data should be exported to the (alle) hardware control software. Here „true“ or „false“ can be specified.
+The variable "ExportScript.Config.DACExport" indicates whether data to (all) D.A.C. Installations should be exported. Here, "true" or "false" to indicate.
 
 The Lines
 ```lua
-gES_HARDWARE[1] = {}
-gES_HARDWARE[1].Host = "127.0.0.1" -- IP for hardware 1
-gES_HARDWARE[1].SendPort = 26026 -- Port for hardware 1
-gES_HARDWARE[1].Separator = ":"
+ExportScript.Config.DAC[1] = {}
+ExportScript.Config.DAC[1].Host = "127.0.0.1" -- IP for hardware 1
+ExportScript.Config.DAC[1].SendPort = 26026 -- Port for hardware 1
+ExportScript.Config.DAC[1].Separator = ":"
 ```
 contain the data for the first hardware export.
 	
-The line gES_HARDWARE[1] = {} may not be changed.
+The line "ExportScript.Config.DAC[1] = {}" may not be changed.
 
-The variable „gES_HARDWARE[1].Host“ indicates to which IP address the data should be sent to. Here the IP address „127.0.0.1“ (for localhost) can be specified or that of an alternative valid IP address of the destination computer.
+The variable "ExportScript.Config.DAC[1].Host" indicates to which IP address the data is sent. Here, the IP address "127.0.0.1" will specify (localhost) or another valid IP address of the target computer.
 
-The variable „gES_HARDWARE[1].SendPort“ indicates to which Port the data should be sent to. The Port „26026“ is the default-Port of D.A.C. and does not need to changed. If the Port does however get changed, this must be done within the D.A.C. configuration.
+The variable "ExportScript.Config.DAC[1].SendPort" indicates the port to which the data is to be sent. The port "26026" is the default port of D.A.C. and need not be changed. If the port is changed anyway, this must also be within the D.A.C. Configuration to be done.
 
-The variable „gES_HARDWARE[1].Separator“ indicates the delimiter between the single Key=Value pairs. The default-delimiter for D.A.C. is the colon „:“, otherwise all symbols other than the equal-sign „=“ are allowed.
+The variable "ExportScript.Config.DAC[1].Separator" specifies the delimiter between the Key = Value pairs. For D.A.C. If the default delimiters the colon ":", otherwise all characters except the equal sign "=" Allowed.
 
-For a further hardware export the following 4 lines have once again been insert to amend the respective data.
+For another hardware export to another computer these 4 lines are again already registered exists among and supplemented by the respective data.
 
 >**IMPORTANT**:
-Important is here that the Number/Figure in the square brackets needs to be replaced by the next higher one.
+Important is here that the number/figure in the square brackets needs to be replaced by the next higher one.
 
 For example:
 ```lua
-gES_HARDWARE[2] = {}
-gES_HARDWARE[2].Host = "192.168.0.14" -- IP for hardware 2
-gES_HARDWARE[2].SendPort = 9090 -- Port for hardware 2
-gES_HARDWARE[2].Separator = ";"
+ExportScript.Config.DAC[2] = {}
+ExportScript.Config.DAC[2].Host = "192.168.0.14" -- IP for hardware 2
+ExportScript.Config.DAC[2].SendPort = 9090 -- Port for hardware 2
+ExportScript.Config.DAC[2].Separator = ":"
 ```
 
-In this way many different hardware/software combinations can be addressed virtually unrestricted.
+In this way many different hardware/software combinations can be accessed almost indefinitely.
 
-The third section concerns the data reception from D.A.C.
+The third area relates to the data receiving D.A.C.
 
-The variable „gES_HARDWAREListner“ indicates if the data should be received and processed. Possible values here are „true“ and „false“.
+The Variable "ExportScript.Config.DACListener" indicates whether data should be received and processed. Possible values are "true" and "false".
 
-The variable „gES_HARDWAREListnerPort“ indicates on which Port, D.A.C is listening for Data.
-By default „26027“ is used for Datatransfere betwen D.A.C. and DCS.
+The variable "ExportScript.Config.DACListenerPort" specifies the port on which the export script data from D.A.C. Receives. The port "26027" is the default port of D.A.C. and need not be changed.
 
-The fourth section specifies the general values and rarely needs to be changed.
+The fourth section sets out general values and need not be changed as a rule.
 
 The default values are as follows:
 
 ```lua
-gES_ExportInterval = 0.1 
-gES_ExportLowTickInterval = 1 
-gES_ExportModulePath = lfs.writedir().."ExportsModules\\" 
-gES_LogPath = lfs.writedir().."Logs\\Export.log" 
-gES_Debug = false
-gES_FirstNewDataSend = true 
-gES_FirstNewDataSendCount = 5 
-gES_genericRadioHardwareID = 1
+ExportScript.Config.ExportInterval = 0.05   -- 20Hz
+
+ExportScript.Config.ExportLowTickInterval = 0.5
+ExportScript.Config.LogPath = lfs.writedir()..[[Logs\Export.log]]
+ExportScript.Config.ExportModulePath = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
+ExportScript.Config.Debug = false
+ExportScript.Config.FirstNewDataSend = true
+ExportScript.Config.FirstNewDataSendCount = 5
 ```
 
 And the individual values mean the following:
 
-„gES_ExportInterval“: indicates the interval in which the time critical data needs to be updated (Default 0.1)
+ExportScript.Config.ExportInterval: specifies the interval, in which the time-critical data are updated (default 0.05)
 
-„gES_ExportLowTickInterval“: indicates the interval in which the other data needs to be updated. (Default 1). The „gES_ExportLowTickInterval“ is reached when the „gES_ExportInterval“ has been so often downloaded, that the values for „gES_ExportInterval“ and „gES_ExportLowTickInterval“ are the same.
+ExportScript.Config.ExportLowTickInterval: specifies the interval, in which the other data are updated (Default 0.5). The ExportScript.Config.ExportLowTickInterval is reached when the ExportScript.Config.ExportInterval was so often called, the values ​​and ExportScript.Config.ExportInterval ExportScript.Config.ExportLowTickInterval are equal.
 
-„gES_ExportModulePath“: provides the path to the module definitions. 
+ExportScript.Config.LogPath: specifies the path for the log file to
 
-„gES_LogPath“: provides the path for log-files.
+ExportScript.Config.ExportModulePath: specifies the path to the module definitions.
 
-„gES_Debug“: switches logging on or off. With the Funktion „WriteToLog()“ you can send data to the log-file.
+ExportScript.Config.Debug: indicates whether data should be logged, data is written to the log file through the function "ExportScript.Tools.WriteToLog()".
 
-„gES_FirstNewDataSend“: specifies if all Export Data should be resent immediately after starting the simulation, in case the initail data was not present.
+ExportScript.Config.FirstNewDataSend: indicates whether all export data to be sent again once more after the start of the simulation, it is important to be present after the start no initial data.
 
-„gES_FirstNewDataSendCount“: specifies the delay of dataoutput. The value represents the quantity of loops in the export-script.
-
-„gES_genericRadioHardwareID“: specifies the HardwareID for the generic radio in D.A.C.
-The value has to be the same as that of the index gES_HARDWARE[X].
+ExportScript.Config.FirstNewDataSendCount: specifies the date from which export data is to be sent again, the value is not a time but a counter which counts how many times the export script has supplied data.
 
 >**IMPORTANT**:
 All informations for the configuration have to be specified in the defined format. 
-
-The export script can also receive data from HELIOS or D.A.C. and then pass it onto the DCS. This feature is unfortunately only support for the complete DCS module.
-
-Example of the exported data using the A-10C module:
-
-HELIOS:
-```lua
-53d7fc73*33=0.0020:35=0.0020:47=0.0009:63=0.0091:70=0.3267:78=0.7042:82=0.6889:281=0.0599:4=0.4315:83=0.6902:12=-0.0585:14=0.0040:18=0.0164:20=-0.0492:23=-0.8279:24=-0.0746: 34=0.0457:36=0.0432 :48=0.6310:64=-0.0102:76=0.2628:80=0.7058:84=0.2269:88=0.8235: 73=0.3262:77=0.2635:85=0.2290:89=0.8235:648=0.6138:647=0.9025:2051=0.0000;0.3000;0.48475:2029=0.00;0.00;0.0102:2090=0.02;0.92;0.91821 
-
-53d7fc73*33=0.0025:35=0.0025:47=0.0019:63=0.0101:70=0.3573:78=0.6417:82=0.6345:281=0.0616:4=0.4446:83=0.6361:12=-0.0573:14=0.0047:18=0.0173:23=-0.7070:24=-0.0247:34=0.0467: 36=0.0447:48=0.6219: 
-64=-0.0114:76=0.2243:80=0.6436:84=0.2016:88=0.8245:73=0.3569:77=0.2252:85=0.2041: 89=0.8245:648=0.5650:647=0.7801:2051=0.0000;0.3000;0.43930:2029=0.00;0.00;0.0112: 2090=0.03;0.93;0.93496 
-```
-
-D.A.C.:
-```lua
-53d7fc73*178=1:179=1:181=1:182=1:191=1:480=1:481=1:482=1:483=1:484=1:485=1:486=1:487=1:488=1:489=1:490=1:491=1:492=1:493=1:494=1:495=1:496=1:497=1:498=1:499=1:500=1:501=1:502=1:503=1:504=1:505=1:506=1:507=1:508=1:509=1:510=1:511=1:512=1:513=1:514=1:515=1:516=1:517=1:518=1:519=1:520=1:521=1:522=1:523=1:524=1:525=1:526=1:527=1:540=1:541=1:542=1:606=1:610=1:614=1:616=1:618=1:619=1:620=1:659=1 :660=1:661=1:663=1:664=1:665=1:730=1:731=1:732=1:737=1 
-
-53d7fc73*404=1 
-
-53d7fc73*404=0 
-
-53d7fc73*404=1:2005=10600 
-
-53d7fc73*404=0
-```
 
 ***
 <a name="ExportsModules" />
@@ -229,7 +206,7 @@ The folder „ExportsModules“ contains the individual module specification fil
 
 In these files are all the exportable data of the respective modules are performed.
 
-Here a few exemplary examples for a DCS and a Flaming Cliffs modul.
+Here a few exemplary examples for a DCS and a Flaming Cliffs module.
 
 <a name="A-10C" />
 ###A-10C.lua
@@ -238,203 +215,153 @@ The A-10C is a fully simulated DCS module. This module contains very precise ind
 
 Basically the files for the DCS module have been divided into numerous blocks.
 ```lua
-gES_GlassCockpitConfigEveryFrameArguments
-gES_GlassCockpitConfigArguments
-ProcessGlassCockpitDCSConfigHighImportance()
-ProcessGlassCockpitDCSConfigLowImportance()
-ProcessHARDWAREConfigHighImportance()
-ProcessHARDWAREConfigLowImportance()
-genericRadio()
+ExportScript.ConfigEveryFrameArguments = {}
+ExportScript.ConfigArguments = {}
+ExportScript.ProcessIkarusDCSConfigHighImportance()
+ExportScript.ProcessIkarusDCSConfigLowImportance()
+ExportScript.ProcessDACConfigHighImportance()
+ExportScript.ProcessDACConfigLowImportance()
 ```
-The first two blocks are variables and contain the information which data is to be sent HELIOS.
+The first two blocks are variable and which contain information which data should be generally exported.
 
-The contents of the variable is structed as follows:
+The contents of the variable is structured as follows:
 ```lua
 [4] = "%.4f",       -- AOA
 ```
-DCS ID: 4
-Output format: "%.4f" means a floating point number with 4 decimal places.
-As commentary: AOA (A description what the value for data provides)
+DCS ID: 4 output format: "%.4f" means a floating point number with 4 decimal places. As commentary: AOA (A description what the value for data provides)
 
-With ID 4, EagleDynamics provides the AOA value of the A-10C. For the glasscockpit software we use a floating-point number with four digits.
-The value arriving in the glascockpit software could look like: „4=0.5486“.
+With ID 4, EagleDynamics provides the AOA value of the A-10C. For the glass cockpit software we use a floating-point number with four digits. The value arriving in the glass cockpit software could look like: "4=0.5486".
 
-The variable „gES_GlassCockpitConfigEveryFrameArguments“ includes all the Informations for time-critical Values, e.g. all the Values for instruments and statuslights.
+The variable "ExportScript.ConfigEveryFrameArguments" contains the information about the time-critical values, for example, the values of the instruments and status lights.
 
-The variable „gES_GlassCockpitConfigEveryFrameArguments“ includes all other Values. E.g. the status of switches.
+The variable "ExportScript.ConfigArguments" contains the information on other values, such as switch positions.
 
-The two funktions „ProcessGlassCockpitDCSConfigHighImportance“ and „ProcessGlassCockpitDCSConfigLowImportance“ could contain values you have to calculate or find out with special functions.
-Also included in this funcions are several blocks for the glas-cockpit-solutions.
-E.g. frequencies for all the radio devices.
+The two functions "ExportScript.ProcessIkarusDCSConfigHighImportance()" and "ExportScript.ProcessIkarusDCSConfigLowImportance()" to review information about contain values are only calculated or determined with special functions. The values determined here are output to Ikarus.
+
+For example, here the radio frequencies are determined.
 
 ```lua
 local lUHFRadio = GetDevice(54) 
-SendData(2000, string.format("%7.3f", lUHFRadio:get_frequency()/1000000))
+ExportScript.Tools.SendData(2000, string.format("%7.3f", lUHFRadio:get_frequency()/1000000))
 ```
 
-The top Line, prepares a variable for the informations from ID 54, this represents the UHF Radio in the case of the A-10C.
-You can find the ID in the „devices.lua“ file, in 
-„..\Eagle Dynamics\DCS World\Mods\aircraft\A-10C\Cockpit\Scrips\“
+The first line creates a local variable with the information of the device with the ID 54, this is in the A-10C, the UHF radio. The device ID are in the "devices.lua" file in the path "...\Eagle Dynamics\DCS World\mods\aircraft\A-10C\cockpit\Scripts\"
 
-In the second Line the data will be read, calculated, formatted and sent per SendData to HELIOS.
-The function „SendData():“ will do this job.
-„2000“ is the key HELIOS can receive data.
-„string.format ()“ is a LUA-function to format the data
-(look to http://www.lua.org/manual/5.1/manual.html#pdf-string.format for further information)
-„%7.3f“ cause the formatting as a floating-point number with 7-digit ahead and 3 digits after the comma.
-The function „lUHFRadio:get_frequency():“ provides the actual frequency from the UHF Radio as a decimal value in Hz.
-„/1000000“ the value will divided with 1.000.000 to get the frequency in MHz.
+In the second line the data is read, converted, formatted and with the ExportScript.Tools.SendData() function to Ikarus transferred.
 
-The function „ProcessGlassCockpitDCSConfigHighImportance“ is executed more often as the function „ProcessGlassCockpitDCSConfigLowImportance“. So the first function is usefull for time-critical Values.
+ExportScript.Tools.SendDaten(): is the function with which the data is transmitted to Ikarus.
 
-The both functions „ProcessHARDWAREConfigHighImportance“ and „ProcessHARDWAREConfigLowImportance“ entsprechen den beiden oben genannten Funktionen und sind für die Ausgabe an die Hardware zuständig.
+2002 is the key under the Ikarus receiving data / expected
 
-These functions responsible for reading datas from the simulation. Upon receipt these datas may or may not be modified and thereafter will be sent to the hardware.
+string.format(): is a LUA function with which data can be formatted (for more information see the official documentation LUA  http://www.lua.org/manual/5.1/manual.html#pdf-string.format )
 
-All entries for input or output will be sent to the first hardware entry in the „Export.lua“.
-Normally thats the Arcaze USB Controller receiving data from D.A.C.
-For this reason only Data will be sent, which can be processed from the Arcaze USB Controller.
-E.g. LEDs or 7-segment displays. 
+"% 7.3f": the specified value is displayed as a floating point number with 7 points before and three places after the decimal point.
 
-An Example for the data inquiry and transfer:
-```lua
-SendDataHW("404",  mainPanelDevice:get_argument_value(404)) -- MASTER_WARNING_LAMP
-```
-SendDataHW():is the function that sends the Data to the Hardware.
-„404“: is the Key D.A.C. is listening for this information. This key is defined in the configfile for D.A.C.
+lUHFRadio:get_frequency(): it is called radio devices special function get_frequency() of UHF, this function returns the current frequency of the radio as a decimal in Hz back
 
-mainPanelDevice:get_argument_value():
-mainPanelDevice contains all Data for the aircraft. The Data can only be prompted via the special function get_argument_value().
+/1000000: the frequency of the radio is divided by 1000000 to determine the frequency in MHz
 
-404: is the ID used to tell the function get_argument_value()which Data should prompted.
-The ID can be carried over from „gES_GlassCockpitConfigEveryFrameArguments“ and „gES_GlassCockpitConfigArguments“. More IDs can be found in the „mainpanel_init.lua“ located in „mainpanel_init.lua“ im Pfad „...\Eagle Dynamics\DCS World\Mods\aircraft\A-10C\Cockpit\Scripts\“.
+The "ExportScript.ProcessIkarusDCSConfigHighImportance()" function is often called as the "ExportScript.ProcessIkarusDCSConfigLowImportance()" and therefore more suitable for time-critical values.
 
-The function „SendDataHW()“ has also a third optional parameter => the ID to identify the Hardware used for processing.
-```lua
-SendDataHW("404",  mainPanelDevice:get_argument_value(404), 2)
-```
-In this example the data will be sent (as explained above), to the second, in the „Export-lua“ file listed Hardware.
+The two functions "ExportScript.ProcessDACConfigHighImportance()" and "ExportScript.ProcessDACConfigLowImportance()" corresponding to the two above-mentioned functions and are responsible for the output to the hardware.
 
-Additional functions „ProcessHARDWAREConfigHighImportance“ and „ProcessHARDWAREConfigLowImportance“  will identify, process and send all Data that are not readout by the function „mainPanelDevice:get_argument_value()“.
-To explain this in detail would over shoot the purpose of these instructions.
-For more information you can consult the comments in the programmcode.
+Here, the corresponding data are read from the simulator, optionally worked up again, and then output to the hardware.
 
-The function „genericRadio()“ will be explained in detail later in this Readme.
+All here already entered data queries/issues are sent to everyone in the "Config.lua" file registered D.A.C. installations. Here only data is output that can be displayed with a Arcaze USB controller. These are LEDs and 7 Seqment displays.
 
-All files for the DCS Modules were built similar and are annotated.
-Furthermore all the Data relevant for D.A.C. has already been listed.
-Usually it’s not necessary to edit these files.
+The process of the data is as described above. However, the data on the "ExportScript.Tools.SendDataDAC()" exported. All destination IP/Ports from the "Config.lua" file obtain the same data supplied.
 
 <a name="SU-25T" />
 ###SU-25T.lua
 
-All non-DCS-modules are Flaming Cliffs-Modules and are to be handle in a different way. We will only describe the module SU-25T. 
+All non-DCS-modules are Flaming Cliffs-Modules and are to be handle in a different way. We will only describe the module SU-25T.
 
-In the FC-modules a lot less Data can be exported.
+In the FC-modules a lot less data can be exported.
 
-As a result all the Files for FC Modules are constructed in a different way.
+As a result all the files for FC-modules are constructed in a different way.
 
 The SU-25T files are fielded in four big blocks and various help functions.
 ```lua
-ProcessGlassCockpitFCHighImportanceConfig()
-ProcessGlassCockpitFCLowImportanceConfig()
-ProcessHARDWAREConfigHighImportance()
-ProcessHARDWAREConfigLowImportance()
+ExportScript.ProcessIkarusFCHighImportanceConfig()
+ExportScript.ProcessDACConfigHighImportance()
+ExportScript.ProcessIkarusFCLowImportanceConfig()
+ExportScript.ProcessDACConfigLowImportance()
 ```
-The first two functions present all the data sent to Helios.
+The first two functions provide information about the data that are sent to Ikarus.
 
-Unfortunately HELIOS can only handle very few Informations from the FC-Modules.
-Especially the data for the analog gauges.
-Unlike HawgTouch which supports nearly all Data avaliable in Flaming Cliffs.
+These values ​​are determined by DCS own features optionally converted and then output via Ikarus.
 
-The value determined by DCS-functions eventually has to be converted and afterwards sent to the glas-cockpit-software.
-Convertion is necessary to get the Data with the correct unit.
-DCS exports metrical Data and Helios or HawgTouch needs imperial values.
+The two functions "ExportScript.ProcessIkarusFCLowImportanceConfig()" and "ExportScript.ProcessDACConfigLowImportance()" containing information on the data about D.A.C. be issued.
 
-Examples can be found in the included configfiles.
+The data is output from the DCS own functions into functional groups or devices. For this reason, individual devices have specific features creates the work up and output the respective data of the aircraft.
 
-Both functions „ProcessHARDWAREConfigHighImportance“ and „ProcessHARDWAREConfigLowImportance“ including all information for data sent to the Hardware.
+All functions/tools that are used by more than one aircraft in the FC_AuxiliaryFuntions.lua file.
 
-These Datas will be exportet from DCS in groups per function or device.
-For that reason special functions were made for some groups of data in different Modules.
+For example, the function "ExportScript.AF.FC_SPO15RWR()" gives the information of the SPO-15 radar warning system back. Using this information it is possible an authentic SPO-15 to assemble.
 
-For example the function SPO15RWR() includes all Data for the SPO-15 Radar Warning Receiver.
-With all this Information it‘s now possible to build your own SPO-15.
+Many device-specific functions have an optional parameter, namely the type of function that indicates whether the data for Ikarus or D.A.C. are determined.
 
-All this functions have an optional parameter which tells them to which hardware the data should be sent.
+As with the DCS modules all data query are here already stored can be transmitted by means of the D.A.C. Arcaze USB controller.
 
-For example with the entrie „SPO15RWR(2)“  this data will be sent to the second hardware defined in the „Export.lua“.
+All Flaming Cliffs files are similar and sufficiently commented.
 
-As previously explained with the DCS Modules the second hardware are Arcaze Modules.
-
-All Files for the Flaming Cliffs Modules were also built similar and are annotated.
-	
-Sadly the US-Modules use many displays, so we loose some infos we would need to manipulate LEDs and Needls.
+Unfortunately, having the US aircraft from Flaming Cliffs many ads with display, so not as much data can be output as in the Russian aircraft over the hardware. As an example, called the radar warning system, which represents the information in a way monitor in the US aircraft.
 
 ***
 <a name="Generic" /> 
 ##5 Generic Radio for DCS-Modules
 
-For some DCS-Modules we made a special function in the export script for a „generc Radio“.
+For some DCS-Modules we made a special function in the export script for a "generic Radio".
 
-This function can be usefull to handle different radios with the same hardware.
+This function can be useful to handle different radios with the same hardware.
 
 This function can only be used with D.A.C., because of some special functions in D.A.C. and the Arcaze Hardware.
 
 You need the following Hardware to use the GenericRadio-Functions:
 ```lua
-1 x „Arcaze USB-Controller“
-1 x „Display Driver 3“ or „Display Driver 32“
-1 x „8fold display board“ plus 8 displays (seven-segment displays) 
-or 1 x „2fold display board“ and 1 x „6fold display board“ plus 8 displays
+1 x "Arcaze USB-Controller"
+1 x "Display Driver 3" or "Display Driver 32"
+1 x "8fold display board" plus 8 displays (seven-segment displays) 
+or 1 x "2fold display board" and 1 x "6fold display board" plus 8 displays
 1 x rotary switch (3 positions needed)
-3 x pushbuttons
+4 x pushbuttons
 4 x rotary encoder
 optional
-3 x low current LED
+4 x low current LED
 ```
-The rotary switch is used to select the radio.
-All displayed data and inputs are now set to the chosen radio.
+The rotary switch is used to select the radio. All displayed data and inputs are now set to the chosen radio.
 
 Button one is required to switch the radio on or off (electricity supply).
 
-The first 2 digits of the display-driver-board now shows the Preset Channel (if existing).
+The first 2 digits of the display-driver-board now shows the Preset Channel (if existing). The other 6 digits show the frequency.
 
-The second Button is used to switch the radio from manual-mode to the preset-channels and vs (if the radio uses presets).
-If the preset-mode is active the remaining 6 digits will show the corresponding frequenzy.
-(unlike the simulation)
+The second Button is used to switch the radio from manual-mode to the preset-channels and vs (if the radio uses presets). If the preset-mode is active the remaining 6 digits will show the corresponding frequency. (unlike the simulation)
 
 The third button is to initiate the squelch function.
 
 Button four is to load or save the preset-channel (according to the type of radio).
 
-The first encoder is to change the preset-channel. 
+One encoder change the preset-channel.
 
-Encoders three and four are used to chose the frequenzy (1x before the comma, 1x after the comma).
+Two encoder are used to chose the frequency (1x before the comma, 1x after the comma).
 
 The Last Encoder is necessary to change the volume.
 
-The optional LEDs are usefull to show the power-status, the squelch-status and the mode of the selected radio.
+The optional LEDs are useful to show the power-status, the squelch-status, the mode and optionally loading the presets status of the selected radio.
 
 Not all available Modules can use all the functions of the generic radio, and vice versa.
 
-By the configuration of the Buttons in D.A.C. (power, preset, squelch) you have to use the „S“ option to prevent sending the ‚off-values‘.
-The values for all the encoders must be set to:
-min: 0.0, max:2.0 and dent: 0.1
+By the configuration of the Buttons in D.A.C. (power, preset, squelch, load) you have to use the "S" option to prevent sending the ‚off-values‘. The values for all the encoders must be set to: min: 0.0, max:2.0 and dent: 0.1
 
 ***
 <a name="Help" /> 
 ##6 Help functions
 
-In the different export-files (e.g. A-10C.lua) are many examples included for some special functions.
-Some of this functions are commented out.
-All these functions are defined and explained in the „Export.lua“ file.
+In the different export-files (e.g. A-10C.lua) are many examples included for some special functions. Some of this functions are commented out. All these functions are defined and explained in the "Tools.lua" file.
 
-One of the most important functions for testing is the „dump()“ – function.
-This function is similar to the PHP-function „var_dump()“ and is used to get detailed information from the different values.
-„dump()“ can be used with all LUA-typs.
+One of the most important functions for testing is the "ExportScript.Tools.dump()" – function. This function is similar to the PHP-function "var_dump()" and is used to get detailed information from the different values. "ExportScript.Tools.dump()" can be used with all LUA-typs.
 
-An example of „gES_HARDWARE“ (dump(gES_HARDWARE))
+An example of "ExportScript.Config.DAC"
 ```lua
 {
     [1] = {
@@ -449,28 +376,26 @@ An example of „gES_HARDWARE“ (dump(gES_HARDWARE))
     }
 }
 ```
-You can see the structure of the value from the „gES_HARDWARE“ variable.
-The function always gives the type and the value back.
+You can see the structure of the value from the "ExportScript.Config.DAC" variable. The function always gives the type and the value back.
 
 Sometimes this information is important for further processing of the data.
 
-Most usefull is the „dump()“  function in combination with the „WriteToLog()“ function.
-So you can get a Logfile with all the data you need.
+Most useful is the "ExportScript.Tools.dump()" function in combination with the "ExportScript.Tools.WriteToLog()" function. So you can get a logfile with all the data you need.
 
-e.g. WriteToLog(dump(gES_HARDWARE))
+e.g. ExportScript.Tools.WriteToLog(ExportScript.Tools.dump(ExportScript.Config.DAC))
 
 ***
 <a name="Errormessages" />
-##7 Errormessages
+##7 Error-messages
 
-If there is a Error in one of the LUAs, during start of the simulation an erromessage will be written to the „DCS.log“ file.
+If there is a Error in one of the LUAs, during start of the simulation an error-message will be written to the "DCS.log" file.
 ```lua
 ...
 00027.643 ERROR   Lua::Config: Call error LuaExportActivityNextEvent:[string "C:\Users\...\Saved Games\DCS\Ex..."]:327: attempt to compare number with table 
 stack traceback: 
     [C]: ? 
     [string "C:\Users\...\Saved Games\DCS\Ex..."]:327: in function 'StatusLamp' 
-    [string "C:\Users\...\Saved Games\DCS\Ex..."]:151: in function 'ProcessHARDWARELowImportance' 
+    [string "C:\Users\...\Saved Games\DCS\Ex..."]:151: in function 'ExportScript.ProcessIkarusDCSConfigLowImportance' 
     [string "C:\Users\...\Saved Games\DCS\Sc..."]:251: in function <[string "C:\Users\...\Saved Games\DCS\Sc..."]:192>.
 ...
 ```
@@ -480,7 +405,10 @@ In the above example you can see:
 -	The Number of the Line where the error was found.
 -	The errormessage (expressive or not)
 
-Die line numbers below tells you, which functions were accomplished before the error occurred.
+The line numbers below tells you, which functions were accomplished before the error occurred.
+
+If no error-message appears in the log file, but still no data export takes place, which can activate the debug mode in the "Config.lua" provide more information.
+
 
 So you can find the error and can try to fix it.
 
@@ -494,9 +422,6 @@ http://www.lua.org/manual/5.1/
 
 Informations to the IDs and devices can be found in the „device.lua“ or „mainpanel_init.lua“ in the folder: „...\Eagle Dynamics\DCS World\Mods\aircraft\<MODUL>\Cockpit\Scripts\“.
 
-You can also find informations to DCS Flaming Cliffs Export functions on: 
-http://lockon.co.uk/en/dev_journal/lua-export/
-
 ***
 <a name="Create" />
 ##9 Create your own export-file for DCS (A-10C as example)
@@ -506,11 +431,11 @@ Open the following folder:
 
 The listed files are important:
 
-*devices.lua 
-*mainpanel_init.lua 
-*clickabledata.lua 
+* devices.lua 
+* mainpanel_init.lua 
+* clickabledata.lua 
 
-The Files contain the following:
+The files contain the following:
 <a name="mainpanel_init" />
 #####mainpanel_init.lua 
 All displays and lamps are normally adequately commented.
@@ -544,7 +469,7 @@ ELEC_INTERFACE: electrical interface, has the ID 1
 <a name="clickabledata" />
 #####clickabledata.lua 
 Includes all informations to the buttons, switches, rotarys and encoders.
-Normally the file includes a discription at the top. There the all the switches are explained.
+Normally the file includes a description at the top. There the all the switches are explained.
 Entrys called „Cover“ are only for the switchguards and are not mandatory.
 
 e.g.
@@ -636,19 +561,15 @@ false, false,: these values are not used for our purpose.
 <a name="data" />
 ###10 Which data come now where? 
 
-All IDs (arg_number) from the mainpanel_init.lua-file has to be inserted to the "gES_GlassCockpitConfigEveryFrameArguments" variable (table type) in the export-file (copy of your Empty-DCS.lua)
+All IDs (arg_number) from the mainpanel_init.lua-file has to be inserted to the "ExportScript.ConfigEveryFrameArguments" variable (table type) in the export-file (copy of your Empty-DCS.lua)
 
-The format comes about from the specified value range. Mostly this will be a floating-point number.
-From the description (inline comment) comes the name of the display.
+The format comes about from the specified value range. Mostly this will be a floating-point number. From the description (in-line comment) comes the name of the display.
 ```lua
 [216] = "%0.1f",    -- APU_FIRE
 ```
-You can write the IDs to the "ProcessHARDWAREConfigHighImportance" function also. 
-See the examples there. 
+The same IDs have been inserted in the relevant D.A.C. XML-file (your copy of the Empty-DCS.xml) in the "DCS_ID" section.
 
-The same IDs have been inserted in the relevant D.A.C. XML-file (your copy of the Empty-DCS.xml) in the „DCS_ID“ section.
-
-Bear in mind to copy the empty block of data a bunch of times. 
+Bear in mind to copy the empty block of data a bunch of times.
 ```xml
 <DCS_ID> 
     <ExportID>216</ExportID> 
@@ -657,25 +578,27 @@ Bear in mind to copy the empty block of data a bunch of times.
     <Type>Lamp</Type> 
 </DCS_ID> 
 ```
-In the example above the type „Lamp“ is specified, because the „APU FIRE“ ID represents such an indicator.
-This entry is nessesary to find the ID later in D.A.C. in the correct Tab. So you can use all IDs defined as „Lamp“ to control a LED.
-Another option is „Display“ for seven-segment displays connected to your Arcaze-Display-Driver.
-For example: It‘s possible to display frequencies or the quantity of ammo rounds.
-All IDs for switches or adjusters from the "clickabledata.lua" have to be defined in the "gES_GlassCockpitConfigArguments" variable (table type) in the export file (copy of your Empty-DCS.lua).
-The format came about from the specified value range. Mostly this will be a floating-point number. 
-From the description (inline comment) comes the Name of the Display. 
+In the example above the type "Lamp" is specified, because the "APU FIRE" ID represents such an indicator. This entry is necessary to find the ID later in D.A.C. in the correct Tab. So you can use all IDs defined as "Lamp" to control a LED. Another option is "Display" for seven-segment displays connected to your Arcaze-Display-Driver. For example: It‘s possible to display frequencies or the quantity of ammo rounds. 
+
+All IDs for switches or adjusters from the "clickabledata.lua" have to be defined in the "ExportScript.ConfigArguments" variable (table type) in the export file (copy of your Empty-DCS.lua). The format came about from the specified value range. Mostly this will be a floating-point number. From the description (in-line comment) comes the Name of the Display.
 ```lua
 [101] = "%.1f",    -- PTR-EXT-STORES-JETT (mergency Jettison External Stores) 
 ```
-All this entries have also been added into the relevant D.A.C. XML-file (copy of your Empty-DCS.xml) to the " Clickabledata " section. 
+All this entries have also been added into the relevant D.A.C. XML-file (copy of your Empty-DCS.xml) to the " Clickabledata " section.
 
-Again, bear in mind to copy the empty block of data a few times. 
+Again, bear in mind to copy the empty block of data a few times.
 
-Now it starts to come a little more complicated
-For <ID></ID> an ongoing number (beginning with 1) has to be entered.
-In <DeviceID></DeviceID> the proper Device ID (from "devices.lua") has to be enterd (e.g. „12“)
-In <ButtonID></ButtonID> is for the Button Number (e.g. „1“)
-In <Discription></Discription> is used for a suitable description for this Switch. 
+There is however a little more complicated.
+
+In <id> </ id> is a serial number comes in, starting with the first
+
+In <DeviceID> </ DeviceID> matching the device Device ID comes from the "devices.lua" file, for example, 12
+
+In <buttonId> </ buttonId> the associated button is number, for example, 1.
+
+In <Discription> </ Discription> an apt description comes making the switch.
+
+In <DcsID> </ DcsID> DCS argument number comes.
 ```xml
 <Clickabledata> 
     <ID>1</ID> 
@@ -683,15 +606,12 @@ In <Discription></Discription> is used for a suitable description for this Switc
     <ButtonID>1</ButtonID> 
     <Discription>Emergency Jettison External Stores</Discription> 
     <Type>Switch</Type>
-</Clickabledata> 
+    <DcsID>101</DcsID>
+</Clickabledata>
 ``` 
-The type „Switch“ is used because the „Emergency Jettison External Stores“ is a button.
-This entry is nessesary to find the ID later in D.A.C. in the correct Tab for switches.
-An other possible type is „Rotary“. This type is used for axes (e.g. default_axis_limited).
-All this entries can be found on the ADC tab.
+The type "Switch" is used because the "Emergency Jettison External Stores" is a button. This entry is necessary to find the ID later in D.A.C. in the correct Tab for switches. An other possible type is "Rotary". This type is used for axes (e.g. default_axis_limited). All this entries can be found on the ADC tab.
 
-All device IDs from the „devices.lua“-file have to the entered into „Devices“-Section.
-Advisably in the same order as they were listed in the „Device.lua“ file.
+All device IDs from the "devices.lua"-file have to the entered into "Devices"-Section. Advisably in the same order as they were listed in the "Device.lua" file.
 ```xml
 <Devices> 
     <DeviceID>12</DeviceID> 
@@ -701,7 +621,7 @@ Advisably in the same order as they were listed in the „Device.lua“ file.
 
 ***
 >##TIP
-Optional there is the possebility to edit the table with all this data via the „MasterData“-Tab in D.A.C.
+Optional there is the possibility to edit the table with all this data via the „MasterData“-Tab in D.A.C.
 
 
 ***
@@ -710,24 +630,22 @@ Optional there is the possebility to edit the table with all this data via the �
 
 Some devices in the simulator for the chosen aircraft use special functions to read values.
 
-To find this functions, you have to activate the programmcode at the end of the „ProcessHARDWAREConfigLowImportance“ function (just remove the comment-assignment at the beginning of the line).
+To find this functions, you have to activate the program code at the end of the "ExportScript.ProcessDACConfigLowImportance()" function (just remove the comment-assignment at the beginning of the line).
 ```lua
 local ltmp1 = 0 
 for ltmp2 = 1, MAX-ID, 1 do 
     ltmp1 = GetDevice(ltmp2) 
-    WriteToLog(ltmp2..': '..dump(ltmp1)) 
-    WriteToLog(ltmp2..' (metatable): '..dump(getmetatable(ltmp1))) 
+    ExportScript.Tools.WriteToLog(ltmp2..': '..ExportScript.Tools.dump(ltmp1)) 
+    ExportScript.Tools.WriteToLog(ltmp2..' (metatable): '..ExportScript.Tools.dump(getmetatable(ltmp1))) 
 end
 ``` 
 MAX-ID has to be replaced by the highest ID in the device.lua file.
 
-Now you have to start the simulation with the correct modul. (With active engines on the runway to save time.
-After few seconds in the cockpit you are able end the simulation.
+Now you have to start the simulation with the correct module. (With active engines on the runway to save time. After few seconds in the cockpit you are able end the simulation.
 
-Now you can open the Export.log file („C:\Users\<USER>\Saved Games\DCS\Logs\Export.log“) and check all the entries with the avaliable functions.
+Now you can open the Export.log file ("C:\Users<USER>\Saved Games\DCS\Logs\Export.log") and check all the entries with the available functions.
 
-Below you can see an extract from the log file from the A-10C.
-Just as an illustration of the layout.
+Below you can see an extract from the log file from the A-10C. Just as an illustration of the layout.
 ```lua
 46: { 
     [link] = userdata: 0000000083285608 
@@ -759,20 +677,17 @@ Just as an illustration of the layout.
 } 
 ``` 
 
-The first entry is always the ID, for the relevant device.
-The data in the first block can be used directly.
+The first entry is always the ID, for the relevant device. The data in the first block can be used directly.
 
-But very often the first block of data includes just „[link] = userdata:“, and these are only links to data which cannot be directly used.
+But very often the first block of data includes just "[link] = userdata:", and these are only links to data which cannot be directly used.
 
-After this the file shows again the Device ID, followed by „metatable“.
-This block includes functions to access all the data of this device. 
+After this the file shows again the Device ID, followed by "metatable". This block includes functions to access all the data of this device.
 
-In ID 46 are no special functions included because Device 46 is the NMSP (Navication Mode Select Panel). This Device only uses a few switches.
+In ID 46 are no special functions included because Device 46 is the NMSP (Navigation Mode Select Panel). This Device only uses a few switches.
 
-Next Device (ID 47) is the ADI (Attitude Direction Indicator), so there are some values to deal with.
-All functions beginning with „get“ are relevant.
+Next Device (ID 47) is the ADI (Attitude Direction Indicator), so there are some values to deal with. All functions beginning with "get" are relevant.
 
-In this example „get_sideslip“, „get_bank“ and „get_pitch“. The label already tells us what data are included. 
+In this example "get_sideslip", "get_bank" and "get_pitch". The label already tells us what data are included.
 ```lua
 54: { 
     [link] = userdata: 0000000083377A68 
@@ -793,11 +708,10 @@ In this example „get_sideslip“, „get_bank“ and „get_pitch“. The labe
 }
 ```
 
-The device with ID 54 in the A-10C is the UHF Radio.
-The avaliable functions are „get_frequency“ and „is_on“.
+The device with ID 54 in the A-10C is the UHF Radio. The available functions are "get_frequency" and "is_on".
 
 With this method we have access to many data which can be written into our export script.
 
 To use these functions correctly you will require a bit trial and error. Check the existing files first to find the right way sooner.
 
-It is recommended to use these functions is the section „ProcessHARDWAREConfigLowImportance“ in the export sript, to get better performence.
+It is recommended to use these functions is the section "ExportScript.ProcessDACConfigLowImportance()" in the export script, to get better performance.
