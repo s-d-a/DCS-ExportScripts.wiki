@@ -77,40 +77,40 @@ In der Datei „Config.lua“ befinden sich die Grundlegenden Einstellungen für
 Default Einstellungen:
 
 ```lua
-ExportScript.Config = {}
+ExportScript.Config                  = {}
 
 -- Ikarus a Glass Cockpit Software
-ExportScript.Config.IkarusExport = true -- false for not use
-ExportScript.Config.IkarusHost = "127.0.0.1" -- IP for Ikarus
-ExportScript.Config.IkarusPort = 1625 -- Port Ikarus (1625)
-ExportScript.Config.IkarusSeparator = ":"
+ExportScript.Config.IkarusExport     = true -- false for not use
+ExportScript.Config.IkarusHost       = "127.0.0.1" -- IP for Ikarus
+ExportScript.Config.IkarusPort       = 1625 -- Port Ikarus (1625)
+ExportScript.Config.IkarusSeparator  = ":"
 
 -- D.A.C. (DCS Arcaze Connector)
-ExportScript.Config.DACExport = true -- false for not use
-ExportScript.Config.DAC = {}
+ExportScript.Config.DACExport        = true -- false for not use
+ExportScript.Config.DAC              = {}
 -- first hardware
-ExportScript.Config.DAC[1] = {}
-ExportScript.Config.DAC[1].Host = "127.0.0.1" -- IP for hardware 1
-ExportScript.Config.DAC[1].SendPort = 26026 -- Port for hardware 1
+ExportScript.Config.DAC[1]           = {}
+ExportScript.Config.DAC[1].Host      = "127.0.0.1" -- IP for hardware 1
+ExportScript.Config.DAC[1].SendPort  = 26026 -- Port for hardware 1
 ExportScript.Config.DAC[1].Separator = ":"
 -- secound to n hardware
---ExportScript.Config.DAC[2] = {}
---ExportScript.Config.DAC[2].Host = "127.0.0.1" -- IP for hardware 2
---ExportScript.Config.DAC[2].SendPort = 9092 -- Port for hardware 2
+--ExportScript.Config.DAC[2]           = {}
+--ExportScript.Config.DAC[2].Host      = "127.0.0.1" -- IP for hardware 2
+--ExportScript.Config.DAC[2].SendPort  = 9092 -- Port for hardware 2
 --ExportScript.Config.DAC[2].Separator = ":"
 
--- D.A.C. can data send
-ExportScript.Config.DACListener = true -- false for not use
-ExportScript.Config.DACListenerPort = 26027 -- Listener Port for D.A.C.
+-- Ikarus and D.A.C. can data send
+ExportScript.Config.Listener         = true         -- false for not use
+ExportScript.Config.ListenerPort     = 26027        -- Listener Port for D.A.C.
 
 -- Other
-ExportScript.Config.ExportInterval = 0.05      --- 20 Hz
-ExportScript.Config.ExportLowTickInterval = 0.5
-ExportScript.Config.LogPath = lfs.writedir()..[[Logs\Export.log]]
-ExportScript.Config.ExportModulePath = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
-ExportScript.Config.Debug = false
-ExportScript.Config.FirstNewDataSend = true
-ExportScript.Config.FirstNewDataSendCount = 5
+ExportScript.Config.ExportInterval         = 0.05	-- export evry 0.05 secounds
+ExportScript.Config.ExportLowTickInterval  = 0.5	-- export evry 0.5 secounds
+ExportScript.Config.LogPath                = lfs.writedir()..[[Logs\Export.log]]
+ExportScript.Config.ExportModulePath       = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
+ExportScript.Config.Debug                  = false
+ExportScript.Config.FirstNewDataSend       = true
+ExportScript.Config.FirstNewDataSendCount  = 5
 ```
 
 Der Konfigurationsblock ist in 4 Bereiche unterteilt.
@@ -130,9 +130,9 @@ Die Variable „ExportScript.Config.DACExport“ gibt an ob Daten an (alle) D.A.
 Die Zeilen
 
 ```lua
-ExportScript.Config.DAC[1] = {}
-ExportScript.Config.DAC[1].Host = "127.0.0.1" -- IP for hardware 1
-ExportScript.Config.DAC[1].SendPort = 26026 -- Port for hardware 1
+ExportScript.Config.DAC[1]           = {}
+ExportScript.Config.DAC[1].Host      = "127.0.0.1" -- IP for hardware 1
+ExportScript.Config.DAC[1].SendPort  = 26026 -- Port for hardware 1
 ExportScript.Config.DAC[1].Separator = ":"
 ```
 
@@ -154,40 +154,39 @@ Wichtig dabei ist, dass die Zahl in den Eckigen Klammern durch die nächst höhe
 Beispiel:
 
 ```lua
-ExportScript.Config.DAC[2] = {}
-ExportScript.Config.DAC[2].Host = "192.168.0.14" -- IP for hardware 2
-ExportScript.Config.DAC[2].SendPort = 9090 -- Port for hardware 2
+ExportScript.Config.DAC[2]           = {}
+ExportScript.Config.DAC[2].Host      = "192.168.0.14" -- IP for hardware 2
+ExportScript.Config.DAC[2].SendPort  = 9090 -- Port for hardware 2
 ExportScript.Config.DAC[2].Separator = ":"
 ```
 
 Auf dieser Art und Weise können fast unbegrenzt viele verschiedene Hardware/Software Kombinationen angesprochen werden.
 
-Der dritte Bereich betrifft den Daten Empfang von D.A.C.
+Der dritte Bereich betrifft den Daten Empfang von Ikarus und D.A.C.
 
-Die Variabel „ExportScript.Config.DACListener“ gibt an ob Daten empfangen und verarbeitet werden sollen. Mögliche Werte sind „true“ und „false“.
+Die Variabel „ExportScript.Config.Listener“ gibt an ob Daten empfangen und verarbeitet werden sollen. Mögliche Werte sind „true“ und „false“.
 
-Die Variable „ExportScript.Config.DACListenerPort“ gibt den Port an, auf dem das Export Script die Daten von D.A.C. Empfängt. Der Port „26027“ ist der Default-Port von D.A.C. und brauch nicht geändert werden.
+Die Variable „ExportScript.Config.ListenerPort“ gibt den Port an, auf dem das Export Script die Daten von Ikarus/D.A.C. empfängt. Der Port „26027“ ist der Default-Port von Ikarus/D.A.C. und brauch nicht geändert werden.
 
 Der vierte Bereich gibt allgemeine Werte vor und braucht in der Regel nicht geändert werden.
 
 Die Default-Werte sind wie folgt:
 
 ```lua
-ExportScript.Config.ExportInterval = 0.05
-
-ExportScript.Config.ExportLowTickInterval = 0.5
-ExportScript.Config.LogPath = lfs.writedir()..[[Logs\Export.log]]
-ExportScript.Config.ExportModulePath = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
-ExportScript.Config.Debug = false
-ExportScript.Config.FirstNewDataSend = true
-ExportScript.Config.FirstNewDataSendCount = 5
+ExportScript.Config.ExportInterval         = 0.05	-- export evry 0.05 secounds
+ExportScript.Config.ExportLowTickInterval  = 0.5	-- export evry 0.5 secounds
+ExportScript.Config.LogPath                = lfs.writedir()..[[Logs\Export.log]]
+ExportScript.Config.ExportModulePath       = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
+ExportScript.Config.Debug                  = false
+ExportScript.Config.FirstNewDataSend       = true
+ExportScript.Config.FirstNewDataSendCount  = 5
 ```
 
 Und die einzelnen Werte bedeuten folgendes:
 
-ExportScript.Config.ExportInterval: gibt das Intervall an, in der die Zeitkritischen Daten aktualisiert werden (Default 0.5)
+ExportScript.Config.ExportInterval: gibt das Zeitintervall in Sekunden an, in der die Zeitkritischen Daten aktualisiert werden (Default 0.05)
 
-ExportScript.Config.ExportLowTickInterval: gibt das Intervall an, in der die anderen Daten aktualisiert werden (Default 0.5). Das ExportScript.Config.ExportLowTickInterval ist erreicht wenn das ExportScript.Config.ExportInterval so oft aufgerufen wurde, das die Werte ExportScript.Config.ExportInterval und ExportScript.Config.ExportLowTickInterval gleich sind.
+ExportScript.Config.ExportLowTickInterval: gibt das Zeitintervall in Sekunden an, in der die anderen Daten aktualisiert werden (Default 0.5). 
 
 ExportScript.Config.LogPath: gibt den Pfad für die Log-Datei an
 
