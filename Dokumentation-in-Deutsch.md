@@ -1,4 +1,4 @@
-##Inhaltsverzeichnis
+## Inhaltsverzeichnis
 
 1. [Hinweis](#Notice)
 2. [Installation](#Installation)
@@ -20,7 +20,8 @@
 
 
 <a name="Notice" />
-##1 Hinweis##
+
+## 1 Hinweis
 
 Dies ist ein universell einsetzbares Export Script für DCS.
 Es wird der gleichzeitige Export von Daten an Glasscockpitsoftware und I/O Hardware ermöglicht.
@@ -49,7 +50,8 @@ Das Export Script unterstützt den Einzel- und Mehrspieler-Modus, sowie das Wech
 
 ---
 <a name="Installation" />
-##2 Installation##
+
+## 2 Installation
 >**WICHTIG**:
 Von eventuell vorhandenen Dateien bitte vorher eine Sicherheitskopie machen.
 
@@ -68,7 +70,8 @@ dofile(lfs.writedir()..[[Scripts\DCS-ExportScript\ExportScript.lua]])
 
 ---
 <a name="Configuration" />
-##3 Konfigurieren##
+
+## 3 Konfigurieren
 >**WICHTIG**:
 Zum Editieren der LUA Dateien bitte einen vernünftigen Editor benutzen, z.B. [Notepad++](http://notepad-plus-plus.org/)
 
@@ -203,7 +206,8 @@ Alle Angaben bei der Konfiguration müssen in dem Vorgegeben Format angegeben we
 
 ---
 <a name="ExportsModules" />
-##4 ExportsModules##
+
+## 4 ExportsModules
 
 Der Ordner „ExportsModules“ enthält die einzelnen Modul spezifischen Dateien, z.B. A-10C.lua oder Su-25T.lua .
 
@@ -213,7 +217,8 @@ In diesen Dateien sind alle Exportierbaren Daten der jeweiligen Module aufgefüh
 Hier ein paar exemplarische Beispiele für ein DCS und ein Flaming Cliffs Modul.
 
 <a name="A-10C" />
-###A-10C.lua###
+
+###### A-10C.lua
 
 Die A-10C ist ein voll durch simuliertes DCS Modul. Diese Module beinhalten sehr genau simulierte einzelne Systeme und ein anklickbares Cockpit.
 Daraus resultiert, dass bei diesen Modulen sämtliche Informationen einzelner Geräte oder Anzeigen ausgegeben werden können.
@@ -287,7 +292,8 @@ Die Daten werden aber über die Funktion „ExportScript.Tools.SendDataDAC()“ 
 
 
 <a name="SU-25T" />
-###Su-25T.lua###
+
+###### Su-25T.lua
 
 Die Su-25T entspricht einem Flaming Cliffs Modul und wird hier stellvertretenden für alle bereits verfügbaren Flaming Cliffs Flugzeuge beschrieben.
 
@@ -330,7 +336,8 @@ Als Beispiel sei hier das Radar Warn-System genannt, das in den US Flugzeugen di
 
 ---
 <a name="Generic" />
-##5 Generisches Funkgerät für die DCS Module##
+
+## 5 Generisches Funkgerät für die DCS Module
 
 Für einige der DCS Module existiert ein „Generisches Funkgerät“ (genericRadio) in Form eines speziellen Funktion die innerhalb des Export Scriptes konfiguriert und aufgerufen wird.
 
@@ -383,7 +390,8 @@ Die vier Drehencoder müssen auf einen Wertebereich von 0.0 bis 2.0 eingestellt 
 
 ---
 <a name="Help" />
-##6 Hilfsfunktionen##
+
+## 6 Hilfsfunktionen
 
 In den einzelnen Modul Exportdateien befinden sich diverse (teils auskommentierte) Beispiele, mit speziellen Funktionen die so nicht von LUA bereitgestellt werden.
 Diese Funktionen sind innerhalb der „Tools.lua“ Datei definiert und beschrieben.
@@ -421,7 +429,8 @@ Z.B. ExportScript.Tools.WriteToLog(ExportScript.Tools.dump(ExportScript.Config.D
 
 ---
 <a name="Errormessages" />
-##7 Fehlermeldung##
+
+## 7 Fehlermeldung
 
 Gibt es einen Fehler in einer der LUA Dateien, erscheint beim Start des Simulators eine entsprechende Fehlermeldung in der „DCS.log“ Datei.
 
@@ -451,7 +460,8 @@ Falls in der Log-Datei keine Fehlermeldung erscheint, aber trotzdem kein Datenex
 
 ---
 <a name="infos" />
-##8 Informationen##
+
+## 8 Informationen
 
 Weiterführende Informationen zum Thema LUA gibt es auf der LUA Homepage unter [http://www.lua.org/manual/5.1/](http://www.lua.org/manual/5.1/)
 
@@ -464,7 +474,8 @@ Informationen zu den DCS Flaming Cliffs Export Funktionen gibt es unter [http://
 
 ---
 <a name="Create" />
-##9 Erstellen einer Exportdatei für ein DCS Modul am Beispiel der A-10C##
+
+## 9 Erstellen einer Exportdatei für ein DCS Modul am Beispiel der A-10C
 
 Öffnen des folgenden Ordners: 
 "...\Eagle Dynamics\DCS World\Mods\aircraft\A-10C\Cockpit\Scripts\" 
@@ -478,7 +489,8 @@ Dort sind die drei folgenden Dateien von Interesse:
 Die Dateien enthalten folgende Inhalte: 
 
 <a name="mainpanel_init" />
-#####mainpanel_init.lua
+
+###### mainpanel_init.lua
 Enthält alle Anzeigen und Lampen, in der Regel sind die auch alle verständlich bezeichnet. 
 
 z.B. 
@@ -503,7 +515,8 @@ SAI_Pitch.output = {-1.0, 1.0}: -1.0, 1.0 der Wertebereich der zurückgegeben Da
 Gegebenenfalls sind einige Definitionen in extra Dateien ausgelagert und werden dann über einen dofile() Aufruf importiert.
 
 <a name="devices" />
-#####devices.lua
+
+###### devices.lua
 Enthält die Device Bezeichnungen und die dazugehörigen IDs (es kann vorkommen das die Ids im Kommentar nicht stimmen, dann einfach von oben durch zählen). 
 
 z.B. 
@@ -515,7 +528,8 @@ devices["ELEC_INTERFACE"] = counter()--1
 ELEC_INTERFACE: Elektrisches Interface, hat die ID 1 
 
 <a name="clickabledata" />
-#####clickabledata.lua
+
+###### clickabledata.lua
 
 Enthält alle Informationen zu den Tastern, Schaltern, Drehschalter und Drehregler. 
 Meistens befindet sich am Anfang der Datei ein Block mit Funktionsbeschreibungen, hier werden die einzelnen Schalter Ausführungen beschrieben. 
@@ -621,7 +635,8 @@ false, false: Diese Werte sind uninteressant.
 {0.15, 0.85}: Sind die Werte von arg_lim, also der mögliche Wertebereich des Drehreglers. In diesem Fall von 0.15 bis 0.85, das sind bei einer Genauigkeit von 0.1 70 mögliche Werte. 
 
 <a name="data" />
-###10 Welche Daten kommen nun wohin? ###
+
+### 10 Welche Daten kommen nun wohin?
 
 Alle IDs (arg_number) aus der mainpanel_init.lua Datei kommen in die "ExportScript.ConfigEveryFrameArguments" Variable (vom Typ Table) in der Export Datei (basierend auf Empty-DCS.lua). 
 
@@ -712,7 +727,8 @@ Alle Device IDs aus der "devices.lua" Datei kommen in den "Devices" Block, am be
 Alle Daten können auch innerhalb von D.A.C. im „MasterData“ Tab in den entsprechenden Tabellen eingetragen werden.
 
 <a name="Speciall" />
-###11 Spezial Funktionen der einzelnen Devices###
+
+## 11 Spezial Funktionen der einzelnen Devices
 
 Einige Devices in dem simulierten Flugzeug haben spezielle Funktionen mit denen bestimmte Werte ausgelesen werden können.
 
