@@ -1,4 +1,97 @@
 ## Table of contents
+ Installation Instructions:
+
+Broadly, you need to:
+
+    download the zip from github
+    unzip Ikarus
+    setup Ikarus to talk to DCS
+    run Ikarus
+    customize Ikarus panels
+    Fly!
+
+
+1. Download Ikarus
+Go to: https://github.com/s-d-a/Ikarus
+Download the Zip via the green "Clone or Download" button on the top-ish right. This zip is all the files you can see in the github repository... zipped.
+
+You also need to get the DCS-ExportScripts zip in the same way:
+https://github.com/s-d-a/DCS-ExportScripts
+
+2. Unzip Ikarus
+Ikarus does not need to be "installed". Unzip to the desktop or some other random place. As soon as you've unzipped Ikarus, you can run it, there is no install process.
+
+The Zip contains is one folder which contains all the files and sub-folders, called "Ikarus-master". Have a look at the file structure - its exactly the same as the structure on github. This folder needs to be extracted to where you want to run Ikarus from.
+
+To keep everything together, you could make a new \Users\%User%\Saved Games\DCS\Ikarus directory and copy/move your newly unzipped Ikarus folder there.
+
+\Users\%User%\Saved Games\DCS\ or \Users\%User%\Saved Games\DCS.openalpha\ is where DCS saves all of its settings/configuration/keybindings. If your not comfortable putting files in that directory, you can absolutely put Ikarus somewhere else.
+
+I have a few folders:
+\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1n\
+\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1s\
+\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1w\
+
+Where I have kept the various versions. I can run each version from within its own directory.
+
+Note: THERE IS NO SIMPLE UPGRADE PATH BETWEEN VERSIONS.
+
+Keep your "production/modified" version separate and backed up. If you modify Ikarus, you will need to then merge those changes into any newer version you download. The more you customize, the harder this may become.
+
+Each aircraft has an .xml file and an .ikarus file which change as you customize panels, as well as artwork used in the panels (which you can also modify as you wish).
+
+3. Setup Ikarus to talk to DCS
+In \Users\%User%\Saved Games\DCS\Scripts there is your "Export.lua". Back it up. Back it up now. Of course you only can back it up if it exists.
+
+Export.lua controls loading modules so that DCS and import/export data in various formats. You need to tell Export.lua to use DCS-ExportScripts, and you need to place those scripts in \Users\%User%\Saved Games\DCS\Scripts.
+
+Please note that "DCS-ExportScript" is Ikarus specific. Think of it as "DCS-Ikarus-ExportScript". It is not a general purpose exporter, and needs to co-exist with any other exporter you may have. TacView and DCS-BIOS have their own exporters for instance.
+
+The Zip has the following directory structure:
+DCS-ExportScripts.zip --> DCS-ExportScripts-master --> Scripts --> DCS-ExportScript
+
+Inside the zip, "Scripts" has the same structure as \Users\%User%\Saved Games\DCS\Scripts. Inside the zip, there is an Export.lua (that is Ikarus only).
+
+If you do not have your own Export.lua, use the one from the zip. Grab Export.lua and the "DCS-ExportScript" folder and copy to \Users\%User%\Saved Games\DCS\Scripts.
+
+If you have your own Export.lua already, add this line (and copy the DCS-ExportScript folder):
+Code:
+
+-- load the DCS ExportScript for DAC and Ikarus
+dofile(lfs.writedir()..[[Scripts\DCS-ExportScript\ExportScript.lua]])
+
+This instructs DCS to use the DCS-ExportScript you had just copied. Use notepad++ or another good text editor. Plain notepad will probably be painful.
+
+You need to end up with:
+\Users\%User%\Saved Games\DCS\Scripts\Export.lua (with the Ikarus config)
+\Users\%User%\Saved Games\DCS\Scripts\DCS-ExportScripts
+
+
+4. Run Ikarus
+Run Ikarus.exe. At this point you dont need to run DCS, just play around with Ikarus.
+
+You need to approve Ikarus's network access - Windows Firewall will pop up a window each time you start a new version of Ikarus. Ikarus can run on a remote PC (without display export) and uses network protocols to talk to DCS. If you run Ikarus on your DCS-local machine then you can export MFCD's - remember though that Ikarus still needs network access on the local machine to talk to DCS.
+
+Hit "show panels" and they should appear - all of them. Then most panels will immediately disappear. You can actuate (click) the cockpit panel buttons with the mouse. On the main A-10C panel, there are 8 silver switches down the bottom - these switch between the different panels like the CDU, the UFC etc. You can mouse hover over most things to get descriptions.
+
+5. Customize the Panels
+You need to put in new co-ordinates if you want to move the panels around or move them to your second screen. You will need to do this as they default to 0,0 on the main DCS viewport. You cannot drag and drop cockpits or panels - you must hand-enter the co-ordinates.
+If you select "editor mode" then "show cockpit" you can drag and drop panel elements around to re-position them (gauges, buttons, knobs etc).
+
+If you export DCS MFCD's or other displays, then you will need to either arrange/resize Ikarus to suit, or, move the displays to suit Ikarus and probably both.
+
+6. Fly!
+
+
+A few things:
+
+    You dont need a touchscreen, Ikarus will work with a mouse.
+    There are buttons in the cockpit to switch between panels. Only the main panel is displayed at first. There is no way to switch between panels using the Ikarus config window.
+    Ikarus auto-detects aircraft and displays the panels to suit
+    You can start and stop Ikarus during a mission and DCS will just work it out. You can start Ikarus after DCS or before.
+    There is no "local machine" mode in Ikarus. If you run Ikarus on your DCS PC then Ikarus needs to talk to 127.0.0.1 (locahost).
+    Ikarus has a hierarchy, there is the Cockpit, there are "Panels" and then there "gauges/buttons".
+
 
 1. [Notice](#Notice)
 2. [Installation](#Installation)
