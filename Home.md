@@ -2,7 +2,7 @@
 
 ## Version 1.0.0
 
-Copyright by Michael aka McMicha 2016
+Copyright by Michael aka McMicha 2018, Quick start guide by Thermal
 
 Die Software unterliegt der [LGPL Version 3](http://www.gnu.org/licenses/lgpl-3.0.en.html)
 
