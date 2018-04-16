@@ -1,4 +1,3 @@
-
 Q. [Quickstart](#Quick)
 1. [Notice](#Notice)
 2. [Installation](#Installation)
@@ -21,7 +20,7 @@ Q. [Quickstart](#Quick)
 
 ## Quick start instruction:
 
-## Table of contents
+### Table of contents
  Installation Instructions:
 
 Broadly, you need to:
