@@ -1,3 +1,24 @@
+
+Q. [Quickstart](#Quick)
+1. [Notice](#Notice)
+2. [Installation](#Installation)
+3. [Configuration](#Configuration)
+4. [Exports Modules](#ExportsModules)
+  * *[A-10C.lua](#A-10C)*
+  * *[SU-25T.lua](#SU-25T)*
+5. [Generic Radio for DCS-Modules](#Generic)
+6. [Help functions](#Help)
+7. [Error-messages](#Errormessages)
+8. [Additional infos](#infos)
+9. [Create your own export-file for DCS](#Create)
+  * *[mainpanel_init.lua](#mainpanel_init)*
+  * *[devices.lua](#devices)*
+  * *[clickabledata.lua](#clickabledata)*
+10. [Which data come now where?](#data)
+11. [Speciall functions of all the different devices](#Speciall)
+
+<a name="Quick" />
+
 ## Quick start instruction:
 
 ## Table of contents
@@ -93,24 +114,6 @@ A few things:
     You can start and stop Ikarus during a mission and DCS will just work it out. You can start Ikarus after DCS or before.
     There is no "local machine" mode in Ikarus. If you run Ikarus on your DCS PC then Ikarus needs to talk to 127.0.0.1 (locahost).
     Ikarus has a hierarchy, there is the Cockpit, there are "Panels" and then there "gauges/buttons".
-
-
-1. [Notice](#Notice)
-2. [Installation](#Installation)
-3. [Configuration](#Configuration)
-4. [Exports Modules](#ExportsModules)
-  * *[A-10C.lua](#A-10C)*
-  * *[SU-25T.lua](#SU-25T)*
-5. [Generic Radio for DCS-Modules](#Generic)
-6. [Help functions](#Help)
-7. [Error-messages](#Errormessages)
-8. [Additional infos](#infos)
-9. [Create your own export-file for DCS](#Create)
-  * *[mainpanel_init.lua](#mainpanel_init)*
-  * *[devices.lua](#devices)*
-  * *[clickabledata.lua](#clickabledata)*
-10. [Which data come now where?](#data)
-11. [Speciall functions of all the different devices](#Speciall)
 
 <a name="Notice" />
 
