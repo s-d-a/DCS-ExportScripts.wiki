@@ -14,7 +14,7 @@
   * *[clickabledata.lua](#clickabledata)*
 10. [Which data come now where?](#data)
 11. [Speciall functions of all the different devices](#Speciall)
-12. [Quickstart](#Quick)
+12. [Quickstart (Ikarus and DCS ExportScript)](#Quick)
 
 <a name="Notice" />
 
