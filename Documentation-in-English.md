@@ -406,6 +406,8 @@ Overview of the available help functions:
  - ExportScript.Tools.negate()
  - ExportScript.Tools.round()
  - ExportScript.Tools.split()
+ - ExportScript.Tools.getListIndicatorValue()
+ - ExportScript.Tools.RoundFreqeuncy()
 
 ##### ExportScript.Tools.dump()
 The function "ExportScript.Tools.dump()" is similar to the function var_dump() from PHP and returns information about the passed value.
@@ -456,6 +458,38 @@ The function "ExportScript.Tools.round(Number, Decimals, Method)" returns the ro
 
 ##### ExportScript.Tools.split()
 The "ExportScript.Tools.split(String, Delimiter)" function returns a table containing the character strings separated from the given character string (String) by the delimiter passed.
+
+#### ExportScript.Tools.getListIndicatorValue()
+
+The "ExportScript.Tools.getListIndicatorValue(IndicatorID)" function returns the contents of the specified indicator (display).
+The indicator is specified by the corresponding ID. The ID can be determined as specified under point 12 Determining the contents of cockpit displays.
+The return value is a table with the values that are addressed under the respective index.
+The return value should always be checked for nil before further processing, see example KA-50 UV-26 Display:
+
+local ReturnValue = ExportScript.Tools.getListIndicatorValue(7)
+```lua
+if ReturnValue ~= nil and ReturnValue.txt_digits ~= nil then
+	... ReturnValue.txt_digits
+ending
+```
+The contents of the List_Indicator(7) are as follows.
+```lua
+"-----------------------------------------
+txt_digits
+64
+"
+```
+The actual value can be accessed using the table index "txt_digits" (ReturnValue.txt_digits).
+
+#### ExportScript.Tools.RoundFreqeuncy()
+
+The function "ExportScript.Tools.RoundFreqeuncy(Freqeuncy, Format, PrefixZeros, LeastValue)" returns the correctly formatted radio frequency.
+The following values must/can be specified.
+* Frequency: MHz/KHz
+* Format: e.g. "7.3" for 7-character value (incl. decimal point) with 3 decimal places (127,000) or "5.2" for 5-digit value (incl. decimal point) with 2 decimal places (64.00) (default "7.3")
+* PrefixZeros: fill with leading zeros (default false)
+* LeastValue: Minimum frequency value (default 0.025 (MHz))
+
 
 ***
 <a name="Errormessages" />
