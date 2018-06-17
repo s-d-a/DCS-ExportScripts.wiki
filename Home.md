@@ -1,6 +1,6 @@
 # DCS Export Script
 
-## Version 1.0.0
+## Version 1.0.2
 
 Copyright by Michael aka McMicha 2018, Translation by [deepl.com](https://www.deepl.com/), Quick start guide by Thermal
 
