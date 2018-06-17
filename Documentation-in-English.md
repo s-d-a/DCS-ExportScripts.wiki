@@ -14,7 +14,8 @@
   * *[clickabledata.lua](#clickabledata)*
 10. [Which data come now where?](#data)
 11. [Speciall functions of all the different devices](#Speciall)
-12. [Quickstart (Ikarus and DCS ExportScript)](#Quick)
+12. [Determining the contents of cockpit displays](#ListIndicator)
+13. [Quickstart (Ikarus and DCS ExportScript)](#Quick)
 
 <a name="Notice" />
 
@@ -462,7 +463,7 @@ The "ExportScript.Tools.split(String, Delimiter)" function returns a table conta
 #### ExportScript.Tools.getListIndicatorValue()
 
 The "ExportScript.Tools.getListIndicatorValue(IndicatorID)" function returns the contents of the specified indicator (display).
-The indicator is specified by the corresponding ID. The ID can be determined as specified under point 12 Determining the contents of cockpit displays.
+The indicator is specified by the corresponding ID. The ID can be determined as specified under point 12 [Determining the contents of cockpit displays](#ListIndicator).
 The return value is a table with the values that are addressed under the respective index.
 The return value should always be checked for nil before further processing, see example KA-50 UV-26 Display:
 
@@ -885,9 +886,74 @@ How to use these functions must be tried out in individual cases, it is helpful 
 It is best to use the special functions in the functions "ExportScript.ProcessIkarusDCSConfigLowImportance()" and "ExportScript.ProcessDACConfigLowImportance()" of the DCS ExportScript.
 In this case, the functions are not called as often and therefore do not generate a higher workload.
 
+<a name="ListIndicator" />
+
+## 12 Determining the contents of cockpit displays
+
+It is possible to read the contents of displays in the cockpit, e.g. frequency displays, digital clocks,...
+There is the restriction that only alphanumeric values can be read out and no graphics such as camera, sensor images or moving maps.
+
+To find these functions, the following code area must be activated once (remove comment characters at the end of the "ExportScript.ProcessDACConfigLowImportance()" function).
+```lua
+list_indication get the value of cockpit displays
+local ltmp1 = 0
+for ltmp2 = 0, 20, 1 do
+	ltmp1 = list_indication(ltmp2)
+	ExportScript.Tools.WriteToLog(ltmp2...': '..ExportScript.Tools.dump(ltmp1))
+ending
+```
+If necessary, the counter value (20) must be increased to capture all displays.
+
+Then start the game with the corresponding module, preferably so that the aircraft is in the parking position with the machine started. If the game only runs for a few seconds, the simulation can be stopped again.
+If necessary, some devices must be switched through in order to have all displays in the log once.
+
+Now the Export.log file ("C:\Users<USER>\Saved Games\DCS\Logs\Export.log") contains a long list of possible functions.
+
+Here as an example an excerpt of the log at the A-10C. This is only a few example data to illustrate the structure.
+```lua
+...
+19:38:15:348 : 7: string: "-----------------------------------------
+txt_UP
+240 120 000  A
+-----------------------------------------
+txt_DOWN1
+CHAF
+-----------------------------------------
+txt_DOWN2
+FLAR
+-----------------------------------------
+txt_DOWN3
+OTR1
+-----------------------------------------
+txt_DOWN4
+PROG
+"
+
+19:38:15:348 : 8: string: "-----------------------------------------
+txt_CHAFF_FLARE
+A240s120
+-----------------------------------------
+txt_JMR
+OFF 
+-----------------------------------------
+txt_MWS
+ACTIVE
+"
+
+19:38:15:348 : 9: string: ""
+...
+```
+The Indicator ID 7 provides content of the CMSP display on the right console.
+The Indicator ID 8 provides contents of the CMSC display on the middle instrument panel.
+The Indicator ID 9 does not provide any content.
+
+The function ExportScript.Tools.getListIndicatorValue() is the easiest way to read out the display data.
+This function creates a table with all contents that can be called up under the corresponding indexes.
+See the function description.
+
 <a name="Quick" />
 
-## Quick start instruction:
+## 13 Quick start instruction:
 
 ### Table of contents
  Installation Instructions:
