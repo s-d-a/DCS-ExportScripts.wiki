@@ -16,8 +16,7 @@
   * *[clickabledata.lua](#clickabledata)*
 10. [Welche Daten kommen nun wohin?](#data)
 11. [Spezial Funktionen der einzelnen Devices](#Speciall)
-
-
+12. [Ermitteln der Inhalten von Cockpitdisplays](#ListIndicator)
 
 <a name="Notice" />
 
@@ -465,7 +464,7 @@ Die Funktion „ExportScript.Tools.split(String, Delimiter)“ liefert ein Tabel
 
 ###### ExportScript.Tools.getListIndicatorValue()
 Die Funktion "ExportScript.Tools.getListIndicatorValue(IndicatorID)" gibt die Inhalte des angegebenen Indicators (Display) zurück.
-Der Indicator wird durch die entsprechende ID angegeben. Die ID lässt sich wie unter Punkt 12 "Ermitteln der Inhalten von Cockpitdisplays" angegeben ermitteln.
+Der Indicator wird durch die entsprechende ID angegeben. Die ID lässt sich wie unter Punkt 12 [Ermitteln der Inhalten von Cockpitdisplays](#ListIndicator) angegeben ermitteln.
 Der Rückgabewert ist eine Table mit den Werten, die unter dem jeweiligen Index angesprochen werden.
 Der Rückgabewert sollte vor der weiteren Verarbeitung immer auf nil überprüft werden, siehe Beispiel KA-50 UV-26 Display:
 
@@ -893,3 +892,68 @@ Wie man diese Funktionen verwendet muss im Einzelfall ausprobiert werden, hilfre
 
 Am besten verwendet man die Spezial Funktionen in den Funktionen „ExportScript.ProcessIkarusDCSConfigLowImportance()“ und „ExportScript.ProcessDACConfigLowImportance()“ des DCS ExportScript.
 Dann werden die Funktionen nicht so häufig aufgerufen und erzeugen dadurch auch nicht eine höhere Systemlast.
+
+<a name="ListIndicator" />
+
+## 12 Ermitteln der Inhalten von Cockpitdisplays
+
+Es gibt die Möglichkeit die Inhalte von Displays im Cockpit auszulesen, z.B. Frequenzanzeigen, Digitale Uhren, ...
+Hierbei gibt es die Einschränkung das nur Alphanumerische Werte ausgelesen werden könne und keine Graphiken wie Kamera-, Sensorbilder oder Movingmaps.
+
+Um diese Funktionen zu finden muss einmalig der folgende Codebereich aktiviert werden (Kommentarzeichen entfernen am Ende der „ExportScript.ProcessDACConfigLowImportance()“ Funktion).
+```lua
+-- list_indication get the value of cockpit displays
+local ltmp1 = 0
+for ltmp2 = 0, 20, 1 do
+	ltmp1 = list_indication(ltmp2)
+	ExportScript.Tools.WriteToLog(ltmp2..': '..ExportScript.Tools.dump(ltmp1))
+end
+``` 
+Gegebenenfalls muss der Zählerwert (20) erhöht werden um alle Displays zu erfassen.
+
+Dann starte man das Spiel mit dem entsprechenden Modul, am besten so dass das Flugzeug mit gestarteter Maschine auf der Parkposition steht. Es reicht wenn das Spiel nur ein paar Sekunden läuft, dann kann die Simulation wieder beendet werden. Gegebenenfalls müssen einige Geräte durchgeschaltet werden, um einmal alle Anzeigen im Log zu haben.
+
+Nun befindet sich in der Export.log Datei („C:\Users<USER>\Saved Games\DCS\Logs\Export.log“) eine lange Liste an möglichen Funktionen.
+
+Hier als Beispiel ein Auszug des Logs bei der A-10C. Es handelt sich nur um ein paar Beispieldaten zum verdeutlichen des Aufbaues.
+
+```lua
+...
+19:38:15:348 : 7: string: "-----------------------------------------
+txt_UP
+240 120 000  A
+-----------------------------------------
+txt_DOWN1
+CHAF
+-----------------------------------------
+txt_DOWN2
+FLAR
+-----------------------------------------
+txt_DOWN3
+OTR1
+-----------------------------------------
+txt_DOWN4
+PROG
+"
+
+19:38:15:348 : 8: string: "-----------------------------------------
+txt_CHAFF_FLARE
+A240s120
+-----------------------------------------
+txt_JMR
+OFF 
+-----------------------------------------
+txt_MWS
+ACTIVE
+"
+
+19:38:15:348 : 9: string: ""
+...
+```
+Die Indicator ID 7 liefert Inhalte der CMSP Anzeige auf der Rechten Konsole.
+Die Indicator ID 8 liefert Inhalte der CMSC Anzeige auf der mittleren Instrumententafel.
+Die Indicator ID 9 liefert gar keine Inhalte.
+
+Mit Hilfe der Funktion ExportScript.Tools.getListIndicatorValue() lassen sich am einfachsten die Displaydaten auslesen.
+Die Funktion erzeugt eine Table mit allen Inhalten, die unter den Entsprechenden Indexen abrufbar sind.
+Siehe dazu die Funktionsbeschreibung.
