@@ -410,6 +410,8 @@ Diese Funktionen sind innerhalb der „Tools.lua“ Datei definiert und beschrie
  - ExportScript.Tools.negate()
  - ExportScript.Tools.round()
  - ExportScript.Tools.split()
+ - ExportScript.Tools.getListIndicatorValue()
+ - ExportScript.Tools.RoundFreqeuncy()
 
 ###### ExportScript.Tools.dump()
 Die Funktion „ExportScript.Tools.dump()“ ist ähnlich der Funktion var_dump() aus PHP und gibt Informationen zu dem übergeben Wert zurück.
@@ -460,6 +462,38 @@ Die Funktion „ExportScript.Tools.round(Number, Decimals, Method)“ gibt den g
 
 ###### ExportScript.Tools.split()
 Die Funktion „ExportScript.Tools.split(String, Delimiter)“ liefert ein Tabelle mit den Zeichenketten, die anhand des übergebenen Trennzeichen (Delimiter) aus der übergebenen Zeichenkette (String) getrennt wurden.
+
+###### ExportScript.Tools.getListIndicatorValue()
+Die Funktion "ExportScript.Tools.getListIndicatorValue(IndicatorID)" gibt die Inhalte des angegebenen Indicators (Display) zurück.
+Der Indicator wird durch die entsprechende ID angegeben. Die ID lässt sich wie unter Punkt 12 "Ermitteln der Inhalten von Cockpitdisplays" angegeben ermitteln.
+Der Rückgabewert ist eine Table mit den Werten, die unter dem jeweiligen Index angesprochen werden.
+Der Rückgabewert sollte vor der weiteren Verarbeitung immer auf nil überprüft werden, siehe Beispiel KA-50 UV-26 Display:
+
+local ReturnValue = ExportScript.Tools.getListIndicatorValue(7)
+```lua
+if ReturnValue ~= nil and ReturnValue.txt_digits ~= nil then
+	... ReturnValue.txt_digits
+end
+```
+Der Inhalt vom List_Indicator(7) sieht wie folgt aus.
+```lua
+"-----------------------------------------
+txt_digits
+64
+"
+```
+Der eigentliche Wert ist unter dem Table Index "txt_digits" (ReturnValue.txt_digits) erreichbar.
+
+###### ExportScript.Tools.RoundFreqeuncy()
+Die Funktion "ExportScript.Tools.RoundFreqeuncy(Freqeuncy, Format, PrefixZeros, LeastValue)" gibt die korrekt formatierten Funkfrequenz zurück.
+
+Folgende Werte müssen/können angegeben werden.
+
+* Frequency: MHz/KHz
+* Format: z.B. "7.3" für 7 Zeichen langer Wert (inkl. Dezimalpunkt) mit 3 Nachkommastellen (127.000) oder "5.2" für 5 Zeichen langer Wert (inkl. Dezimalpunkt) mit 2 Nachkommastellen (64.00) (default "7.3")
+* PrefixZeros: mit führenden Nullen auffüllen (default false)
+* LeastValue: Kleinster Wert der Frequenz (default 0.025 (MHz)), dies ist wichtig zum korrekten Runden des Wertes
+
 
 ---
 <a name="Errormessages" />
