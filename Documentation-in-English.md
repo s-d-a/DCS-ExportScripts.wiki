@@ -84,40 +84,42 @@ The "Config.lua" file contains the basic settings for the export.
 Default settings:
 
 ```lua
-ExportScript.config = {}
+ExportScript.Config                  = {}
+ExportScript.Version.Config          = "1.1.0"
 
 -- Ikarus a Virtual Cockpit Software
-ExportScript.Config.IkarusExport = true -- false for not use
-ExportScript.Config.IkarusHost ="127.0.0.1" -- IP for Ikarus
-ExportScript.Config.IkarusPort = 1625 -- Port Ikarus (1625)
-ExportScript.Config.IkarusSeparator =":"
+ExportScript.Config.IkarusExport     = true -- false for not use
+ExportScript.Config.IkarusHost       = "127.0.0.1" -- IP for Ikarus
+ExportScript.Config.IkarusPort       = 1625 -- Port Ikarus (1625)
+ExportScript.Config.IkarusSeparator  = ":"
 
-D.A.C. (DCS Arcaze Connector)
-ExportScript.Config.DACExport = true -- false for not use
-ExportScript.Config.DAC = {}
-first hardware.
-ExportScript.Config.DAC[1] = {}
-ExportScript.Config.DAC[1].Host ="127.0.0.1" -- IP for hardware 1
-ExportScript.Config.DAC[1].SendPort = 26026 -- Port for hardware 1
-ExportScript.Config.DAC[1].Separator =":"
+-- D.A.C. (DCS Arcaze Connector)
+ExportScript.Config.DACExport        = true -- false for not use
+ExportScript.Config.DAC              = {}
+-- first hardware
+ExportScript.Config.DAC[1]           = {}
+ExportScript.Config.DAC[1].Host      = "127.0.0.1" -- IP for hardware 1
+ExportScript.Config.DAC[1].SendPort  = 26026 -- Port for hardware 1
+ExportScript.Config.DAC[1].Separator = ":"
 -- secound to n hardware
-ExportScript.Config.DAC[2] = {}
---ExportScript.Config.DAC[2].Host ="127.0.0.1" -- IP for hardware 2
-ExportScript.Config.DAC[2].SendPort = 9092 -- Port for hardware 2
---ExportScript.Config.DAC[2].Separator =":"
+--ExportScript.Config.DAC[2]           = {}
+--ExportScript.Config.DAC[2].Host      = "127.0.0.1" -- IP for hardware 2
+--ExportScript.Config.DAC[2].SendPort  = 9092 -- Port for hardware 2
+--ExportScript.Config.DAC[2].Separator = ":"
 
 -- Ikarus and D.A.C. can data send
-ExportScript.Config.Listener = true -- false for not use
-ExportScript.Config.ListenerPort = 26027 -- Listener Port for D.A.C.
+ExportScript.Config.Listener         = true         -- false for not use
+ExportScript.Config.ListenerPort     = 26027        -- Listener Port for D.A.C.
 
 -- Other
-ExportScript.Config.ExportInterval = 0.05 -- export evry 0.05 secounds
-ExportScript.Config.ExportLowTickInterval = 0.5 -- export evry 0.5 secounds
-ExportScript.Config.LogPath = lfs.writedir()..[[Logs\Export.log]]
-ExportScript.Config.ExportModulePath = lfs.writedir()..[Scripts\DCS-ExportScript\ExportsModules\]]]
-ExportScript.Config.Debug = false
-ExportScript.Config.FirstNewDataSend = true
-ExportScript.Config.FirstNewDataSendCount = 5
+ExportScript.Config.ExportInterval         = 0.05	-- export evry 0.05 secounds
+ExportScript.Config.ExportLowTickInterval  = 0.5	-- export evry 0.5 secounds
+ExportScript.Config.LogPath                = lfs.writedir()..[[Logs\Export.log]]
+ExportScript.Config.ExportModulePath       = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
+ExportScript.Config.Debug                  = false
+ExportScript.Config.SocketDebug            = false
+ExportScript.Config.FirstNewDataSend       = true
+ExportScript.Config.FirstNewDataSendCount  = 5
 ```
 
 The configuration block is divided into 4 areas.
@@ -137,10 +139,10 @@ The variable "ExportScript.Config.DACExport" specifies whether data should be ex
 The lines
 
 ```lua
-ExportScript.Config.DAC[1] = {}
-ExportScript.Config.DAC[1].Host ="127.0.0.1" -- IP for hardware 1
-ExportScript.Config.DAC[1].SendPort = 26026 -- Port for hardware 1
-ExportScript.Config.DAC[1].Separator =":"
+ExportScript.Config.DAC[1]           = {}
+ExportScript.Config.DAC[1].Host      = "127.0.0.1" -- IP for hardware 1
+ExportScript.Config.DAC[1].SendPort  = 26026 -- Port for hardware 1
+ExportScript.Config.DAC[1].Separator = ":"
 ```
 
 contain the data for the first hardware export.
@@ -161,10 +163,10 @@ It is important that the number in the square brackets is replaced by the next h
 Example:
 
 ```lua
-ExportScript.Config.DAC[2] = {}
-ExportScript.Config.DAC[2].Host ="192.168.0.14" -- IP for hardware 2
-ExportScript.Config.DAC[2].SendPort = 9090 -- Port for hardware 2
-ExportScript.Config.DAC[2].Separator =":"
+ExportScript.Config.DAC[2]           = {}
+ExportScript.Config.DAC[2].Host      = "192.168.0.14" -- IP for hardware 2
+ExportScript.Config.DAC[2].SendPort  = 9090 -- Port for hardware 2
+ExportScript.Config.DAC[2].Separator = ":"
 ```
 
 In this way, an almost unlimited number of different hardware/software combinations can be addressed.
@@ -180,13 +182,14 @@ The fourth range specifies general values and does not usually need to be change
 The default values are as follows:
 
 ```lua
-ExportScript.Config.ExportInterval = 0.05 -- export evry 0.05 secounds
-ExportScript.Config.ExportLowTickInterval = 0.5 -- export evry 0.5 secounds
-ExportScript.Config.LogPath = lfs.writedir()..[[Logs\Export.log]]
-ExportScript.Config.ExportModulePath = lfs.writedir()..[Scripts\DCS-ExportScript\ExportsModules\]]]
-ExportScript.Config.Debug = false
-ExportScript.Config.FirstNewDataSend = true
-ExportScript.Config.FirstNewDataSendCount = 5
+ExportScript.Config.ExportInterval         = 0.05	-- export evry 0.05 secounds
+ExportScript.Config.ExportLowTickInterval  = 0.5	-- export evry 0.5 secounds
+ExportScript.Config.LogPath                = lfs.writedir()..[[Logs\Export.log]]
+ExportScript.Config.ExportModulePath       = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
+ExportScript.Config.Debug                  = false
+ExportScript.Config.SocketDebug            = false
+ExportScript.Config.FirstNewDataSend       = true
+ExportScript.Config.FirstNewDataSendCount  = 5
 ```
 
 The individual values mean the following:
@@ -200,6 +203,8 @@ ExportScript.Config.LogPath: specifies the path for the log file
 ExportScript.Config.ExportModulePath: specifies the path to the module definitions.
 
 ExportScript.Config.Debug: indicates whether data should be logged, data is written to the log file using the "WriteToLog()" function.
+
+ExportScript.Config.SocketDebug: indicates if all data should be logged to the socket connection, including all data sent and received via network.
 
 ExportScript.Config.FirstNewDataSend: indicates whether all export data should be resent after the start of the simulation, this is important if no initial data is available after the start.
 
@@ -409,6 +414,7 @@ Overview of the available help functions:
  - ExportScript.Tools.split()
  - ExportScript.Tools.getListIndicatorValue()
  - ExportScript.Tools.RoundFreqeuncy()
+ - ExportScript.Tools.DisplayFormat()
 
 ##### ExportScript.Tools.dump()
 The function "ExportScript.Tools.dump()" is similar to the function var_dump() from PHP and returns information about the passed value.
@@ -490,6 +496,16 @@ The following values must/can be specified.
 * Format: e.g. "7.3" for 7-character value (incl. decimal point) with 3 decimal places (127,000) or "5.2" for 5-digit value (incl. decimal point) with 2 decimal places (64.00) (default "7.3")
 * PrefixZeros: fill with leading zeros (default false)
 * LeastValue: Minimum frequency value (default 0.025 (MHz))
+
+#### ExportScript.Tools.DisplayFormat()
+The "ExportScript.Tools.DisplayFormat(String, maxChars, LEFTorRight, DAC)" function formats a string for output in an Ikarus display.
+
+The following values must/can be specified.
+
+String: the actual value to be displayed
+maxChars: how many characters the display in Ikarus displays (default 5)
+LEFTorRight: "l" or "r" for left or right alignment of the text in the display (default r)
+DAC: true or false for whether the output should be via DAC (default false)
 
 
 ***
