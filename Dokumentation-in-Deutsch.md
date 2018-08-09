@@ -505,9 +505,9 @@ Die Funktion "ExportScript.Tools.DisplayFormat(String, maxChars, LEFTorRight, DA
 Folgende Werte müssen/können angegeben werden.
 
 * String: der eigentlich anzuzeigende Wert
-* maxChars: wie viel Zeichen das Display in Ikarus darstellt
-* LEFTorRight: "l" oder "r" für links oder rechts bündige Ausrichtung des Textes in dem Display
-* DAC: true oder false für ob die Ausgabe über DAC erfolgen soll
+* maxChars: wie viel Zeichen das Display in Ikarus darstellt (default 5)
+* LEFTorRight: "l" oder "r" für links oder rechts bündige Ausrichtung des Textes in dem Display (default r)
+* DAC: true oder false für ob die Ausgabe über DAC erfolgen soll (default false)
 
 ---
 <a name="Errormessages" />
