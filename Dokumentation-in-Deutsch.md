@@ -114,6 +114,7 @@ ExportScript.Config.ExportLowTickInterval  = 0.5	-- export evry 0.5 secounds
 ExportScript.Config.LogPath                = lfs.writedir()..[[Logs\Export.log]]
 ExportScript.Config.ExportModulePath       = lfs.writedir()..[[Scripts\DCS-ExportScript\ExportsModules\]]
 ExportScript.Config.Debug                  = false
+ExportScript.Config.SocketDebug            = false
 ExportScript.Config.FirstNewDataSend       = true
 ExportScript.Config.FirstNewDataSendCount  = 5
 ```
@@ -198,6 +199,8 @@ ExportScript.Config.LogPath: gibt den Pfad für die Log-Datei an
 ExportScript.Config.ExportModulePath: gibt den Pfad zu den Modul-Definitionen an.
 
 ExportScript.Config.Debug: gibt an ob Daten geloggt werden sollen, Daten werden durch die Funktion „WriteToLog()“ in die Log-Datei geschrieben.
+
+ExportScript.Config.SocketDebug: gibt an ob alle Daten zur Socket-Verbindung geloggt werden sollen, inkl. aller per Netzwerk gesendeten und empfangenen Daten.
 
 ExportScript.Config.FirstNewDataSend: gibt an ob alle Export-Daten nach dem Start der Simulation noch einmal neu versendet werden sollen, dies ist wichtig falls nach dem Start keine Initialdaten vorliegen.
 
@@ -411,6 +414,7 @@ Diese Funktionen sind innerhalb der „Tools.lua“ Datei definiert und beschrie
  - ExportScript.Tools.split()
  - ExportScript.Tools.getListIndicatorValue()
  - ExportScript.Tools.RoundFreqeuncy()
+ - ExportScript.Tools.DisplayFormat()
 
 ###### ExportScript.Tools.dump()
 Die Funktion „ExportScript.Tools.dump()“ ist ähnlich der Funktion var_dump() aus PHP und gibt Informationen zu dem übergeben Wert zurück.
@@ -493,6 +497,15 @@ Folgende Werte müssen/können angegeben werden.
 * PrefixZeros: mit führenden Nullen auffüllen (default false)
 * LeastValue: Kleinster Wert der Frequenz (default 0.025 (MHz)), dies ist wichtig zum korrekten Runden des Wertes
 
+###### ExportScript.Tools.DisplayFormat()
+Die Funktion "ExportScript.Tools.DisplayFormat(String, maxChars, LEFTorRight, DAC)" formatiert einen String für die Ausgabe in einem Ikarus Display.
+
+Folgende Werte müssen/können angegeben werden.
+
+* String: der eigentlich anzuzeigende Wert
+* maxChars: wie viel Zeichen das Display in Ikarus darstellt
+* LEFTorRight: "l" oder "r" für links oder rechts bündige Ausrichtung des Textes in dem Display
+* DAC: true oder false für ob die Ausgabe über DAC erfolgen soll
 
 ---
 <a name="Errormessages" />
