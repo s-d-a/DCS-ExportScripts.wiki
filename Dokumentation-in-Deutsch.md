@@ -83,7 +83,7 @@ Default Einstellungen:
 
 ```lua
 ExportScript.Config                  = {}
-ExportScript.Version.Config          = "1.1.0"
+ExportScript.Version.Config          = "1.2.0"
 
 -- Ikarus a Virtual Cockpit Software
 ExportScript.Config.IkarusExport     = true -- false for not use
@@ -92,7 +92,7 @@ ExportScript.Config.IkarusPort       = 1625 -- Port Ikarus (1625)
 ExportScript.Config.IkarusSeparator  = ":"
 
 -- D.A.C. (DCS Arcaze Connector)
-ExportScript.Config.DACExport        = true -- false for not use
+ExportScript.Config.DACExport        = false -- true for use
 ExportScript.Config.DAC              = {}
 -- first hardware
 ExportScript.Config.DAC[1]           = {}
@@ -117,7 +117,7 @@ ExportScript.Config.ExportModulePath       = lfs.writedir()..[[Scripts\DCS-Expor
 ExportScript.Config.Debug                  = false
 ExportScript.Config.SocketDebug            = false
 ExportScript.Config.FirstNewDataSend       = true
-ExportScript.Config.FirstNewDataSendCount  = 5
+ExportScript.Config.FirstNewDataSendCount  = 100
 ```
 
 Der Konfigurationsblock ist in 4 Bereiche unterteilt.
@@ -187,7 +187,7 @@ ExportScript.Config.ExportModulePath       = lfs.writedir()..[[Scripts\DCS-Expor
 ExportScript.Config.Debug                  = false
 ExportScript.Config.SocketDebug            = false
 ExportScript.Config.FirstNewDataSend       = true
-ExportScript.Config.FirstNewDataSendCount  = 5
+ExportScript.Config.FirstNewDataSendCount  = 100
 ```
 
 Die einzelnen Werte bedeuten folgendes:
@@ -417,6 +417,8 @@ Diese Funktionen sind innerhalb der „Tools.lua“ Datei definiert und beschrie
  - ExportScript.Tools.getListIndicatorValue()
  - ExportScript.Tools.RoundFreqeuncy()
  - ExportScript.Tools.DisplayFormat()
+ - ExportScript.Tools.KeyInTable()
+ - ExportScript.Tools.ValueInTable()
 
 ###### ExportScript.Tools.dump()
 Die Funktion „ExportScript.Tools.dump()“ ist ähnlich der Funktion var_dump() aus PHP und gibt Informationen zu dem übergeben Wert zurück.
@@ -509,6 +511,12 @@ Folgende Werte müssen/können angegeben werden.
 * LEFTorRight: "l" oder "r" für links oder rechts bündige Ausrichtung des Textes in dem Display (default r)
 * DAC: true oder false für ob die Ausgabe über DAC erfolgen soll (default false)
 
+###### ExportScript.Tools.KeyInTable()
+Die Funktion "ExportScript.Tools.KeyInTable(Table, Key)" prüft ob der angegebene Key in der angegebenen Table vorhanden ist. Mit Hilfe dieser Funktion lässt sich überprüfen ob in der Rückgabe der Funktion "ExportScript.Tools.getListIndicatorValue()" bestimmte Inhalte vorhanden sind.
+
+###### ExportScript.Tools.ValueInTable()
+Die Funktion "ExportScript.Tools.ValueInTable(Table, Value)" prüft ob der angegebene Value in der angegebenen Table vorhanden ist.
+
 ---
 <a name="Errormessages" />
 
@@ -548,10 +556,10 @@ Falls in der Log-Datei keine Fehlermeldung erscheint, aber trotzdem kein Datenex
 Weiterführende Informationen zum Thema LUA gibt es auf der LUA Homepage unter [http://www.lua.org/manual/5.1/](http://www.lua.org/manual/5.1/)
 
 
-Informationen zu den Devices oder den IDs der Werte finden sich in den Dateien „device.lua“ und „mainpanel_init.lua“ im Pfad „...\Eagle Dynamics\DCS World\Mods\aircrafts\<MODUL>\Cockpit\Scripts\“.
+Informationen zu den Devices oder den IDs der Werte finden sich in den Dateien „device.lua“, „mainpanel_init.lua“, „clickabledata.lua“, „clickable_defs.lua“, „command_defs.lua“ (sofern vorhanden) im Pfad „...\Eagle Dynamics\DCS World\Mods\aircrafts\<MODUL>\Cockpit\Scripts\“.
 
 
-Informationen zu den DCS Flaming Cliffs Export Funktionen gibt es unter [http://lockon.co.uk/en/dev_journal/lua-export/](http://lockon.co.uk/en/dev_journal/lua-export/)
+Informationen zu den DCS Flaming Cliffs Export Funktionen gibt es in der original „Export.lua“ Datei unter „...\Eagle Dynamics\DCS World\config\“.
 
 
 ---
