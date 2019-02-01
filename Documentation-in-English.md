@@ -85,7 +85,7 @@ Default settings:
 
 ```lua
 ExportScript.Config                  = {}
-ExportScript.Version.Config          = "1.1.0"
+ExportScript.Version.Config          = "1.2.0"
 
 -- Ikarus a Virtual Cockpit Software
 ExportScript.Config.IkarusExport     = true -- false for not use
