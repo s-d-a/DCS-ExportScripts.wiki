@@ -94,7 +94,7 @@ ExportScript.Config.IkarusPort       = 1625 -- Port Ikarus (1625)
 ExportScript.Config.IkarusSeparator  = ":"
 
 -- D.A.C. (DCS Arcaze Connector)
-ExportScript.Config.DACExport        = true -- false for not use
+ExportScript.Config.DACExport        = false -- true for use
 ExportScript.Config.DAC              = {}
 -- first hardware
 ExportScript.Config.DAC[1]           = {}
@@ -119,7 +119,7 @@ ExportScript.Config.ExportModulePath       = lfs.writedir()..[[Scripts\DCS-Expor
 ExportScript.Config.Debug                  = false
 ExportScript.Config.SocketDebug            = false
 ExportScript.Config.FirstNewDataSend       = true
-ExportScript.Config.FirstNewDataSendCount  = 5
+ExportScript.Config.FirstNewDataSendCount  = 100
 ```
 
 The configuration block is divided into 4 areas.
@@ -189,7 +189,7 @@ ExportScript.Config.ExportModulePath       = lfs.writedir()..[[Scripts\DCS-Expor
 ExportScript.Config.Debug                  = false
 ExportScript.Config.SocketDebug            = false
 ExportScript.Config.FirstNewDataSend       = true
-ExportScript.Config.FirstNewDataSendCount  = 5
+ExportScript.Config.FirstNewDataSendCount  = 100
 ```
 
 The individual values mean the following:
@@ -415,6 +415,8 @@ Overview of the available help functions:
  - ExportScript.Tools.getListIndicatorValue()
  - ExportScript.Tools.RoundFreqeuncy()
  - ExportScript.Tools.DisplayFormat()
+ - ExportScript.Tools.KeyInTable()
+ - ExportScript.Tools.ValueInTable()
 
 ##### ExportScript.Tools.dump()
 The function "ExportScript.Tools.dump()" is similar to the function var_dump() from PHP and returns information about the passed value.
@@ -507,6 +509,11 @@ maxChars: how many characters the display in Ikarus displays (default 5)
 LEFTorRight: "l" or "r" for left or right alignment of the text in the display (default r)
 DAC: true or false for whether the output should be via DAC (default false)
 
+###### ExportScript.Tools.KeyInTable()
+The "ExportScript.Tools.KeyInTable(Table, Key)" function checks whether the specified key exists in the specified table. This function can be used to check whether certain contents are present in the return of the function "ExportScript.Tools.getListIndicatorValue()".
+
+###### ExportScript.Tools.ValueInTable()
+The "ExportScript.Tools.ValueInTable(Table, Value)" function checks whether the specified value exists in the specified table.
 
 ***
 <a name="Errormessages" />
@@ -544,10 +551,13 @@ If no error message appears in the log file, but no data export is performed, ac
 
 ## 8 Additional infos
 
-For more information on LUA, please visit the LUA homepage at[http://www.lua.org/manual/5.1/](http://www.lua.org/manual/5.1/)
+More information on LUA can be found on the LUA homepage at [http://www.lua.org/manual/5.1/](http://www.lua.org/manual/5.1/)
 
 
-Information about the devices or the IDs of the values can be found in the files "device.lua" and "mainpanel_init.lua" in the path "...\Eagle Dynamics\DCS World\Mods\aircrafts\<MODUL>\Cockpit\Scripts\".
+Information about the devices or the IDs of the values can be found in the files "device.lua", "mainpanel_init.lua", "clickabledata.lua", "clickable_defs.lua", "command_defs.lua" (if available) in the path "...\Eagle Dynamics\DCS World\Mods\Aircrafts\<MODUL>\Cockpit\Scripts\".
+
+
+Information about the DCS Flaming Cliffs export functions can be found in the original "Export.lua" file under "...\Eagle Dynamics\DCS World\config\".
 
 ***
 <a name="Create" />
