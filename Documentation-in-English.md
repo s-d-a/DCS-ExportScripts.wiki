@@ -1006,14 +1006,14 @@ Ikarus does not need to be "installed". Unzip to the desktop or some other rando
 
 The Zip contains is one folder which contains all the files and sub-folders, called "Ikarus-master". Have a look at the file structure - its exactly the same as the structure on github. This folder needs to be extracted to where you want to run Ikarus from.
 
-To keep everything together, you could make a new \Users\%User%\Saved Games\DCS\Ikarus directory and copy/move your newly unzipped Ikarus folder there.
+To keep everything together, you could make a new `\Users\%User%\Saved Games\DCS\Ikarus` directory and copy/move your newly unzipped Ikarus folder there.
 
-\Users\%User%\Saved Games\DCS\ or \Users\%User%\Saved Games\DCS.openalpha\ is where DCS saves all of its settings/configuration/keybindings. If your not comfortable putting files in that directory, you can absolutely put Ikarus somewhere else.
+`\Users\%User%\Saved Games\DCS\` or `\Users\%User%\Saved Games\DCS.openalpha\` is where DCS saves all of its settings/configuration/keybindings. If your not comfortable putting files in that directory, you can absolutely put Ikarus somewhere else.
 
 I have a few folders:
-\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1n\
-\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1s\
-\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1w\
+`\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1n\`
+`\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1s\`
+`\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1w\`
 
 Where I have kept the various versions. I can run each version from within its own directory.
 
@@ -1024,34 +1024,36 @@ Keep your "production/modified" version separate and backed up. If you modify Ik
 Each aircraft has an .xml file and an .ikarus file which change as you customize panels, as well as artwork used in the panels (which you can also modify as you wish).
 
 3. Setup Ikarus to talk to DCS
-In \Users\%User%\Saved Games\DCS\Scripts there is your "Export.lua". Back it up. Back it up now. Of course you only can back it up if it exists.
+In `\Users\%User%\Saved Games\DCS\Scripts` there is your `Export.lua`. Back it up. Back it up now. Of course you only can back it up if it exists.
 
-Export.lua controls loading modules so that DCS and import/export data in various formats. You need to tell Export.lua to use DCS-ExportScripts, and you need to place those scripts in \Users\%User%\Saved Games\DCS\Scripts.
+`Export.lua` controls loading modules so that DCS and import/export data in various formats. You need to tell `Export.lua` to use `DCS-ExportScripts`, and you need to place those scripts in `\Users\%User%\Saved Games\DCS\Scripts`.
 
-Please note that "DCS-ExportScript" is Ikarus specific. Think of it as "DCS-Ikarus-ExportScript". It is not a general purpose exporter, and needs to co-exist with any other exporter you may have. TacView and DCS-BIOS have their own exporters for instance.
+Please note that `DCS-ExportScript` is Ikarus specific. Think of it as "DCS-Ikarus-ExportScript". It is not a general purpose exporter, and needs to co-exist with any other exporter you may have. `TacView` and `DCS-BIOS` have their own exporters for instance.
 
 The Zip has the following directory structure:
 DCS-ExportScripts.zip --> DCS-ExportScripts-master --> Scripts --> DCS-ExportScript
 
-Inside the zip, "Scripts" has the same structure as \Users\%User%\Saved Games\DCS\Scripts. Inside the zip, there is an Export.lua (that is Ikarus only).
+Inside the zip, "Scripts" has the same structure as `\Users\%User%\Saved Games\DCS\Scripts`. Inside the zip, there is an `Export.lua` (that is Ikarus only).
 
-If you do not have your own Export.lua, use the one from the zip. Grab Export.lua and the "DCS-ExportScript" folder and copy to \Users\%User%\Saved Games\DCS\Scripts.
+If you do not have your own `Export.lua`, use the one from the zip. Grab `Export.lua` and the `DCS-ExportScript` folder and copy to `\Users\%User%\Saved Games\DCS\Scripts`.
 
-If you have your own Export.lua already, add this line (and copy the DCS-ExportScript folder):
+If you have your own `Export.lua` already, add this line (and copy the DCS-ExportScript folder):
 Code:
 
+```lua
 -- load the DCS ExportScript for DAC and Ikarus
 dofile(lfs.writedir()..[[Scripts\DCS-ExportScript\ExportScript.lua]])
+```
 
 This instructs DCS to use the DCS-ExportScript you had just copied. Use notepad++ or another good text editor. Plain notepad will probably be painful.
 
 You need to end up with:
-\Users\%User%\Saved Games\DCS\Scripts\Export.lua (with the Ikarus config)
-\Users\%User%\Saved Games\DCS\Scripts\DCS-ExportScripts
+`\Users\%User%\Saved Games\DCS\Scripts\Export.lua` (with the Ikarus config)
+`\Users\%User%\Saved Games\DCS\Scripts\DCS-ExportScripts`
 
 
 4. Run Ikarus
-Run Ikarus.exe. At this point you dont need to run DCS, just play around with Ikarus.
+Run `Ikarus.exe`. At this point you dont need to run DCS, just play around with Ikarus.
 
 You need to approve Ikarus's network access - Windows Firewall will pop up a window each time you start a new version of Ikarus. Ikarus can run on a remote PC (without display export) and uses network protocols to talk to DCS. If you run Ikarus on your DCS-local machine then you can export MFCD's - remember though that Ikarus still needs network access on the local machine to talk to DCS.
 
