@@ -1011,9 +1011,11 @@ To keep everything together, you could make a new `\Users\%User%\Saved Games\DCS
 `\Users\%User%\Saved Games\DCS\` or `\Users\%User%\Saved Games\DCS.openalpha\` is where DCS saves all of its settings/configuration/keybindings. If your not comfortable putting files in that directory, you can absolutely put Ikarus somewhere else.
 
 I have a few folders:
-`\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1n\`
-`\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1s\`
-`\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1w\`
+```
+\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1n\
+\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1s\
+\%User\Saved Games\DCS\Ikarus\Ikarus 1.2.3.1w\
+```
 
 Where I have kept the various versions. I can run each version from within its own directory.
 
