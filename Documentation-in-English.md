@@ -68,7 +68,7 @@ If an "Export.lua" file of another software already exists, it must not be overw
 
 ```lua
 -- load the DCS ExportScript for DAC and Ikarus
-dofile(lfs.writedir()..[[Scripts\DCS-ExportScript\ExportScript.lua]]))
+dofile(lfs.writedir()..[[Scripts\DCS-ExportScript\ExportScript.lua]])
 ```
 
 ---
